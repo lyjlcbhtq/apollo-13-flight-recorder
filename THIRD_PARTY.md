@@ -1,0 +1,11 @@
+# Sources and third-party software
+
+The application's MIT license covers original application code. The components and archival material below retain their respective terms.
+
+- **Historical evidence.** Curated records are project-authored paraphrases, linked to the NASA publications, document sections and mission times identified in `engine/archive.js` and the in-app evidence ledger. Ground elapsed time starts at launch. The graph is a curated historical reading, with editorial links that a researcher can challenge. [NASA mission history](https://www.nasa.gov/mission/apollo-13/)
+- **Archive photograph.** The hero image shows the damaged service module photographed by the Apollo 13 crew. Credit NASA, AS13-59-8500A. NASA identification is used for source attribution. [Image and credit](https://www.nasa.gov/image-article/damage-from-apollo-13-explosion/) · [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- **Database.** Relate, including `@relate/relate-wasm` and `relate-db`, is distributed under Apache 2.0. This case workbench is an independent contest entry. [Relate v1.6.0](https://github.com/relatedb/relate/releases/tag/v1.6.0)
+- **Typefaces.** Inter, Barlow Condensed and IBM Plex Mono are distributed under the SIL Open Font License. Their copyright and license texts accompany the web app in `public/licenses/` in source and `app/licenses/` in the extracted offline release. [Inter](https://github.com/rsms/inter) · [Barlow](https://github.com/jpt/barlow) · [IBM Plex](https://github.com/IBM/plex)
+- **Tooling.** Vite builds the static application. The optional native integration uses the MCP Python SDK, distributed under MIT. Playwright runs the browser checks. The recording uses live browser frames, an original script, local text-to-speech and FFmpeg encoding. [Vite](https://github.com/vitejs/vite) · [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) · [Playwright](https://github.com/microsoft/playwright)
+- **Optional local inference verification.** Separately downloaded Qwen2.5-0.5B and 1.5B Instruct GGUF models ran with llama.cpp on the test machine. The demo and release contain no model weights or llama.cpp binaries. [Qwen model distribution](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) · [llama.cpp](https://github.com/ggml-org/llama.cpp)
+

@@ -1,0 +1,22 @@
+{
+  "name": "apollo-13-flight-recorder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/engine.test.mjs",
+    "data:build": "node engine/build.mjs"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.6.0",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

@@ -1,0 +1,95 @@
+# Flight Recorder · Apollo 13
+
+**What evidence would disappear if you removed one connection?** Flight Recorder lets an investigator ask that question of Apollo 13, using a real Relate database in a browser.
+
+[![Apollo 13 investigation workbench](qa/final/overview.png)](deliverables/screenshots/01-workbench.png)
+
+## Try it in a minute
+
+**Download and run offline.** Extract [the prebuilt ZIP](deliverables/flight-recorder-offline.zip). Double-click **Open Flight Recorder.cmd** on Windows, or run `python3 serve_release.py` on macOS or Linux. Python 3.8+ and a current Chromium browser are sufficient. The archive includes the application, Relate WASM, fonts and database. The browser opens on a loopback address.
+
+**Run the source.** With Node.js 22.12+ and npm, double-click `start.cmd` on Windows or run these commands from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open **http://127.0.0.1:5173/**. Select **Play guided demo**, or append `?demo=1` to replay the investigation automatically. Source links open the original online publications. The core investigation uses no model key.
+
+### A result you can challenge
+
+1. Choose **Cabin air**. The crew fitted a command-module cartridge to a lunar-module suit hose. The air-to-ground transcript documents the assembly. The mission report separately records cabin readings of **0.1–1.8 mm Hg** during supplemental cartridge operation.
+2. Follow the **verified by** edge from **Square cartridges adapted** to **Cabin readings recover**. Click its source record to find the mission report section and printed page.
+3. Click **Withhold link**. The same question still finds the adapter assembly. Its connected outcome drops from the result. Click **Restore link** to recover the original evidence.
+4. Open **Query trace** to examine the Cypher that ran. Use **Save brief** to export a machine-checkable receipt and **Save .rl** to take the underlying database to another process. In that case, open the JSON with **Open file** to rerun the question and verify the same evidence and excluded edge.
+
+A curator can use this workflow to audit a source-to-claim chain. An instructor can give students the same archive and compare their explanations. It matters that the corpus distinguishes a crew report of *doing something* from a later record of its *measured outcome*.
+
+## How it uses Relate
+
+**Persistent mode: single file.** [The actual database](public/data/apollo13.rl) travels with the entry. The native CLI, Python and MCP read this file directly. It includes events, people, spacecraft systems, operational records, source nodes, typed edges and search indexes.
+
+**Browser mode: in memory.** The pinned `@relate/relate-wasm@1.6.0` release lacks a host-file open API. Flight Recorder reads a supported v1 native JSON checkpoint, loads its records and relationships into a real `RelateDb`, and creates the full-text and cosine vector indexes there. The browser's **Open file** accepts compatible Flight Recorder case files. **Save .rl** downloads the original database bytes. Withholding an edge is a query-time experiment and travels in the separate evidence receipt.
+
+**Retrieval and agent behavior.** The local investigator runs Cypher `SEARCH` against both indexes, combines ranks, follows up to three stored evidence edges and checks each selected record's `DOCUMENTED_BY` link. Its 96-dimensional encoder uses a mission glossary plus hashed terms. The default investigator is deterministic. Its brief uses source-linked record summaries, with a trace of the executed statements. Free text is limited by the curated archive. An unsupported query returns an empty evidence set. An optional model can choose a next step among actual neighboring records.
+
+![How native Relate, browser WASM and the evidence receipt fit together](deliverables/architecture.svg)
+
+### Inspect the same file outside the browser
+
+Install the optional native tools in a virtual environment with Python 3.11+.
+
+```sh
+python -m venv .venv
+# Activate it: Windows PowerShell .\.venv\Scripts\Activate.ps1
+# macOS / Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/flight.py inspect adapter-assembly
+python scripts/flight.py query "MATCH (e:Event)-[:DOCUMENTED_BY]->(s:Source) RETURN e.label AS event, s.title AS source ORDER BY event"
+python scripts/verify_receipt.py qa/final/baseline.json --store public/data/apollo13.rl
+```
+
+The verifier checks the SHA-256 of the file and independently reads each receipt record, locator, source URL and path edge from native Relate. A withheld edge in a claimed path fails verification. Its scope is the receipt's cited graph material. Historical interpretation still belongs to the reader.
+
+With the [official Relate 1.6.0 CLI](https://github.com/relatedb/relate/releases/tag/v1.6.0) on PATH:
+
+```sh
+relate -d public/data/apollo13.rl --read-only "MATCH (e:Event) RETURN count(e) AS events"
+relate serve -d public/data/apollo13.rl --read-only --mcp stdio
+```
+
+The first query returns **20**. For a domain-specific MCP server, point an MCP host's stdio command at the virtual environment's Python executable and pass the absolute path of `scripts/flight_mcp.py` as its argument. An optional second argument selects another compatible store. Call `list_records`, then `inspect_record` with `{"node_id":"adapter-assembly"}`. The test suite performs the handshake, calls the tools and compares the result with a direct native query.
+
+### Optional real model
+
+The static app works on its own. To enable a **Model follow-up** panel, run the local Python server against a chat-completions endpoint. The tested provider is llama.cpp serving **Qwen2.5-1.5B-Instruct-Q4_K_M**. Use the [pinned download and llama-server command](reviews/local-inference.md) to start this provider, then run the workbench.
+
+```sh
+npm run build
+python scripts/workbench.py --endpoint http://127.0.0.1:18914/v1/chat/completions --model Qwen2.5-1.5B-Instruct-Q4_K_M
+```
+
+Open **http://127.0.0.1:4175/** and click **Find next record**. The model receives the question and candidate records from the local database. Native Relate validates its choice and supplies the record and original source. An explicit verification question follows a recorded `VERIFIED_BY` link when available. Expand **Compare candidate connections** to look at the other eligible records and the direction of each relationship. On four held-out questions, this model selected the expected next record three times. Each of its four selections was a real connection. [Model evaluation and limitations](reviews/local-inference.md)
+
+For a hosted OpenAI-compatible provider, set `FLIGHT_API_KEY` **in the terminal environment**, supply its full HTTPS chat-completions URL and an available model that accepts temperature and max_tokens. The server reads the key, and the browser sends only a case fingerprint, starting record and question to localhost. The chosen provider receives the question and relevant archive text. To use just the CLI:
+
+```sh
+python scripts/flight.py brief adapter-assembly --endpoint http://127.0.0.1:18914/v1/chat/completions --model Qwen2.5-1.5B-Instruct-Q4_K_M --question "Which connected measurement verifies whether this fix actually worked?"
+```
+
+### Rebuild and verify
+
+```sh
+npm test
+npm run build
+node engine/build.mjs --relate /path/to/relate --output /path/to/new-case.rl
+python tests/native_interop.py --cli /path/to/relate
+```
+
+To adapt the project to another incident, [export an editable case and build a new archive](engine/CASE_FORMAT.md). Use a separate output path when rebuilding. The checked-in archive's fingerprint binds the distributed receipts. The browser reader expects this application's schema, a v1 JSON checkpoint within its documented size limit and no pending replay. A directory store, arbitrary schema or unsupported snapshot triggers an explanatory error.
+
+See the [test report](qa/TEST_REPORT.md) for browser, native, model and receipt checks, the [iteration log](ITERATION_LOG.md) for changes after judging, and [source credits](THIRD_PARTY.md) for third-party materials. The [narrated demo](deliverables/flight-recorder.mp4) was recorded from the running app. The [submission text](deliverables/DEVPOST_SUBMISSION.md) includes the AI-use disclosure.
+
+Flight Recorder application code is distributed under the [MIT license](LICENSE).
+

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Follow the evidence behind Apollo 13 in a local Relate graph investigation.">
+    <link rel="icon" href="./recorder.svg" type="image/svg+xml">
+    <title>Apollo 13 · Flight Recorder</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#question">Skip to investigation</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="#top" aria-label="Flight Recorder home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Flight Recorder</span>
+        </a>
+        <span class="mast-caption">Evidence workbench</span>
+        <div class="mast-actions">
+          <span id="db-status" class="db-status" role="status"><i></i><span>Opening Relate</span></span>
+          <button class="text-button library-action" id="library" disabled><span data-icon="library"></span><span>Sources</span></button>
+          <button class="outline-button" id="open-file" title="Open a .rl case or replay a .json evidence receipt"><span data-icon="folder"></span><span>Open file</span></button>
+          <button class="dark-button" id="save-file" disabled><span data-icon="download"></span><span>Save .rl</span></button>
+          <input type="file" id="file-picker" accept=".rl,.json,application/json,application/octet-stream" hidden>
+        </div>
+      </div>
+    </header>
+    <main id="top" class="page">
+      <section class="hero" aria-labelledby="case-title">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="hero-meta"><span class="archive-dot"></span>Mission case file<span class="meta-rule"></span><span>April 1970</span></div>
+          <h1 id="case-title">Apollo 13</h1>
+          <p>Trace the evidence behind the crew’s return to Earth.</p>
+        </div>
+        <button id="demo" class="demo-button" disabled><span data-icon="play"></span><span>Play guided demo</span></button>
+        <a class="image-credit" href="https://www.nasa.gov/image-article/damage-from-apollo-13-explosion/" target="_blank" rel="noreferrer">Damaged service module · NASA AS13-59-8500A <span data-icon="external"></span></a>
+      </section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="workspace" class="query-block" aria-labelledby="query-label">
+        <form id="query-form">
+          <label for="question" id="query-label" class="eyebrow">Investigation question</label>
+          <div class="input-row">
+            <div class="query-input"><span data-icon="search"></span><input id="question" type="text" placeholder="Ask a question about the mission…" spellcheck="false" autocomplete="off" required disabled></div>
+            <button type="submit" class="run-button" id="run" disabled>Run query<span data-icon="arrow-right"></span></button>
+          </div>
+        </form>
+        <div class="lead-row"><span>Case leads</span><div class="leads" id="leads"></div></div>
+      </section>
+      <div id="tour" class="tour" hidden aria-live="polite"></div>
+      <div class="work-grid">
+        <section class="panel map-panel" id="map-panel" aria-labelledby="map-title">
+          <div class="panel-head">
+            <div class="heading-group"><span class="heading-icon" data-icon="network"></span><h2 id="map-title">Evidence map</h2></div>
+            <div class="head-actions"><button class="text-button trace-button" id="trace" disabled><span data-icon="code"></span>Query trace</button><button class="icon-button" id="expand-map" title="Expand evidence map" aria-label="Expand evidence map" disabled><span data-icon="expand"></span></button></div>
+          </div>
+          <div class="map-figure" id="map-figure"><div class="map-empty">Opening the case file…</div></div>
+          <div id="experiment" class="experiment"></div>
+        </section>
+        <section class="panel brief-panel" id="brief-panel" aria-labelledby="brief-title">
+          <div class="panel-head"><div class="heading-group"><span class="heading-icon" data-icon="brief"></span><h2 id="brief-title">Investigation brief</h2></div><span id="brief-runtime" class="runtime"></span></div>
+          <div id="brief" class="brief"><p class="muted">Opening the case file…</p></div>
+          <div id="model-followup" hidden></div>
+        </section>
+      </div>
+      <section class="panel ledger-panel" id="ledger-panel" aria-labelledby="ledger-title">
+        <div class="panel-head ledger-head"><div class="heading-group"><span class="heading-icon" data-icon="records"></span><h2 id="ledger-title">Evidence ledger</h2><span id="ledger-count" class="count"></span></div><div id="filters" class="filters" aria-label="Filter evidence"></div></div>
+        <div id="ledger"><p class="empty-ledger">Opening the case file…</p></div>
+      </section>
+      <footer class="footer"><span><i></i>Flight Recorder</span><span id="file-summary">Local Relate investigation</span></footer>
+    </main>
+    <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" id="close-dialog" aria-label="Close dialog" title="Close"><span data-icon="x"></span></button></div><div id="dialog-body"></div></div></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

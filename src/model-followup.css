@@ -1,0 +1,14 @@
+#model-followup:not([hidden]) { display:block; margin:0 20px 20px; border:1px solid #c0cfc6; background:#eff5ef; border-radius:8px; padding:14px 16px; font-size:14px; line-height:1.5; color:#213b33 }
+#model-followup .model-heading { display:flex; align-items:center; justify-content:space-between; gap:10px }
+#model-followup button { border:1px solid #7b9a8b; border-radius:4px; padding:6px 10px; background:white; color:#234939; cursor:pointer; font:inherit; font-weight:600 }
+#model-followup button:disabled { opacity:.6; cursor:wait }
+#model-followup p { margin:.4em 0 }
+#model-followup small { display:block; margin-top:8px }
+#model-followup .model-chain { padding:8px 0; font-size:12px }
+#model-followup a { color:#205641 }
+#model-followup .model-alternatives { margin-top:10px; border-top:1px solid #c2d4c9; padding-top:8px }
+#model-followup summary { font-weight:600; cursor:pointer }
+#model-followup ul { padding-left:18px }
+#model-followup li { padding:5px 0 }
+#model-followup li small { margin:0; letter-spacing:.04em }
+

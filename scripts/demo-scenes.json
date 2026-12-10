@@ -1,0 +1,38 @@
+[
+  [
+    "open",
+    "Apollo 13 came home with three people aboard. How do we know their improvised air filter actually worked?"
+  ],
+  [
+    "query",
+    "Flight Recorder opens a real Relate archive in the browser. Ask about the square filters. The investigator searches full text and vectors, then follows recorded relationships."
+  ],
+  [
+    "map",
+    "The transcript confirms that the crew assembled the adapter. Follow the orange link to a different record: the measured cabin readings."
+  ],
+  [
+    "source",
+    "The mission report puts those readings between zero point one and one point eight millimeters of mercury. The ledger gives us the section and page."
+  ],
+  [
+    "withhold",
+    "Now withhold the verification link. Same question, same direct match. The measured outcome disappears. We can still document the repair, but this path no longer verifies its result."
+  ],
+  [
+    "trace",
+    "Restore the link and inspect the trace. These are the Cypher statements Relate executed, including the bounded traversal and the citation check."
+  ],
+  [
+    "receipt",
+    "Save the brief and the database. Open the receipt again. The workbench reruns the question and checks the records and edges. A colleague can also verify them in Python."
+  ],
+  [
+    "model",
+    "Here is the optional local model. It receives candidate records, chooses a next step, and Relate checks the connection before displaying its source."
+  ],
+  [
+    "finish",
+    "The same file opens in the official command line and over MCP. Choose another lead to investigate how Aquarius became a lifeboat."
+  ]
+]
