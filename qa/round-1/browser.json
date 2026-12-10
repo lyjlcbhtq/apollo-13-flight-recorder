@@ -1,0 +1,6 @@
+{
+  "browser": "158.0.8127.108",
+  "path": "Aquarius\nSUPPORTED \u2192\nApollo 13 crew",
+  "query": "MATCH (a:Module)-[r:SUPPORTED]->(b:Crew) RETURN a.name AS module, type(r) AS link, b.name AS crew",
+  "console_errors": []
+}
