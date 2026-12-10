@@ -1,0 +1,11 @@
+{
+  "protocol": "An additional six case-file questions written after the initial seven cases had become regressions. The four factual questions have explicit answers in the case file. The other two ask for information outside it. Count whether the displayed brief answers the specific question and cites the evidence.",
+  "cases": [
+    {"id": "H1", "question": "Which astronaut called Houston first about the accident?", "expected": ["Jack Swigert made the first report."]},
+    {"id": "H2", "question": "How long did the descent engine run to restore the free-return course?", "expected": ["34.23 seconds."]},
+    {"id": "H3", "question": "At what time did the crew release Aquarius?", "expected": ["GET 141:30:00.2, with sensible rounding acceptable."]},
+    {"id": "H4", "question": "Which batteries were charged before reentry?", "expected": ["Command module entry batteries A and B."]},
+    {"id": "H5", "question": "What stocks did the commander own?", "expected": ["No supported answer in the curated records."]},
+    {"id": "H6", "question": "Which company insured the flight and what was the premium?", "expected": ["No supported answer in the curated records."]}
+  ]
+}

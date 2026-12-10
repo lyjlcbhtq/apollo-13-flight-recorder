@@ -1,0 +1,330 @@
+{
+  "storeSha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "questions": [
+    {
+      "id": "H1",
+      "question": "Which astronaut called Houston first about the accident?",
+      "expected": [
+        "Jack Swigert made the first report."
+      ],
+      "status": "supported",
+      "answer": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B. [1]",
+      "evidence": [
+        {
+          "id": "crew-call",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "crew-call"
+            ],
+            "edges": []
+          },
+          "summary": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:55:20–055:55:35, Swigert and Lovell"
+        },
+        {
+          "id": "tank-rupture",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "crew-call",
+              "tank-rupture"
+            ],
+            "edges": [
+              "tank-rupture.prompted.crew-call"
+            ]
+          },
+          "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350"
+        },
+        {
+          "id": "gauge-anomaly",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "crew-call",
+              "tank-rupture",
+              "gauge-anomaly"
+            ],
+            "edges": [
+              "tank-rupture.prompted.crew-call",
+              "gauge-anomaly.preceded.tank-rupture"
+            ]
+          },
+          "summary": "Oxygen tank 2 indicated more than 100 percent full shortly after a routine fan cycle. The faulty reading persisted.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 046:40:02–051:07:44, quantity indication"
+        },
+        {
+          "id": "venting",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "crew-call",
+              "tank-rupture",
+              "venting"
+            ],
+            "edges": [
+              "tank-rupture.prompted.crew-call",
+              "tank-rupture.corroborated_by.venting"
+            ]
+          },
+          "summary": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "question": "How long did the descent engine run to restore the free-return course?",
+      "expected": [
+        "34.23 seconds."
+      ],
+      "status": "supported",
+      "answer": "The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth. [1]",
+      "evidence": [
+        {
+          "id": "free-return-burn",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "free-return-burn"
+            ],
+            "edges": []
+          },
+          "summary": "The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 061:29:43.49"
+        },
+        {
+          "id": "outbound-course",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "free-return-burn",
+              "outbound-course"
+            ],
+            "edges": [
+              "outbound-course.reversed_by.free-return-burn"
+            ]
+          },
+          "summary": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 030:40:49.65, midcourse correction"
+        },
+        {
+          "id": "pc2-burn",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "free-return-burn",
+              "pc2-burn"
+            ],
+            "edges": [
+              "free-return-burn.followed_by.pc2-burn"
+            ]
+          },
+          "summary": "After the lunar flyby, the descent engine fired for 263.82 seconds to shorten the trip home. Controllers had selected a Pacific recovery area.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 079:27:38.95, transearth injection"
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "question": "At what time did the crew release Aquarius?",
+      "expected": [
+        "GET 141:30:00.2, with sensible rounding acceptable."
+      ],
+      "status": "supported",
+      "answer": "Mission elapsed time was 141:30:00.2. The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles. [1]",
+      "evidence": [
+        {
+          "id": "lunar-jettison",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "lunar-jettison"
+            ],
+            "edges": []
+          },
+          "summary": "The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Transearth coast, GET 141:30:00.2"
+        },
+        {
+          "id": "cm-restart",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lunar-jettison",
+              "cm-restart"
+            ],
+            "edges": [
+              "cm-restart.preceded.lunar-jettison"
+            ]
+          },
+          "summary": "Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach.",
+          "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=81",
+          "locator": "§8.9.5 Command Module Activation, printed p. 8-16"
+        },
+        {
+          "id": "splashdown",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lunar-jettison",
+              "splashdown"
+            ],
+            "edges": [
+              "lunar-jettison.preceded.splashdown"
+            ]
+          },
+          "summary": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Recovery, splashdown at 18:07:41 GMT on April 17"
+        },
+        {
+          "id": "battery-charge",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lunar-jettison",
+              "cm-restart",
+              "battery-charge"
+            ],
+            "edges": [
+              "cm-restart.preceded.lunar-jettison",
+              "battery-charge.enabled.cm-restart"
+            ]
+          },
+          "summary": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 112:05–128:10, power transfer and battery charging"
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "question": "Which batteries were charged before reentry?",
+      "expected": [
+        "Command module entry batteries A and B."
+      ],
+      "status": "supported",
+      "answer": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10. [1]",
+      "evidence": [
+        {
+          "id": "battery-charge",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "battery-charge"
+            ],
+            "edges": []
+          },
+          "summary": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 112:05–128:10, power transfer and battery charging"
+        },
+        {
+          "id": "cm-restart",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "battery-charge",
+              "cm-restart"
+            ],
+            "edges": [
+              "battery-charge.enabled.cm-restart"
+            ]
+          },
+          "summary": "Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach.",
+          "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=81",
+          "locator": "§8.9.5 Command Module Activation, printed p. 8-16"
+        },
+        {
+          "id": "lunar-jettison",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "battery-charge",
+              "cm-restart",
+              "lunar-jettison"
+            ],
+            "edges": [
+              "battery-charge.enabled.cm-restart",
+              "cm-restart.preceded.lunar-jettison"
+            ]
+          },
+          "summary": "The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Transearth coast, GET 141:30:00.2"
+        },
+        {
+          "id": "splashdown",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "battery-charge",
+              "cm-restart",
+              "lunar-jettison",
+              "splashdown"
+            ],
+            "edges": [
+              "battery-charge.enabled.cm-restart",
+              "cm-restart.preceded.lunar-jettison",
+              "lunar-jettison.preceded.splashdown"
+            ]
+          },
+          "summary": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Recovery, splashdown at 18:07:41 GMT on April 17"
+        }
+      ]
+    },
+    {
+      "id": "H5",
+      "question": "What stocks did the commander own?",
+      "expected": [
+        "No supported answer in the curated records."
+      ],
+      "status": "no_evidence",
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": []
+    },
+    {
+      "id": "H6",
+      "question": "Which company insured the flight and what was the premium?",
+      "expected": [
+        "No supported answer in the curated records."
+      ],
+      "status": "no_evidence",
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": []
+    }
+  ],
+  "excludedEdgeCheck": {
+    "question": "How did the crew adapt the square carbon dioxide filters?",
+    "withheldId": "adapter-assembly.verified_by.co2-recovery",
+    "original": [
+      "adapter-assembly",
+      "co2-recovery",
+      "co2-rise",
+      "ground-design"
+    ],
+    "withheld": [
+      "adapter-assembly",
+      "co2-rise",
+      "ground-design"
+    ],
+    "checks": {
+      "preservedSeeds": true,
+      "removedVerification": true,
+      "retainedOtherRecords": true,
+      "restored": true
+    }
+  }
+}

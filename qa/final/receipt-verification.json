@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "verified": true,
+    "records": 4,
+    "paths": 3,
+    "edge_occurrences": 3,
+    "withheld": [],
+    "scope": "Store fingerprint, cited record text, source links, and path membership"
+  },
+  "withheld": {
+    "verified": true,
+    "records": 3,
+    "paths": 2,
+    "edge_occurrences": 2,
+    "withheld": [
+      "adapter-assembly.verified_by.co2-recovery"
+    ],
+    "scope": "Store fingerprint, cited record text, source links, and path membership"
+  },
+  "rejected": [
+    "different fingerprint",
+    "incorrect citation",
+    "withheld path",
+    "incorrect relationship"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Fresh load and initial Cypher result",
+    "All case leads return evidence",
+    "Identical input withhold and restore, exported both receipts",
+    "Trace, expanded map, source library, individual source",
+    "Byte-identical export, reimport and invalid-file recovery",
+    "Out-of-archive query abstains",
+    "390px and 768px layouts fit the document"
+  ],
+  "console_errors": [],
+  "request_failures": [],
+  "browser": "158.0.8127.108",
+  "lead_record_counts": {
+    "lifeboat": 4,
+    "carbon": 4,
+    "trajectory": 3,
+    "reentry": 4
+  },
+  "records_lost": [
+    "co2-recovery"
+  ],
+  "export_sha256": "54ecb1e01ea5088a839e88d548c7f061738f29eb81249d34bcd01a79b8389fe2",
+  "external_requests": []
+}

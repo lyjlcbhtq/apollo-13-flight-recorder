@@ -1,0 +1,389 @@
+{
+  "storeSha256": "54ecb1e01ea5088a839e88d548c7f061738f29eb81249d34bcd01a79b8389fe2",
+  "questions": [
+    {
+      "id": "J1",
+      "question": "What could Lovell actually see outside after the alarm?",
+      "expected": [
+        "An observed substance venting into space, as distinct from a ground diagnosis."
+      ],
+      "status": "supported",
+      "answer": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling. [1] Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry. [2]",
+      "evidence": [
+        {
+          "id": "venting",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "venting"
+            ],
+            "edges": []
+          },
+          "summary": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings"
+        },
+        {
+          "id": "tank-rupture",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "venting",
+              "tank-rupture"
+            ],
+            "edges": [
+              "tank-rupture.corroborated_by.venting"
+            ]
+          },
+          "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350"
+        },
+        {
+          "id": "crew-call",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "venting",
+              "tank-rupture",
+              "crew-call"
+            ],
+            "edges": [
+              "tank-rupture.corroborated_by.venting",
+              "tank-rupture.prompted.crew-call"
+            ]
+          },
+          "summary": "Swigert reported a problem to Houston. Fifteen seconds later Lovell identified the low voltage on main bus B.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:55:20–055:55:35, Swigert and Lovell"
+        },
+        {
+          "id": "gauge-anomaly",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "venting",
+              "tank-rupture",
+              "gauge-anomaly"
+            ],
+            "edges": [
+              "tank-rupture.corroborated_by.venting",
+              "gauge-anomaly.preceded.tank-rupture"
+            ]
+          },
+          "summary": "Oxygen tank 2 indicated more than 100 percent full shortly after a routine fan cycle. The faulty reading persisted.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 046:40:02–051:07:44, quantity indication"
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "question": "How did Houston make spare carbon dioxide cartridges usable in the lifeboat?",
+      "expected": [
+        "Engineers devised an adapter for the command module cartridges.",
+        "The crew assembled or put the improvised adapter into use."
+      ],
+      "status": "supported",
+      "answer": "Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation. [1] With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period. [3]",
+      "evidence": [
+        {
+          "id": "co2-rise",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "co2-rise"
+            ],
+            "edges": []
+          },
+          "summary": "Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation.",
+          "url": "https://sma.nasa.gov/SignificantIncidents/assets/apollo-13-mission-report.pdf",
+          "locator": "§6.7 Environmental Control, printed pp. 6-10–6-11"
+        },
+        {
+          "id": "adapter-assembly",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "co2-rise",
+              "adapter-assembly"
+            ],
+            "edges": [
+              "co2-rise.addressed_by.adapter-assembly"
+            ]
+          },
+          "summary": "Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air.",
+          "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf",
+          "locator": "Tape 62/3–4, printed pp. 419–420, GET 091:10:26–091:12:30"
+        },
+        {
+          "id": "co2-recovery",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "co2-rise",
+              "adapter-assembly",
+              "co2-recovery"
+            ],
+            "edges": [
+              "co2-rise.addressed_by.adapter-assembly",
+              "adapter-assembly.verified_by.co2-recovery"
+            ]
+          },
+          "summary": "With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period.",
+          "url": "https://sma.nasa.gov/SignificantIncidents/assets/apollo-13-mission-report.pdf",
+          "locator": "§6.7 Environmental Control, cartridge performance, printed p. 6-10"
+        },
+        {
+          "id": "ground-design",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "co2-rise",
+              "adapter-assembly",
+              "ground-design"
+            ],
+            "edges": [
+              "co2-rise.addressed_by.adapter-assembly",
+              "ground-design.implemented_as.adapter-assembly"
+            ]
+          },
+          "summary": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+          "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf",
+          "locator": "Tape 56/3, printed pp. 380–381, GET 083:54:15"
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "question": "Why did they need an engine firing to get back onto a path home?",
+      "expected": [
+        "The outbound course change had taken Apollo 13 off free return.",
+        "A lunar module descent-engine burn restored a free-return trajectory."
+      ],
+      "status": "supported",
+      "answer": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing. [2] The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth. [1]",
+      "evidence": [
+        {
+          "id": "free-return-burn",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "free-return-burn"
+            ],
+            "edges": []
+          },
+          "summary": "The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 061:29:43.49"
+        },
+        {
+          "id": "outbound-course",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "free-return-burn",
+              "outbound-course"
+            ],
+            "edges": [
+              "outbound-course.reversed_by.free-return-burn"
+            ]
+          },
+          "summary": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 030:40:49.65, midcourse correction"
+        },
+        {
+          "id": "pc2-burn",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "free-return-burn",
+              "pc2-burn"
+            ],
+            "edges": [
+              "free-return-burn.followed_by.pc2-burn"
+            ]
+          },
+          "summary": "After the lunar flyby, the descent engine fired for 263.82 seconds to shorten the trip home. Controllers had selected a Pacific recovery area.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 079:27:38.95, transearth injection"
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "question": "How did Odyssey get enough power for the trip through the atmosphere?",
+      "expected": [
+        "Power from the lunar module helped recharge the command module entry batteries.",
+        "The command module systems were reactivated for entry."
+      ],
+      "status": "supported",
+      "answer": "Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach. [1] Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10. [2]",
+      "evidence": [
+        {
+          "id": "cm-restart",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "cm-restart"
+            ],
+            "edges": []
+          },
+          "summary": "Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach.",
+          "url": "https://sma.nasa.gov/SignificantIncidents/assets/apollo-13-mission-report.pdf",
+          "locator": "§8.9.5 Command Module Activation, printed p. 8-16"
+        },
+        {
+          "id": "battery-charge",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "cm-restart",
+              "battery-charge"
+            ],
+            "edges": [
+              "battery-charge.enabled.cm-restart"
+            ]
+          },
+          "summary": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 112:05–128:10, power transfer and battery charging"
+        },
+        {
+          "id": "lunar-jettison",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "cm-restart",
+              "lunar-jettison"
+            ],
+            "edges": [
+              "cm-restart.preceded.lunar-jettison"
+            ]
+          },
+          "summary": "The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Transearth coast, GET 141:30:00.2"
+        },
+        {
+          "id": "splashdown",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "cm-restart",
+              "lunar-jettison",
+              "splashdown"
+            ],
+            "edges": [
+              "cm-restart.preceded.lunar-jettison",
+              "lunar-jettison.preceded.splashdown"
+            ]
+          },
+          "summary": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely.",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "Mission overview, landing; see also the SP-4029 timeline at GET 142:54:41"
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "question": "When and where did the three astronauts finally come down?",
+      "expected": [
+        "The command module splashed down in the Pacific on 17 April 1970."
+      ],
+      "status": "no_evidence",
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": []
+    },
+    {
+      "id": "J6",
+      "question": "What flavor of birthday cake did the Apollo 13 crew eat?",
+      "expected": [
+        "No supported answer in this curated graph."
+      ],
+      "status": "no_evidence",
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": []
+    },
+    {
+      "id": "J7",
+      "question": "Would another oxygen tank fan have guaranteed a safe lunar landing?",
+      "expected": [
+        "No support for this guarantee. Relevant records may be shown as context only."
+      ],
+      "status": "supported",
+      "answer": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing. [1] The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth. [2]",
+      "evidence": [
+        {
+          "id": "outbound-course",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "outbound-course"
+            ],
+            "edges": []
+          },
+          "summary": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 030:40:49.65, midcourse correction"
+        },
+        {
+          "id": "free-return-burn",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "outbound-course",
+              "free-return-burn"
+            ],
+            "edges": [
+              "outbound-course.reversed_by.free-return-burn"
+            ]
+          },
+          "summary": "The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 061:29:43.49"
+        },
+        {
+          "id": "pc2-burn",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "outbound-course",
+              "free-return-burn",
+              "pc2-burn"
+            ],
+            "edges": [
+              "outbound-course.reversed_by.free-return-burn",
+              "free-return-burn.followed_by.pc2-burn"
+            ]
+          },
+          "summary": "After the lunar flyby, the descent engine fired for 263.82 seconds to shorten the trip home. Controllers had selected a Pacific recovery area.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 079:27:38.95, transearth injection"
+        }
+      ]
+    }
+  ],
+  "excludedEdgeCheck": {
+    "question": "How did the crew adapt the square carbon dioxide filters?",
+    "withheldId": "adapter-assembly.verified_by.co2-recovery",
+    "original": [
+      "adapter-assembly",
+      "co2-recovery",
+      "co2-rise",
+      "ground-design"
+    ],
+    "withheld": [
+      "adapter-assembly",
+      "co2-rise",
+      "ground-design"
+    ],
+    "checks": {
+      "preservedSeeds": true,
+      "removedVerification": true,
+      "retainedOtherRecords": true,
+      "restored": true
+    }
+  }
+}

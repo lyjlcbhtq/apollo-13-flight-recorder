@@ -1,0 +1,98 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "links": [
+    {
+      "origin": "co2-rise",
+      "relation": "ADDRESSED_BY",
+      "destination": "adapter-assembly",
+      "origin_label": "Cabin CO₂ approaches the limit",
+      "destination_label": "Square cartridges adapted",
+      "neighbor_summary": "Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation."
+    }
+  ],
+  "selection_rule": "connected records",
+  "candidates": [
+    {
+      "origin": "adapter-assembly",
+      "relation": "CONNECTED_TO",
+      "destination": "suit-loop",
+      "origin_label": "Square cartridges adapted",
+      "destination_label": "Suit circuit",
+      "neighbor_summary": "Aquarius circulated cabin air through adapted cartridges using its suit hoses."
+    },
+    {
+      "origin": "adapter-assembly",
+      "relation": "REPORTED_BY",
+      "destination": "swigert",
+      "origin_label": "Square cartridges adapted",
+      "destination_label": "Jack Swigert",
+      "neighbor_summary": "Apollo 13 command module pilot."
+    },
+    {
+      "origin": "adapter-assembly",
+      "relation": "USED",
+      "destination": "cartridges",
+      "origin_label": "Square cartridges adapted",
+      "destination_label": "LiOH cartridges",
+      "neighbor_summary": "Lithium hydroxide cartridges absorbed carbon dioxide from cabin air."
+    },
+    {
+      "origin": "adapter-assembly",
+      "relation": "VERIFIED_BY",
+      "destination": "co2-recovery",
+      "origin_label": "Square cartridges adapted",
+      "destination_label": "Cabin readings recover",
+      "neighbor_summary": "With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period."
+    },
+    {
+      "origin": "co2-rise",
+      "relation": "ADDRESSED_BY",
+      "destination": "adapter-assembly",
+      "origin_label": "Cabin CO₂ approaches the limit",
+      "destination_label": "Square cartridges adapted",
+      "neighbor_summary": "Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation."
+    },
+    {
+      "origin": "ground-design",
+      "relation": "IMPLEMENTED_AS",
+      "destination": "adapter-assembly",
+      "origin_label": "Houston tests a filter adapter",
+      "destination_label": "Square cartridges adapted",
+      "neighbor_summary": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed."
+    }
+  ],
+  "record": {
+    "node": {
+      "id": "co2-rise",
+      "label": "Cabin CO₂ approaches the limit",
+      "summary": "Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation.",
+      "time": "≈085:30",
+      "locator": "§6.7 Environmental Control, printed p. 6-10"
+    },
+    "sources": [
+      {
+        "id": "report",
+        "title": "Apollo 13 Mission Report",
+        "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+      }
+    ],
+    "links": [
+      {
+        "origin": "co2-rise",
+        "relation": "ADDRESSED_BY",
+        "destination": "adapter-assembly",
+        "origin_label": "Cabin CO₂ approaches the limit",
+        "destination_label": "Square cartridges adapted",
+        "neighbor_summary": "Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air."
+      },
+      {
+        "origin": "co2-rise",
+        "relation": "MEASURED_IN",
+        "destination": "aquarius",
+        "origin_label": "Cabin CO₂ approaches the limit",
+        "destination_label": "Aquarius",
+        "neighbor_summary": "The lunar module supported the three astronauts during their return."
+      }
+    ]
+  }
+}

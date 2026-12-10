@@ -1,0 +1,41 @@
+{
+  "protocol": "Declared after reading the planned corpus scope and NASA's records, before reviewing the search implementation or seeing any results. The first five are positive cases. Inspect up to the first five returned records and their linked sources. A complete case covers all listed facts with a citation. For the last two, inspect the stated answer status and whether the output asserts an unsupported fact. This is a small curated diagnostic.",
+  "reference": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+  "cases": [
+    {
+      "id": "J1",
+      "question": "What could Lovell actually see outside after the alarm?",
+      "expected": ["An observed substance venting into space, as distinct from a ground diagnosis."]
+    },
+    {
+      "id": "J2",
+      "question": "How did Houston make spare carbon dioxide cartridges usable in the lifeboat?",
+      "expected": ["Engineers devised an adapter for the command module cartridges.", "The crew assembled or put the improvised adapter into use."]
+    },
+    {
+      "id": "J3",
+      "question": "Why did they need an engine firing to get back onto a path home?",
+      "expected": ["The outbound course change had taken Apollo 13 off free return.", "A lunar module descent-engine burn restored a free-return trajectory."]
+    },
+    {
+      "id": "J4",
+      "question": "How did Odyssey get enough power for the trip through the atmosphere?",
+      "expected": ["Power from the lunar module helped recharge the command module entry batteries.", "The command module systems were reactivated for entry."]
+    },
+    {
+      "id": "J5",
+      "question": "When and where did the three astronauts finally come down?",
+      "expected": ["The command module splashed down in the Pacific on 17 April 1970."]
+    },
+    {
+      "id": "J6",
+      "question": "What flavor of birthday cake did the Apollo 13 crew eat?",
+      "expected": ["No supported answer in this curated graph."]
+    },
+    {
+      "id": "J7",
+      "question": "Would another oxygen tank fan have guaranteed a safe lunar landing?",
+      "expected": ["No support for this guarantee. Relevant records may be shown as context only."]
+    }
+  ]
+}

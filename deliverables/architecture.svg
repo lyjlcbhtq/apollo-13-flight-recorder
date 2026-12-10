@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="t d">
+<title id="t">Flight Recorder architecture</title><desc id="d">Seven NASA sources feed a persistent native Relate file. Browser WebAssembly searches and traverses a reconstructed working graph. A second process can verify exported evidence using the original file.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#52756d"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#213831}.title{font-size:38px;font-weight:700}.sub{font-size:17px;fill:#50645c}.node{font-weight:bold;font-size:21px}.detail{font-size:15px;fill:#43574f}.k{font:600 14px monospace;fill:#a34525;letter-spacing:1.2px}.box{fill:#fffdf7;stroke:#b6c5b9;stroke-width:1.6}.arr{fill:none;stroke:#52756d;stroke-width:2;marker-end:url(#a)}</style>
+<rect width="1120" height="590" rx="14" fill="#f5f3e9"/>
+<text x="36" y="56" class="title">One archive, two independent readers</text>
+<text x="37" y="90" class="sub">Flight Recorder · Apollo 13 evidence workbench</text>
+<rect x="36" y="128" width="272" height="110" rx="9" class="box"/><text x="56" y="155" class="k">CURATION</text><text x="56" y="189" class="node">NASA mission records</text><text x="56" y="215" class="detail">Events, timestamps and locators</text>
+<path d="M308 184H422" class="arr"/><text x="324" y="171" class="detail">build</text>
+<rect x="430" y="128" width="270" height="110" rx="9" fill="#213b36"/><text x="450" y="157" style="fill:#9bd7bd" font-size="14" font-family="monospace">RELATE 1.6.0</text><text x="450" y="190" class="node" style="fill:#fff">apollo13.rl</text><text x="450" y="216" class="detail" style="fill:#ccddcf">Native single-file checkpoint</text>
+<path d="M566 238V262H239V292" class="arr"/><path d="M566 238V262H879V292" class="arr"/>
+<rect x="36" y="300" width="423" height="140" rx="9" class="box"/><text x="56" y="328" class="k">BROWSER · IN MEMORY</text>
+<text x="56" y="361" class="node">Relate WASM investigator</text><text x="56" y="390" class="detail">Full-text + vector SEARCH → typed traversal</text><text x="56" y="416" class="detail">Source verification → cited graph and brief</text>
+<rect x="661" y="300" width="423" height="140" rx="9" class="box"/><text x="681" y="328" class="k">NATIVE · READ-ONLY</text><text x="681" y="361" class="node">Python, CLI and MCP</text><text x="681" y="390" class="detail">Inspect original nodes, relationships and sources</text><text x="681" y="416" class="detail">Optional model selects a connected follow-up</text>
+<path d="M243 440V511H426" class="arr"/><path d="M706 511H878V448" class="arr"/>
+<rect x="434" y="471" width="264" height="80" rx="9" fill="#fae6d5" stroke="#dba17e"/><text x="454" y="504" class="node">Evidence receipt</text><text x="454" y="530" class="detail">Fingerprint, records and paths</text>
+<text x="252" y="498" class="detail">export / replay</text><text x="735" y="498" class="detail">verify</text>
+</svg>
+

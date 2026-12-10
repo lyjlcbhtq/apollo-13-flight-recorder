@@ -1,0 +1,20 @@
+{
+  "duration": 90.04,
+  "width": 1920,
+  "height": 1080,
+  "sha256": "318e36caeeb7b62867a8d0d88272fd014a6038db20ae5d692a794ddd51869c63",
+  "decode": "complete",
+  "mean_volume_dB": -20.9,
+  "peak_dB": -2.7,
+  "chapters_reviewed": [
+    "open",
+    "query",
+    "map",
+    "source",
+    "withhold",
+    "trace",
+    "receipt",
+    "model",
+    "finish"
+  ]
+}

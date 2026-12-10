@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Recorder · Devpost 提交文案</title><style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:800px;margin:36px auto;padding:0 20px;background:#f7f6ef;color:#24392f}
+h1{font-size:34px;margin:0}h2{font-size:20px}section{border:1px solid #c4cfc3;border-radius:8px;background:#fffefa;margin:14px 0;padding:16px}
+section div{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}label{font-weight:700}textarea{font:15px/1.5 system-ui,sans-serif;box-sizing:border-box;width:100%;color:#223b31;background:#f8f9f4;border:1px solid #cbd3c9;padding:10px}button{font:inherit;color:white;background:#285644;border:0;padding:5px 14px;border-radius:4px;cursor:pointer}#status{min-height:1.5em}</style>
+<h1>Flight Recorder</h1><p>分别复制到 Devpost 的对应字段。Project story 已包含来源、AI 协作披露和可选模型的使用说明。</p>
+<section><div><label for="f0">Project title</label><button data-id="f0">复制</button></div><textarea id="f0" rows="2" readonly>Flight Recorder — Apollo 13</textarea></section>
+<section><div><label for="f1">Tagline</label><button data-id="f1">复制</button></div><textarea id="f1" rows="2" readonly>Follow the links that brought Apollo 13 home. Remove one connection and see exactly which evidence your investigator loses.</textarea></section>
+<section><div><label for="f2">Project story</label><button data-id="f2">复制</button></div><textarea id="f2" rows="9" readonly>## Inspiration
+
+The lunar module was built to land two people on the Moon. On Apollo 13, it helped three people get home. Searching a mission history for “lifeboat” can find that fact. It takes a chain of relationships to explain how a failing spacecraft, two incompatible systems and a series of decisions became one survival problem.
+
+## What it does
+
+Flight Recorder is a local evidence workbench for an incident investigator, educator or student. Open the Apollo 13 case, choose a lead and follow a highlighted path from a question to the mission records that support it. Select a record to inspect its context and NASA source. Withhold a relationship and repeat the investigation. The surviving evidence shows exactly how much the answer depended on that connection.
+
+## How we built it
+
+The release embeds Relate in the browser with WebAssembly. The investigator runs a keyword and vector search, follows typed graph edges and assembles a brief from the records it can reach. A query trace lets judges inspect the actual Cypher behind a result. The cabin-air lead starts with one direct record and reaches three additional records. Withholding VERIFIED_BY removes the measured outcome while preserving the direct match. Every step in the main experience runs locally.
+
+The repository ships a native Relate single-file database. The same archive can travel from a browser download to a Python process, the Relate CLI or an MCP client. An optional model-assisted CLI selects the next record to inspect. The application checks its choice against a real graph edge before returning the record and its source. A saved JSON receipt carries the question, archive fingerprint, precisely cited records and graph paths. A colleague can reopen it to rerun the investigation or verify it independently in Python.
+
+## Challenges
+
+The published WASM API and the development branch had different file-opening capabilities. We pinned the release, tested it and made the supported import format explicit. A second challenge was keeping two questions separate in the interface. Is a record relevant to the words in the question? Is there still a supported path to it when a relationship is withheld?
+
+## Accomplishments
+
+A judge can test an explanation by changing one assumption, then repeat the investigation independently against the distributed database. The default workflow needs no account, hosted database or model key.
+
+## What we learned
+
+A graph explanation becomes easier to challenge when the interface shows which records came from search, which arrived by traversal and what disappeared in the controlled rerun. Even a small historical archive can make that distinction visible.
+
+## What&#x27;s next
+
+Extend the case format to other public incident reports. Add time-aware views to distinguish the evidence a team held during an incident from findings added later.
+
+## Significant AI assistance and reused material
+
+OpenAI Codex and GPT-6.2 Astra agents were used extensively for research, implementation, troubleshooting, automated and browser-based testing, simulated judging, narration scripting and submission drafting. The local model-assisted follow-up is optional at runtime. The project was created for this contest on December 10, 2026. Third-party dependencies, historical sources, typefaces and the archival photograph are credited in the repository. Historical summaries and graph relationships are the project&#x27;s editorial work.
+
+## Optional model setup for judges
+
+The entire main investigation works without a key. For the extra follow-up panel, we ran Qwen2.5-1.5B-Instruct-Q4_K_M through a local llama.cpp chat-completions endpoint. The README includes the precise provider command, model identifier, and instructions for a hosted OpenAI-compatible endpoint. Judges who use a hosted provider enter their own key in the local terminal environment as FLIGHT_API_KEY. The video includes a real local inference call.</textarea></section>
+<section><div><label for="f3">Built with</label><button data-id="f3">复制</button></div><textarea id="f3" rows="2" readonly>Relate 1.6.0, Cypher, WebAssembly, JavaScript, Vite, Python, Model Context Protocol, NASA Apollo 13 historical sources.</textarea></section>
+<p id="status" role="status"></p><h2>发布前</h2><p>公开 GitHub 仓库，添加 <b>relate</b> 主题。把英文演示视频上传到 Devpost 支持的视频平台，确认退出账号也能观看。持久化模式选 <b>single file</b>，浏览器工作副本使用 <b>in memory</b>。在北京时间 2026 年 12 月 12 日 10:00 前提交。</p>
+<script>
+for (const b of document.querySelectorAll('button')) b.onclick=async()=>{
+ const f=document.getElementById(b.dataset.id);
+ let copied=false;
+ try{await navigator.clipboard.writeText(f.value);copied=true}catch{f.focus();f.select();copied=document.execCommand('copy')}
+ document.getElementById('status').textContent=copied?f.labels[0].textContent+' 已复制。':'文字已选中，按 Ctrl+C 复制。';
+};
+</script></html>

@@ -1,0 +1,22 @@
+{
+  "seconds": 90.02,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "browser": "headful Google Chrome",
+  "capture": "Real browser screencast",
+  "narration": "Microsoft Zira Desktop",
+  "chapters": {
+    "open": 0.0,
+    "query": 7.6209058000240475,
+    "map": 19.486817500030156,
+    "source": 28.125324800028466,
+    "withhold": 37.19030630000634,
+    "trace": 50.852343900012784,
+    "receipt": 60.0509678000235,
+    "model": 71.45977459999267,
+    "finish": 81.3511752000195
+  },
+  "page_errors": []
+}

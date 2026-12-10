@@ -1,0 +1,163 @@
+[
+  {
+    "tested_utc": "2026-12-10T18:09:11+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "question": "Which connected measurement verifies whether this fix actually worked?",
+    "start": "adapter-assembly",
+    "model_selected": "co2-recovery",
+    "independent_native_edge_rows": [
+      {
+        "relation": "VERIFIED_BY"
+      }
+    ],
+    "source_ids": [
+      "report"
+    ],
+    "source_urls": [
+      "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+    ],
+    "expected": "co2-recovery",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T18:09:15+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "question": "Which first-hand observation outside the spacecraft corroborated the changing instruments during the accident?",
+    "start": "tank-rupture",
+    "model_selected": "venting",
+    "independent_native_edge_rows": [
+      {
+        "relation": "CORROBORATED_BY"
+      }
+    ],
+    "source_ids": [
+      "summary"
+    ],
+    "source_urls": [
+      "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+    ],
+    "expected": "venting",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T18:09:18+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "question": "Which earlier operation supplied electrical energy before the command module was reactivated?",
+    "start": "cm-restart",
+    "model_selected": "battery-charge",
+    "independent_native_edge_rows": [
+      {
+        "relation": "ENABLED"
+      }
+    ],
+    "source_ids": [
+      "timeline"
+    ],
+    "source_urls": [
+      "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+    ],
+    "expected": "battery-charge",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T18:09:21+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "question": "Which connected record identifies the astronaut who transmitted the first warning to the ground?",
+    "start": "crew-call",
+    "model_selected": "swigert",
+    "independent_native_edge_rows": [
+      {
+        "relation": "REPORTED_BY"
+      }
+    ],
+    "source_ids": [
+      "overview"
+    ],
+    "source_urls": [
+      "https://www.nasa.gov/mission/apollo-13/"
+    ],
+    "expected": "swigert",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T18:09:23+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "question": "Which connected maneuver shortened the return trip after rounding the Moon?",
+    "start": "free-return-burn",
+    "model_selected": "pc2-burn",
+    "independent_native_edge_rows": [
+      {
+        "relation": "FOLLOWED_BY"
+      }
+    ],
+    "source_ids": [
+      "summary"
+    ],
+    "source_urls": [
+      "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+    ],
+    "expected": "pc2-burn",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T18:09:26+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "question": "Which linked event records the point at which the crew reached the ocean?",
+    "start": "lunar-jettison",
+    "model_selected": "splashdown",
+    "independent_native_edge_rows": [
+      {
+        "relation": "PRECEDED"
+      }
+    ],
+    "source_ids": [
+      "summary"
+    ],
+    "source_urls": [
+      "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+    ],
+    "expected": "splashdown",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T18:09:29+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "question": "Which connected spacecraft supplied the electricity for this operation?",
+    "start": "battery-charge",
+    "model_selected": "cm-restart",
+    "independent_native_edge_rows": [
+      {
+        "relation": "ENABLED"
+      }
+    ],
+    "source_ids": [
+      "report"
+    ],
+    "source_urls": [
+      "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+    ],
+    "expected": "aquarius",
+    "topical_match": false
+  }
+]

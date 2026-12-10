@@ -1,0 +1,71 @@
+[
+  {
+    "tested_utc": "2026-12-10T17:47:48+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "store_sha256": "54ecb1e01ea5088a839e88d548c7f061738f29eb81249d34bcd01a79b8389fe2",
+    "question": "Which connected measurement verifies whether this fix actually worked?",
+    "start": "adapter-assembly",
+    "model_selected": "co2-recovery",
+    "independent_native_edge_rows": [
+      {
+        "relation": "VERIFIED_BY"
+      }
+    ],
+    "source_ids": [
+      "report"
+    ],
+    "source_urls": [
+      "https://sma.nasa.gov/SignificantIncidents/assets/apollo-13-mission-report.pdf"
+    ],
+    "expected": "co2-recovery",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T17:47:50+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "store_sha256": "54ecb1e01ea5088a839e88d548c7f061738f29eb81249d34bcd01a79b8389fe2",
+    "question": "Which first-hand observation outside the spacecraft corroborated the changing instruments during the accident?",
+    "start": "tank-rupture",
+    "model_selected": "venting",
+    "independent_native_edge_rows": [
+      {
+        "relation": "CORROBORATED_BY"
+      }
+    ],
+    "source_ids": [
+      "summary"
+    ],
+    "source_urls": [
+      "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+    ],
+    "expected": "venting",
+    "topical_match": true
+  },
+  {
+    "tested_utc": "2026-12-10T17:47:52+08:00",
+    "provider": "llama.cpp on CPU at 127.0.0.1",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "store_sha256": "54ecb1e01ea5088a839e88d548c7f061738f29eb81249d34bcd01a79b8389fe2",
+    "question": "Which earlier operation supplied electrical energy before the command module was reactivated?",
+    "start": "cm-restart",
+    "model_selected": "battery-charge",
+    "independent_native_edge_rows": [
+      {
+        "relation": "ENABLED"
+      }
+    ],
+    "source_ids": [
+      "timeline"
+    ],
+    "source_urls": [
+      "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+    ],
+    "expected": "battery-charge",
+    "topical_match": true
+  }
+]

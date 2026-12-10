@@ -1,0 +1,11 @@
+{
+  "sources":[
+    {"id":"s-secondary","title":"Secondary mirror deployment confirmed","url":"https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/","publisher":"NASA Science"},
+    {"id":"s-wing","title":"Major deployments complete","url":"https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/","publisher":"NASA Science"}
+  ],
+  "events":[
+    {"id":"secondary","label":"Secondary mirror tripod deployed","summary":"The secondary mirror support deployed on January 5, 2022.","loc":"January 5 announcement, opening paragraph","sourceId":"s-secondary","aliases":"secondary tripod mirror support telescope"},
+    {"id":"wing","label":"Starboard primary mirror wing latched","summary":"Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.","loc":"January 8 announcement, opening paragraph","sourceId":"s-wing","aliases":"primary mirror wing latch starboard completed telescope deployment"}
+  ],
+  "evidenceLinks":[["secondary","PRECEDED","wing","preceded","s-wing"]]
+}
