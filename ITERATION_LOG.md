@@ -34,3 +34,7 @@ This log uses local test evidence. The project started on 10 December 2026 in Sh
 
 The model still sometimes confuses a supplier and a recipient. No classroom deployment or official judging decision is claimed. [Final independent assessment](reviews/final.md)
 
+## December 10 · Submission
+
+Devpost displayed “Project submitted!” for Flight Recorder — Apollo 13. The published page lists the Relate by Neo4j Hackathon and embeds the narrated YouTube demo. The submission identifies the checked-in `public/data/apollo13.rl` as a single-file store and describes the browser’s in-memory working graph. [Devpost project](https://devpost.com/software/flight-recorder-apollo-13) · [Submission receipt](deliverables/screenshots/08-devpost-submitted.jpg) · [Captioned video](https://youtu.be/pUG1QbM8AL4)
+
