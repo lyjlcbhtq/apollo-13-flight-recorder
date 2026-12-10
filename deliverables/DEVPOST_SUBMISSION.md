@@ -50,16 +50,12 @@ OpenAI Codex and GPT-6.2 Astra agents were used extensively for research, implem
 
 The entire main investigation works without a key. For the extra follow-up panel, we ran Qwen2.5-1.5B-Instruct-Q4_K_M through a local llama.cpp chat-completions endpoint. The README includes the precise provider command, model identifier, and instructions for a hosted OpenAI-compatible endpoint. Judges who use a hosted provider enter their own key in the local terminal environment as FLIGHT_API_KEY. The video includes a real local inference call.
 
-## Form fields and publication
+## Submission record
 
-Public links for the entry
+Devpost confirmed submission to the Relate by Neo4j Hackathon. [View the submitted project](https://devpost.com/software/flight-recorder-apollo-13).
 
-- [GitHub repository](https://github.com/lyjlcbhtq/apollo-13-flight-recorder)
+- [Public GitHub repository](https://github.com/lyjlcbhtq/apollo-13-flight-recorder)
 - [Live interactive demo](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/)
-- [Narrated video on a public web page](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/video/)
+- [90-second demo on YouTube](https://youtu.be/pUG1QbM8AL4) · [Direct video player](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/video/)
 
-- Select **single file** for the persistent Relate store. The checked-in store is `public/data/apollo13.rl`. If multiple selections or explanatory text are available, add **in memory** for the browser working graph. Browser WASM, native Python, CLI and MCP are demonstrated or tested surfaces.
-- Create a **public GitHub repository** from this directory. The actual GitHub topic **relate** is required. **relate-neo4j-hackathon** is recommended. Keep the repository public and tagged through the winner announcement.
-- Paste the real public repository URL into the project link field. Upload the supplied MP4 to a video host accepted by Devpost, choose public or unlisted access and verify playback while signed out. Paste that link into the video field and add the screenshots from this repository.
-- Verify your eligibility under the current rules, list the actual human participant(s), join the contest and submit. The official deadline is **December 12, 2026 at 10:00 Beijing time**, equivalent to December 11 at 6:00 p.m. PST. [Official rules](https://relate.devpost.com/rules)
-
+The persistent Relate store is the single file `public/data/apollo13.rl`. The browser opens an in-memory working graph. The public repository carries the `relate` and `relate-neo4j-hackathon` topics. Keep it public and tagged through the winner announcement. [Official rules](https://relate.devpost.com/rules)
