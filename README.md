@@ -2,6 +2,8 @@
 
 **What evidence would disappear if you removed one connection?** Flight Recorder lets an investigator ask that question of Apollo 13, using a real Relate database in a browser.
 
+[Open the workbench](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/) · [Start the guided investigation](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/?demo=1) · [Watch the 90-second demo](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/video/)
+
 [![Apollo 13 investigation workbench](qa/final/overview.png)](deliverables/screenshots/01-workbench.png)
 
 ## Try it in a minute

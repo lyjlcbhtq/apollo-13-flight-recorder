@@ -52,6 +52,12 @@ The entire main investigation works without a key. For the extra follow-up panel
 
 ## Form fields and publication
 
+Public links for the entry
+
+- [GitHub repository](https://github.com/lyjlcbhtq/apollo-13-flight-recorder)
+- [Live interactive demo](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/)
+- [Narrated video on a public web page](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/video/)
+
 - Select **single file** for the persistent Relate store. The checked-in store is `public/data/apollo13.rl`. If multiple selections or explanatory text are available, add **in memory** for the browser working graph. Browser WASM, native Python, CLI and MCP are demonstrated or tested surfaces.
 - Create a **public GitHub repository** from this directory. The actual GitHub topic **relate** is required. **relate-neo4j-hackathon** is recommended. Keep the repository public and tagged through the winner announcement.
 - Paste the real public repository URL into the project link field. Upload the supplied MP4 to a video host accepted by Devpost, choose public or unlisted access and verify playback while signed out. Paste that link into the video field and add the screenshots from this repository.
