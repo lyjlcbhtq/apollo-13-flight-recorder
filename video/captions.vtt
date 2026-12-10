@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.334
+Apollo 13 came home with three people aboard.
+
+2
+00:00:03.334 --> 00:00:07.501
+How do we know their improvised air filter actually worked?
+
+3
+00:00:07.621 --> 00:00:12.139
+Flight Recorder opens a real Relate archive in the browser.
+
+4
+00:00:12.139 --> 00:00:14.397
+Ask about the square filters.
+
+5
+00:00:14.397 --> 00:00:19.367
+The investigator searches full text and vectors, then follows recorded relationships.
+
+6
+00:00:19.487 --> 00:00:23.138
+The transcript confirms that the crew assembled the adapter.
+
+7
+00:00:23.138 --> 00:00:28.005
+Follow the orange link to a different record: the measured cabin readings.
+
+8
+00:00:28.125 --> 00:00:34.208
+The mission report puts those readings between zero point one and one point eight millimeters of mercury.
+
+9
+00:00:34.208 --> 00:00:37.070
+The ledger gives us the section and page.
+
+10
+00:00:37.190 --> 00:00:39.609
+Now withhold the verification link.
+
+11
+00:00:39.609 --> 00:00:42.027
+Same question, same direct match.
+
+12
+00:00:42.027 --> 00:00:43.961
+The measured outcome disappears.
+
+13
+00:00:43.961 --> 00:00:50.732
+We can still document the repair, but this path no longer verifies its result.
+
+14
+00:00:50.852 --> 00:00:53.741
+Restore the link and inspect the trace.
+
+15
+00:00:53.741 --> 00:00:59.931
+These are the Cypher statements Relate executed, including the bounded traversal and the citation check.
+
+16
+00:01:00.051 --> 00:01:02.387
+Save the brief and the database.
+
+17
+00:01:02.387 --> 00:01:03.944
+Open the receipt again.
+
+18
+00:01:03.944 --> 00:01:08.226
+The workbench reruns the question and checks the records and edges.
+
+19
+00:01:08.226 --> 00:01:11.340
+A colleague can also verify them in Python.
+
+20
+00:01:11.460 --> 00:01:14.009
+Here is the optional local model.
+
+21
+00:01:14.009 --> 00:01:21.231
+It receives candidate records, chooses a next step, and Relate checks the connection before displaying its source.
+
+22
+00:01:21.351 --> 00:01:26.012
+The same file opens in the official command line and over MCP.
+
+23
+00:01:26.012 --> 00:01:29.897
+Choose another lead to investigate how Aquarius became a lifeboat.
