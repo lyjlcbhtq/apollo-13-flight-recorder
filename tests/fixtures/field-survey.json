@@ -1,0 +1,17 @@
+{
+  "sources": [{"id":"log","title":"Fictional field survey log","url":"https://example.org/field-log","publisher":"Test fixture"}],
+  "events": [
+    {"id":"departure","label":"Survey party departure","summary":"The team departed from North Reach Station using platform 17. Its planned destination was Glass Basin.","aliases":"origin departure roster launch participants","loc":"Log entry 1","sourceId":"log"},
+    {"id":"housing","label":"Controller inspection","summary":"After the inspection, the team photographed a cracked housing next to the mast.","aliases":"damage photograph field report","loc":"Log entry 2","sourceId":"log"},
+    {"id":"jam","label":"Hatch jam reported","summary":"Nika Vale reported a hatch jam. Rem Ido checked the pressure gauge later.","aliases":"warning radio message","loc":"Log entry 3","sourceId":"log"},
+    {"id":"calibration","label":"Calibration board check","summary":"Sol Ren photographed the calibration board before checking the mast.","aliases":"photograph team image","loc":"Log entry 4","sourceId":"log"},
+    {"id":"arrival","label":"Survey party arrival","summary":"The team arrived at Tide Pool. The recovery vessel Moorhen collected the team.","aliases":"actual arrival recovery boat","loc":"Log entry 5","sourceId":"log"}
+  ],
+  "entities":[
+    {"id":"leader","kind":"person","label":"Nika Vale","summary":"Expedition commander.","sourceId":"log","loc":"Crew list"},
+    {"id":"navigator","kind":"person","label":"Rem Ido","summary":"Expedition navigation pilot.","sourceId":"log","loc":"Crew list"},
+    {"id":"surveyor","kind":"person","label":"Sol Ren","summary":"Expedition survey pilot.","sourceId":"log","loc":"Crew list"}
+  ],
+  "entityLinks":[["departure","CARRIED","leader"],["departure","CARRIED","navigator"],["departure","CARRIED","surveyor"],["jam","REPORTED_BY","leader"]],
+  "evidenceLinks":[["departure","PRECEDED","arrival","preceded","log"]]
+}
