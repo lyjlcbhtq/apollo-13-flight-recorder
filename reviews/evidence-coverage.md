@@ -11,7 +11,7 @@ The December 11 retrieval revision answered all 19 previously documented Apollo 
 | December 10 published six | **1/6** | 6/6 | 6/6 | **6/6** |
 | Independent December 11 set of twelve | 9/12 | 9/12, first exposure | 12/12 | 12/12 |
 | Independent December 11 set of eight | 5/8 | — | 5/8, first exposure | 8/8 |
-| Final independent set of six | — | — | — | **5/6, first exposure** |
+| Final independent set of six | 5/6 | — | — | **5/6, first exposure** |
 
 The evaluator authored and ran the three December 11 sets separately from implementation. A score after the first exposure is a regression result. The final six were used once. These small, deliberately selected sets describe the tested questions. They do not estimate accuracy for arbitrary questions.
 

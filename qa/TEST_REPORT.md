@@ -30,3 +30,7 @@ python tests/native_interop.py --cli /absolute/path/to/relate
 
 Set `RELATE_BIN` to the native executable for the npm suite's CLI integration cases. The pinned browser and Python paths were exercised locally. Cloud provider credentials, a public GitHub deployment and a submitted Devpost entry are outside these local test results.
 
+
+## Published revision, December 11
+
+The revised engine passed 25/25 tests on the release machine with the native Relate CLI enabled. The offline ZIP unpacks to 21 production files that match the local production build byte for byte. A second, anonymous Chrome 158 session at the original public address completed nine end-to-end checks including automatic playback and .rl export, import and receipt replay. The exported .rl SHA-256 was `7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258`. This release preserves the database and changes the retrieval code. [Offline checks](evidence-coverage/offline.json) · [Public browser report](public-dec11/browser.json) · [Retrieval errors and independent evaluation](../reviews/evidence-coverage.md)
