@@ -1,0 +1,97 @@
+{
+  "git_head": "7ec767d33f18232501e894ef011037799bd991e9",
+  "archive_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "repository_archive_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "receipts": {
+    "C01": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 4,\n  \"paths\": 3,\n  \"edge_occurrences\": 4,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "C02": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 0,\n  \"paths\": 0,\n  \"edge_occurrences\": 0,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "C03": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 0,\n  \"paths\": 0,\n  \"edge_occurrences\": 0,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "C04": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 4,\n  \"paths\": 3,\n  \"edge_occurrences\": 5,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "C05": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 0,\n  \"paths\": 0,\n  \"edge_occurrences\": 0,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "C06": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 0,\n  \"paths\": 0,\n  \"edge_occurrences\": 0,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "C07": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 4,\n  \"paths\": 3,\n  \"edge_occurrences\": 4,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "C08": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 0,\n  \"paths\": 0,\n  \"edge_occurrences\": 0,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "graph-intact": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 4,\n  \"paths\": 3,\n  \"edge_occurrences\": 3,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "graph-reimported": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 4,\n  \"paths\": 3,\n  \"edge_occurrences\": 3,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "graph-restored": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 4,\n  \"paths\": 3,\n  \"edge_occurrences\": 3,\n  \"withheld\": [],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "graph-without-1": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 3,\n  \"paths\": 2,\n  \"edge_occurrences\": 2,\n  \"withheld\": [\n    \"adapter-assembly.verified_by.co2-recovery\"\n  ],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "graph-without-2": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 3,\n  \"paths\": 2,\n  \"edge_occurrences\": 2,\n  \"withheld\": [\n    \"co2-rise.addressed_by.adapter-assembly\"\n  ],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    },
+    "graph-without-3": {
+      "exit": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"records\": 3,\n  \"paths\": 2,\n  \"edge_occurrences\": 2,\n  \"withheld\": [\n    \"ground-design.implemented_as.adapter-assembly\"\n  ],\n  \"scope\": \"Store fingerprint, cited record text, source links, and path membership\"\n}",
+      "stderr": ""
+    }
+  },
+  "count_events": {
+    "exit": 0,
+    "stdout": "[\n  {\n    \"events\": 20\n  }\n]",
+    "stderr": ""
+  },
+  "inspect_filter": {
+    "exit": 0,
+    "stdout": "{\n  \"node\": {\n    \"id\": \"adapter-assembly\",\n    \"label\": \"Square cartridges adapted\",\n    \"summary\": \"Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air.\",\n    \"time\": \"091:10:26\",\n    \"locator\": \"Tape 62/3–4, printed pp. 419–420, GET 091:10:26–091:12:30\"\n  },\n  \"sources\": [\n    {\n      \"id\": \"voice\",\n      \"title\": \"Technical air-to-ground transcript\",\n      \"url\": \"https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf\"\n    }\n  ],\n  \"links\": [\n    {\n      \"origin\": \"adapter-assembly\",\n      \"relation\": \"CONNECTED_TO\",\n      \"destination\": \"suit-loop\",\n      \"origin_label\": \"Square cartridges adapted\",\n      \"destination_label\": \"Suit circuit\",\n      \"neighbor_summary\": \"Aquarius circulated cabin air through adapted cartridges using its suit hoses.\"\n    },\n    {\n      \"origin\": \"adapter-assembly\",\n      \"relation\": \"REPORTED_BY\",\n      \"destination\": \"swigert\",\n      \"origin_label\": \"Square cartridges adapted\",\n      \"destination_label\": \"Jack Swigert\",\n      \"neighbor_summary\": \"Apollo 13 command module pilot.\"\n    },\n    {\n      \"origin\": \"adapter-assembly\",\n      \"relation\": \"USED\",\n      \"destination\": \"cartridges\",\n      \"origin_label\": \"Square cartridges adapted\",\n      \"destination_label\": \"LiOH cartridges\",\n      \"neighbor_summary\": \"Lithium hydroxide cartridges absorbed carbon dioxide from cabin air.\"\n    },\n    {\n      \"origin\": \"adapter-assembly\",\n      \"relation\": \"VERIFIED_BY\",\n      \"destination\": \"co2-recovery\",\n      \"origin_label\": \"Square cartridges adapted\",\n      \"destination_label\": \"Cabin readings recover\",\n      \"neighbor_summary\": \"With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period.\"\n    },\n    {\n      \"origin\": \"co2-rise\",\n      \"relation\": \"ADDRESSED_BY\",\n      \"destination\": \"adapter-assembly\",\n      \"origin_label\": \"Cabin CO₂ approaches the limit\",\n      \"destination_label\": \"Square cartridges adapted\",\n      \"neighbor_summary\": \"Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation.\"\n    },\n    {\n      \"origin\": \"ground-design\",\n      \"relation\": \"IMPLEMENTED_AS\",\n      \"destination\": \"adapter-assembly\",\n      \"origin_label\": \"Houston tests a filter adapter\",\n      \"destination_label\": \"Square cartridges adapted\",\n      \"neighbor_summary\": \"Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.\"\n    }\n  ]\n}",
+    "stderr": ""
+  },
+  "excluded_but_claimed_edge": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Receipt verification failed: Missing, withheld or altered edge: adapter-assembly.verified_by.co2-recovery"
+  },
+  "wrong_archive": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Receipt verification failed: Database fingerprint differs from the one used in the browser."
+  }
+}

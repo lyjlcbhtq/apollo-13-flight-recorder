@@ -1,0 +1,66 @@
+{
+  "utc": "2026-12-11T03:38:56.384381+00:00",
+  "source": "git clone --depth=1 with credential helper and external headers cleared; fresh directory",
+  "build": [
+    "Node 24.18.0",
+    "npm 11.16.0",
+    "npm ci --no-audit --no-fund",
+    "npm run build",
+    "Vite 7.3.8 completed in 1.16s"
+  ],
+  "assets": {
+    "assets/index-BvdKVOX-.js": {
+      "public_http": 200,
+      "bytes": 104326,
+      "build_sha256": "5a5218fcba487146a72c4f69bfa65067a4a61732256d837cf43abccc68e70ba0",
+      "zip_sha256": "5a5218fcba487146a72c4f69bfa65067a4a61732256d837cf43abccc68e70ba0",
+      "live_sha256": "5a5218fcba487146a72c4f69bfa65067a4a61732256d837cf43abccc68e70ba0",
+      "all_equal": true
+    },
+    "assets/relate_bg-CPJXgeA0.wasm": {
+      "public_http": 200,
+      "bytes": 9506040,
+      "build_sha256": "6f8fbec6a0d2cbd472ca7d035263055931bed21b054c5f26ba77e65c8048e23f",
+      "zip_sha256": "6f8fbec6a0d2cbd472ca7d035263055931bed21b054c5f26ba77e65c8048e23f",
+      "live_sha256": "6f8fbec6a0d2cbd472ca7d035263055931bed21b054c5f26ba77e65c8048e23f",
+      "all_equal": true
+    },
+    "data/apollo13.rl": {
+      "public_http": 200,
+      "bytes": 69632,
+      "build_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "zip_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "live_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "all_equal": true
+    }
+  },
+  "devpost": {
+    "url": "https://devpost.com/software/flight-recorder-apollo-13",
+    "http": 200,
+    "title": "Flight Recorder \u2014 Apollo 13 | Devpost",
+    "mentions": {
+      "Webb": true,
+      "relationship": true,
+      "Qwen": true,
+      "NASA": true,
+      "AI assist": false,
+      "Codex": true,
+      "29": true,
+      "7/8": false
+    }
+  },
+  "repository": {
+    "full_name": "lyjlcbhtq/apollo-13-flight-recorder",
+    "visibility": "public",
+    "topics": [
+      "apollo-13",
+      "graph-database",
+      "mcp",
+      "relate",
+      "relate-neo4j-hackathon",
+      "webassembly"
+    ],
+    "default_branch": "main",
+    "license": "MIT"
+  }
+}

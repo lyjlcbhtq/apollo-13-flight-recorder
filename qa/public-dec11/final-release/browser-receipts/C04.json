@@ -1,0 +1,103 @@
+{
+  "format": "flight-recorder/receipt-v1",
+  "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "question": "When Lovell saw the gas venting, at how many pounds per minute was oxygen being lost?",
+  "status": "supported",
+  "excluded_edge_ids": [],
+  "records": [
+    {
+      "id": "venting",
+      "title": "Lovell spots venting",
+      "text": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling.",
+      "source_id": "summary",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings",
+      "origin": "seed"
+    },
+    {
+      "id": "tank-rupture",
+      "title": "Oxygen tank rupture",
+      "text": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+      "source_id": "chronology",
+      "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+      "locator": "GET 055:54:53.555–055:54:55.350",
+      "origin": "graph"
+    },
+    {
+      "id": "fuel-flow",
+      "title": "Fuel cells lose their oxygen",
+      "text": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+      "source_id": "chronology",
+      "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+      "locator": "GET 055:54:43 and 055:55:01",
+      "origin": "graph"
+    },
+    {
+      "id": "service-separation",
+      "title": "Damaged module photographed",
+      "text": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna.",
+      "source_id": "summary",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "locator": "Transearth coast, GET 138:01:48, observations after separation",
+      "origin": "graph"
+    }
+  ],
+  "paths": [
+    {
+      "nodes": [
+        "venting",
+        "tank-rupture"
+      ],
+      "edges": [
+        {
+          "id": "tank-rupture.corroborated_by.venting",
+          "from": "tank-rupture",
+          "type": "CORROBORATED_BY",
+          "to": "venting"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "venting",
+        "tank-rupture",
+        "fuel-flow"
+      ],
+      "edges": [
+        {
+          "id": "tank-rupture.corroborated_by.venting",
+          "from": "tank-rupture",
+          "type": "CORROBORATED_BY",
+          "to": "venting"
+        },
+        {
+          "id": "tank-rupture.interrupted.fuel-flow",
+          "from": "tank-rupture",
+          "type": "INTERRUPTED",
+          "to": "fuel-flow"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "venting",
+        "tank-rupture",
+        "service-separation"
+      ],
+      "edges": [
+        {
+          "id": "tank-rupture.corroborated_by.venting",
+          "from": "tank-rupture",
+          "type": "CORROBORATED_BY",
+          "to": "venting"
+        },
+        {
+          "id": "tank-rupture.corroborated_by.service-separation",
+          "from": "tank-rupture",
+          "type": "CORROBORATED_BY",
+          "to": "service-separation"
+        }
+      ]
+    }
+  ]
+}

@@ -10,4 +10,5 @@
 *.json text eol=lf
 *.md text eol=lf
 *.py text eol=lf
+qa/public-dec11/final-release/blind-questions.json -text
 

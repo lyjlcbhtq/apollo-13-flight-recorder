@@ -28,6 +28,12 @@
       ],
       "default_restored_on_new_query": true,
       "webb_answer": "starboard",
+      "webb_record_counts": [
+        2,
+        1,
+        2
+      ],
+      "webb_export_byte_identical": true,
       "returned_to_apollo": true
     },
     {
@@ -57,6 +63,12 @@
       ],
       "default_restored_on_new_query": true,
       "webb_answer": "starboard",
+      "webb_record_counts": [
+        2,
+        1,
+        2
+      ],
+      "webb_export_byte_identical": true,
       "returned_to_apollo": true
     }
   ],

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "deliverables/flight-recorder-offline.zip",
+    "public_url": "https://raw.githubusercontent.com/lyjlcbhtq/apollo-13-flight-recorder/7ec767d/deliverables/flight-recorder-offline.zip",
+    "bytes": 3752542,
+    "sha256": "08dac06427e7826b29f45147cae7e9ad34bd08be679d7d02bb511713319d2fe8"
+  },
+  {
+    "path": "dist/assets/index-BvdKVOX-.js",
+    "public_url": "https://lyjlcbhtq.github.io/apollo-13-flight-recorder/assets/index-BvdKVOX-.js",
+    "bytes": 104326,
+    "sha256": "5a5218fcba487146a72c4f69bfa65067a4a61732256d837cf43abccc68e70ba0"
+  },
+  {
+    "path": "public/data/webb-mirrors.rl",
+    "public_url": "https://lyjlcbhtq.github.io/apollo-13-flight-recorder/data/webb-mirrors.rl",
+    "bytes": 36864,
+    "sha256": "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f"
+  },
+  {
+    "path": "public/data/apollo13.rl",
+    "public_url": "https://lyjlcbhtq.github.io/apollo-13-flight-recorder/data/apollo13.rl",
+    "bytes": 69632,
+    "sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258"
+  }
+]

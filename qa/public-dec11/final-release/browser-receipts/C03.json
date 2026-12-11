@@ -1,0 +1,9 @@
+{
+  "format": "flight-recorder/receipt-v1",
+  "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "question": "What rigid item did Mission Control ask Haise to use alongside the tape for the makeshift air filter?",
+  "status": "no_evidence",
+  "excluded_edge_ids": [],
+  "records": [],
+  "paths": []
+}

@@ -1,0 +1,68 @@
+{
+  "format": "flight-recorder/receipt-v1",
+  "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "question": "How did the crew adapt the square carbon dioxide filters?",
+  "status": "supported",
+  "excluded_edge_ids": [
+    "ground-design.implemented_as.adapter-assembly"
+  ],
+  "records": [
+    {
+      "id": "adapter-assembly",
+      "title": "Square cartridges adapted",
+      "text": "Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air.",
+      "source_id": "voice",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=426",
+      "locator": "Tape 62/3–4, printed pp. 419–420, GET 091:10:26–091:12:30",
+      "origin": "seed"
+    },
+    {
+      "id": "co2-recovery",
+      "title": "Cabin readings recover",
+      "text": "With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period.",
+      "source_id": "report",
+      "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=54",
+      "locator": "§6.7 Environmental Control, cartridge performance, printed p. 6-10",
+      "origin": "graph"
+    },
+    {
+      "id": "co2-rise",
+      "title": "Cabin CO₂ approaches the limit",
+      "text": "Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation.",
+      "source_id": "report",
+      "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=54",
+      "locator": "§6.7 Environmental Control, printed p. 6-10",
+      "origin": "graph"
+    }
+  ],
+  "paths": [
+    {
+      "nodes": [
+        "adapter-assembly",
+        "co2-recovery"
+      ],
+      "edges": [
+        {
+          "id": "adapter-assembly.verified_by.co2-recovery",
+          "from": "adapter-assembly",
+          "type": "VERIFIED_BY",
+          "to": "co2-recovery"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "adapter-assembly",
+        "co2-rise"
+      ],
+      "edges": [
+        {
+          "id": "co2-rise.addressed_by.adapter-assembly",
+          "from": "co2-rise",
+          "type": "ADDRESSED_BY",
+          "to": "adapter-assembly"
+        }
+      ]
+    }
+  ]
+}

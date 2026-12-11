@@ -1,0 +1,493 @@
+{
+  "utc": "2026-12-11T03:30:03.205433+00:00",
+  "release": "https://lyjlcbhtq.github.io/apollo-13-flight-recorder/?release=758cda6",
+  "browser": "158.0.8127.108",
+  "frozen_sha256": "d429ea5719de966fef5faedf530d2347751c3020d8444f547284767ee032473c",
+  "blind_trials": [
+    {
+      "id": "C01",
+      "status": "supported",
+      "visible_brief": "Investigation brief\n20 ms\nSave brief\n\nThe crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later. [1]\n\n1\nDirect\nmatches\n+3\nAdded by\nrelationships\nLINKED SOURCE RECORD\nFuel cells lose their oxygen\nAccident chronology · GET 055:54:43 and 055:55:01\nNext lead\nCabin air",
+      "paragraphs": [
+        "The crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later. [1]"
+      ],
+      "expanded_evidence": [
+        {
+          "summary": "01\nLast fuel cell shut down\nApollo 13 flight timeline\nDirect match",
+          "text": "01\nLast fuel cell shut down\nApollo 13 flight timeline\nDirect match\n\nThe crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later.\n\nApollo 13 flight timeline GET 058:00–058:10, shutdown sequence\n\nFull-text + Vector · Highest fused rank from the mission indexes.",
+          "links": [
+            {
+              "text": "Apollo 13 flight timeline ",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+            }
+          ]
+        },
+        {
+          "summary": "02\nFuel cells lose their oxygen\nAccident chronology\nGraph-linked",
+          "text": "02\nFuel cells lose their oxygen\nAccident chronology\nGraph-linked\n\nOxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.\n\nAccident chronology GET 055:55:01 · GET 055:54:43 and 055:55:01\n\nGraph · Connected to Last fuel cell shut down through ESCALATED_TO.",
+          "links": [
+            {
+              "text": "Accident chronology ",
+              "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+            }
+          ]
+        },
+        {
+          "summary": "03\nAquarius becomes the lifeboat\nApollo by the Numbers\nGraph-linked",
+          "text": "03\nAquarius becomes the lifeboat\nApollo by the Numbers\nGraph-linked\n\nAquarius supplied oxygen and electrical power for the journey home. The crew transferred the guidance reference and shut down the command and service module systems.\n\nApollo by the Numbers Translunar coast, paragraph ending at GET 058:40\n\nGraph · Connected to Last fuel cell shut down through NECESSITATED.",
+          "links": [
+            {
+              "text": "Apollo by the Numbers ",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+            }
+          ]
+        },
+        {
+          "summary": "04\nOxygen tank rupture\nAccident chronology\nGraph-linked",
+          "text": "04\nOxygen tank rupture\nAccident chronology\nGraph-linked\n\nTank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.\n\nAccident chronology GET 055:54:53.555–055:54:55.350\n\nGraph · Connected to Last fuel cell shut down through ESCALATED_TO → INTERRUPTED.",
+          "links": [
+            {
+              "text": "Accident chronology ",
+              "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+            }
+          ]
+        }
+      ],
+      "records": 4,
+      "paths": 3,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    },
+    {
+      "id": "C02",
+      "status": "no_evidence",
+      "visible_brief": "Investigation brief\n18.8 ms\nSave brief\n\nNo cited passage establishes the requested dimension of that object.\n\n0\nDirect\nmatches\n+0\nAdded by\nrelationships\nNext lead\nCabin air",
+      "paragraphs": [
+        "No cited passage establishes the requested dimension of that object."
+      ],
+      "expanded_evidence": [],
+      "records": 0,
+      "paths": 0,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    },
+    {
+      "id": "C03",
+      "status": "no_evidence",
+      "visible_brief": "Investigation brief\n8.4 ms\nSave brief\n\nThe archive does not provide enough evidence to answer this question.\n\n0\nDirect\nmatches\n+0\nAdded by\nrelationships\nNext lead\nCabin air",
+      "paragraphs": [
+        "The archive does not provide enough evidence to answer this question."
+      ],
+      "expanded_evidence": [],
+      "records": 0,
+      "paths": 0,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    },
+    {
+      "id": "C04",
+      "status": "supported",
+      "visible_brief": "Investigation brief\n10.2 ms\nSave brief\n\nLovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling. [1]\n\n1\nDirect\nmatches\n+3\nAdded by\nrelationships\nLINKED SOURCE RECORD\nOxygen tank rupture\nAccident chronology · GET 055:54:53.555–055:54:55.350\nNext lead\nCabin air",
+      "paragraphs": [
+        "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling. [1]"
+      ],
+      "expanded_evidence": [
+        {
+          "summary": "01\nLovell spots venting\nApollo by the Numbers\nDirect match",
+          "text": "01\nLovell spots venting\nApollo by the Numbers\nDirect match\n\nLovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling.\n\nApollo by the Numbers Translunar coast, GET 056:09:07 and subsequent pressure readings\n\nFull-text + Vector · Highest fused rank from the mission indexes.",
+          "links": [
+            {
+              "text": "Apollo by the Numbers ",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+            }
+          ]
+        },
+        {
+          "summary": "02\nOxygen tank rupture\nAccident chronology\nGraph-linked",
+          "text": "02\nOxygen tank rupture\nAccident chronology\nGraph-linked\n\nTank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.\n\nAccident chronology GET 055:54:53.555–055:54:55.350\n\nGraph · Connected to Lovell spots venting through CORROBORATED_BY.",
+          "links": [
+            {
+              "text": "Accident chronology ",
+              "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+            }
+          ]
+        },
+        {
+          "summary": "03\nFuel cells lose their oxygen\nAccident chronology\nGraph-linked",
+          "text": "03\nFuel cells lose their oxygen\nAccident chronology\nGraph-linked\n\nOxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.\n\nAccident chronology GET 055:55:01 · GET 055:54:43 and 055:55:01\n\nGraph · Connected to Lovell spots venting through CORROBORATED_BY → INTERRUPTED.",
+          "links": [
+            {
+              "text": "Accident chronology ",
+              "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+            }
+          ]
+        },
+        {
+          "summary": "04\nDamaged module photographed\nApollo by the Numbers\nGraph-linked",
+          "text": "04\nDamaged module photographed\nApollo by the Numbers\nGraph-linked\n\nAfter the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna.\n\nApollo by the Numbers Transearth coast, GET 138:01:48, observations after separation\n\nGraph · Connected to Lovell spots venting through CORROBORATED_BY → CORROBORATED_BY.",
+          "links": [
+            {
+              "text": "Apollo by the Numbers ",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+            }
+          ]
+        }
+      ],
+      "records": 4,
+      "paths": 3,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    },
+    {
+      "id": "C05",
+      "status": "no_evidence",
+      "visible_brief": "Investigation brief\n6.9 ms\nSave brief\n\nThe archive does not provide enough evidence to answer this question.\n\n0\nDirect\nmatches\n+0\nAdded by\nrelationships\nNext lead\nCabin air",
+      "paragraphs": [
+        "The archive does not provide enough evidence to answer this question."
+      ],
+      "expanded_evidence": [],
+      "records": 0,
+      "paths": 0,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    },
+    {
+      "id": "C06",
+      "status": "no_evidence",
+      "visible_brief": "Investigation brief\n9.1 ms\nSave brief\n\nNo cited passage establishes the requested electric charge for that equipment.\n\n0\nDirect\nmatches\n+0\nAdded by\nrelationships\nNext lead\nCabin air",
+      "paragraphs": [
+        "No cited passage establishes the requested electric charge for that equipment."
+      ],
+      "expanded_evidence": [],
+      "records": 0,
+      "paths": 0,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    },
+    {
+      "id": "C07",
+      "status": "supported",
+      "visible_brief": "Investigation brief\n15 ms\nSave brief\n\nPower flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10. [4] Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach. [2] The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles. [1]\n\n1\nDirect\nmatches\n+3\nAdded by\nrelationships\nLINKED SOURCE RECORD\nOdyssey powered up for entry\nApollo 13 Mission Report · §8.9.5 Command Module Activation, printed p. 8-16\nNext lead\nCabin air",
+      "paragraphs": [
+        "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10. [4] Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach. [2] The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles. [1]"
+      ],
+      "expanded_evidence": [
+        {
+          "summary": "01\nAquarius released\nApollo by the Numbers\nDirect match",
+          "text": "01\nAquarius released\nApollo by the Numbers\nDirect match\n\nThe crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles.\n\nApollo by the Numbers Transearth coast, GET 141:30:00.2\n\nFull-text + Vector · Highest fused rank from the mission indexes.",
+          "links": [
+            {
+              "text": "Apollo by the Numbers ",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+            }
+          ]
+        },
+        {
+          "summary": "02\nOdyssey powered up for entry\nApollo 13 Mission Report\nGraph-linked",
+          "text": "02\nOdyssey powered up for entry\nApollo 13 Mission Report\nGraph-linked\n\nOdyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach.\n\nApollo 13 Mission Report GET 140:10 · §8.9.5 Command Module Activation, printed p. 8-16\n\nGraph · Connected to Aquarius released through PRECEDED.",
+          "links": [
+            {
+              "text": "Apollo 13 Mission Report ",
+              "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=81"
+            }
+          ]
+        },
+        {
+          "summary": "03\nPacific splashdown\nApollo by the Numbers\nGraph-linked",
+          "text": "03\nPacific splashdown\nApollo by the Numbers\nGraph-linked\n\nOdyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely.\n\nApollo by the Numbers GET 142:54:41 · Recovery, splashdown at 18:07:41 GMT on April 17\n\nGraph · Connected to Aquarius released through PRECEDED.",
+          "links": [
+            {
+              "text": "Apollo by the Numbers ",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+            }
+          ]
+        },
+        {
+          "summary": "04\nEntry batteries recharged\nApollo 13 flight timeline\nGraph-linked",
+          "text": "04\nEntry batteries recharged\nApollo 13 flight timeline\nGraph-linked\n\nPower flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10.\n\nApollo 13 flight timeline GET 112:05–128:10, power transfer and battery charging\n\nGraph · Connected to Aquarius released through PRECEDED → ENABLED.",
+          "links": [
+            {
+              "text": "Apollo 13 flight timeline ",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+            }
+          ]
+        }
+      ],
+      "records": 4,
+      "paths": 3,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    },
+    {
+      "id": "C08",
+      "status": "no_evidence",
+      "visible_brief": "Investigation brief\n9.6 ms\nSave brief\n\nThe location records do not connect the requested subject to that place.\n\n0\nDirect\nmatches\n+0\nAdded by\nrelationships\nNext lead\nCabin air",
+      "paragraphs": [
+        "The location records do not connect the requested subject to that place."
+      ],
+      "expanded_evidence": [],
+      "records": 0,
+      "paths": 0,
+      "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+      "network": {
+        "http_errors": [],
+        "exceptions": [],
+        "console_errors": [],
+        "runtime_assets": [
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/data/apollo13.rl"
+          ],
+          [
+            200,
+            "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+          ]
+        ],
+        "document_status": 200
+      }
+    }
+  ],
+  "relationship_trial": {
+    "network": {
+      "http_errors": [],
+      "exceptions": [],
+      "console_errors": [],
+      "runtime_assets": [
+        [
+          200,
+          "/apollo-13-flight-recorder/assets/index-BvdKVOX-.js"
+        ],
+        [
+          200,
+          "/apollo-13-flight-recorder/data/apollo13.rl"
+        ],
+        [
+          200,
+          "/apollo-13-flight-recorder/assets/relate_bg-CPJXgeA0.wasm"
+        ]
+      ],
+      "document_status": 200
+    },
+    "intact_record_ids": [
+      "adapter-assembly",
+      "co2-recovery",
+      "co2-rise",
+      "ground-design"
+    ],
+    "intact_path_count": 3,
+    "relationship_choices": [
+      "Square cartridges adapted · verified by → Cabin readings recover",
+      "Cabin CO₂ approaches the limit · addressed by → Square cartridges adapted",
+      "Houston tests a filter adapter · implemented as → Square cartridges adapted"
+    ],
+    "removed_relationships": [
+      {
+        "label": "Houston tests a filter adapter · implemented as → Square cartridges adapted",
+        "excluded": [
+          "ground-design.implemented_as.adapter-assembly"
+        ],
+        "remaining_records": [
+          "adapter-assembly",
+          "co2-recovery",
+          "co2-rise"
+        ],
+        "lost": [
+          "ground-design"
+        ],
+        "remaining_paths": 2
+      },
+      {
+        "label": "Cabin CO₂ approaches the limit · addressed by → Square cartridges adapted",
+        "excluded": [
+          "co2-rise.addressed_by.adapter-assembly"
+        ],
+        "remaining_records": [
+          "adapter-assembly",
+          "co2-recovery",
+          "ground-design"
+        ],
+        "lost": [
+          "co2-rise"
+        ],
+        "remaining_paths": 2
+      },
+      {
+        "label": "Square cartridges adapted · verified by → Cabin readings recover",
+        "excluded": [
+          "adapter-assembly.verified_by.co2-recovery"
+        ],
+        "remaining_records": [
+          "adapter-assembly",
+          "co2-rise",
+          "ground-design"
+        ],
+        "lost": [
+          "co2-recovery"
+        ],
+        "remaining_paths": 2
+      }
+    ],
+    "fully_restored": true,
+    "trace_text": [
+      "MATCH (e:Event)\nSEARCH e IN (FULLTEXT INDEX event_text FOR $terms LIMIT 8) SCORE AS score\nRETURN e.id AS id, score ORDER BY score DESC, id",
+      "MATCH (e:Event)\nSEARCH e IN (VECTOR INDEX event_vector FOR $vector LIMIT 8) SCORE AS score\nRETURN e.id AS id, score ORDER BY score DESC, id",
+      "MATCH p=(seed:Event)-[*1..3]-(e:Event)\nWHERE seed.id IN $seeds AND e <> seed\n  AND all(r IN relationships(p) WHERE r.role = 'evidence' AND NOT r.id IN $excluded)\nRETURN seed.id AS seed, e.id AS id, length(p) AS hops,\n       [n IN nodes(p) | n.id] AS nodes, [r IN relationships(p) | r.id] AS edges\nORDER BY hops, id",
+      "MATCH (e:MissionNode)-[r:DOCUMENTED_BY]->(s:Source)\nWHERE e.id IN $ids AND NOT r.id IN $excluded AND s.id = e.sourceId\nRETURN e.id AS id, e.label AS title, e.summary AS text, e.time AS time,\n       s.id AS sourceId, s.title AS sourceTitle, s.url AS sourceUrl,\n       e.loc AS loc, e.sourceFragment AS sourceFragment\nORDER BY id"
+    ],
+    "trace_dialog": [
+      "Query trace\n\nHow did the crew adapt the square carbon dioxide filters?\n4 executed statements · 3.7 ms total\n\n01 · Full-text search\n3 rows · 0.4 ms\nMATCH (e:Event)\nSEARCH e IN (FULLTEXT INDEX event_text FOR $terms LIMIT 8) SCORE AS score\nRETURN e.id AS id, score ORDER BY score DESC, id\n02 · Vector search\n8 rows · 0.5 ms\nMATCH (e:Event)\nSEARCH e IN (VECTOR INDEX event_vector FOR $vector LIMIT 8) SCORE AS score\nRETURN e.id AS id, score ORDER BY score DESC, id\n03 · Graph traversal\n3 rows · 1.1 ms\nMATCH p=(seed:Event)-[*1..3]-(e:Event)\nWHERE seed.id IN $seeds AND e <> seed\n  AND all(r IN relationships(p) WHERE r.role = 'evidence' AND NOT r.id IN $excluded)\nRETURN seed.id AS seed, e.id AS id, length(p) AS hops,\n       [n IN nodes(p) | n.id] AS nodes, [r IN relationships(p) | r.id] AS edges\nORDER BY hops, id\n04 · Source verification\n4 rows · 0.6 ms\nMATCH (e:MissionNode)-[r:DOCUMENTED_BY]->(s:Source)\nWHERE e.id IN $ids AND NOT r.id IN $excluded AND s.id = e.sourceId\nRETURN e.id AS id, e.label AS title, e.summary AS text, e.time AS time,\n       s.id AS sourceId, s.title AS sourceTitle, s.url AS sourceUrl,\n       e.loc AS loc, e.sourceFragment AS sourceFragment\nORDER BY id"
+    ],
+    "archive_size": 69632,
+    "archive_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "archive_matches_receipt": true,
+    "reimport_matches_default": true
+  },
+  "startup_recovery": {
+    "id": "C08",
+    "prior_failure": "Locator expected to have text 'Relate WASM'\nActual value: Opening Relate \nCall log:\n  - Expect \"to_have_text\" with timeout 60000ms\n  - waiting for get_by_role(\"banner\").get_by_role(\"status\")\n    121 × locator resolved to <span role=\"status\" id=\"db-status\" class=\"db-status \">…</span>\n        - unexpected value \"Opening Relate\"\n\nAria snapshot:\n- status: Opening Relate",
+    "first_attempt_reached_question": false
+  },
+  "recovered_utc": "2026-12-11T03:31:15.153910+00:00",
+  "initial_capture": {
+    "description": "First concurrent capture stopped on a 5-second startup assertion. The first saved C02 receipt was compared before and after the acquisition restart. No wording or settings changed. Final semantic grades use eight unique questions.",
+    "first_C02_sha256": "5c3267cabd22d8948da33236c3171cc1c22ccd7a5945b6879529d857c53f3257",
+    "final_C02_sha256": "5c3267cabd22d8948da33236c3171cc1c22ccd7a5945b6879529d857c53f3257"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": "flight-recorder/receipt-v1",
+  "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "question": "How did the crew adapt the square carbon dioxide filters?",
+  "status": "supported",
+  "excluded_edge_ids": [
+    "co2-rise.addressed_by.adapter-assembly"
+  ],
+  "records": [
+    {
+      "id": "adapter-assembly",
+      "title": "Square cartridges adapted",
+      "text": "Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air.",
+      "source_id": "voice",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=426",
+      "locator": "Tape 62/3–4, printed pp. 419–420, GET 091:10:26–091:12:30",
+      "origin": "seed"
+    },
+    {
+      "id": "co2-recovery",
+      "title": "Cabin readings recover",
+      "text": "With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period.",
+      "source_id": "report",
+      "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=54",
+      "locator": "§6.7 Environmental Control, cartridge performance, printed p. 6-10",
+      "origin": "graph"
+    },
+    {
+      "id": "ground-design",
+      "title": "Houston tests a filter adapter",
+      "text": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+      "source_id": "voice",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387",
+      "locator": "Tape 56/3, printed pp. 380–381, GET 083:54:15",
+      "origin": "graph"
+    }
+  ],
+  "paths": [
+    {
+      "nodes": [
+        "adapter-assembly",
+        "co2-recovery"
+      ],
+      "edges": [
+        {
+          "id": "adapter-assembly.verified_by.co2-recovery",
+          "from": "adapter-assembly",
+          "type": "VERIFIED_BY",
+          "to": "co2-recovery"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "adapter-assembly",
+        "ground-design"
+      ],
+      "edges": [
+        {
+          "id": "ground-design.implemented_as.adapter-assembly",
+          "from": "ground-design",
+          "type": "IMPLEMENTED_AS",
+          "to": "adapter-assembly"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 [Open the workbench](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/) · [Start the guided investigation](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/?demo=1) · [Watch the 90-second demo](https://youtu.be/pUG1QbM8AL4) · [Submitted Devpost entry](https://devpost.com/software/flight-recorder-apollo-13)
 
-[![Apollo 13 investigation workbench](qa/final/overview.png)](deliverables/screenshots/01-workbench.png)
+[![Apollo 13 investigation workbench](qa/public-dec11/final-release/browser/overview.png)](qa/public-dec11/final-release/browser/overview.png)
 
 ## Try it in a minute
 
@@ -100,4 +100,6 @@ See the [test report](qa/TEST_REPORT.md) for browser, native, model and receipt 
 Flight Recorder application code is distributed under the [MIT license](LICENSE).
 
 The original six-question test improved from 1/6 to 6/6 after feedback. Fresh tests were run before their wording was given to the developer. On successive independent sets of 12, 8, 6 and 8, first attempts scored 9, 5, 5 and 7 respectively. The final eight-question result matches its immediate predecessor. The independent audit retains earlier answers, including the radio-frequency false positive that prompted a change. [Question history](https://github.com/lyjlcbhtq/apollo-13-evidence-audit/blob/main/DEC11_REVIEW.md) · [Evidence checks and their limits](qa/public-dec11/DETAIL-GROUNDING.md) · [Two-archive browser tests](qa/public-dec11/final-release/edge-selection.json)
+
+A separate assessor who did not develop the program then froze a different eight-question set and tested the final public website. It passed 5/8. Two documented facts were missed and one unsupported oxygen loss rate was marked as supported. The assessor reproduced the public JavaScript, WASM and archive bytes from the source checkout, verified 14 genuine receipts natively and rejected two altered ones. One cold start exceeded 60 seconds before a fresh visit succeeded. [Independent browser observations](qa/public-dec11/final-release/browser-observations.json) · [Full assessment and scoring](qa/public-dec11/final-release/独立评审.md)
 

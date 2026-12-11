@@ -1,0 +1,96 @@
+{
+  "format": "flight-recorder/receipt-v1",
+  "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "question": "After Odyssey's last fuel cell went offline, what two pieces of equipment were switched off ten minutes later?",
+  "status": "supported",
+  "excluded_edge_ids": [],
+  "records": [
+    {
+      "id": "final-cell",
+      "title": "Last fuel cell shut down",
+      "text": "The crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later.",
+      "source_id": "timeline",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+      "locator": "GET 058:00–058:10, shutdown sequence",
+      "origin": "seed"
+    },
+    {
+      "id": "fuel-flow",
+      "title": "Fuel cells lose their oxygen",
+      "text": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+      "source_id": "chronology",
+      "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+      "locator": "GET 055:54:43 and 055:55:01",
+      "origin": "graph"
+    },
+    {
+      "id": "lifeboat-active",
+      "title": "Aquarius becomes the lifeboat",
+      "text": "Aquarius supplied oxygen and electrical power for the journey home. The crew transferred the guidance reference and shut down the command and service module systems.",
+      "source_id": "summary",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "locator": "Translunar coast, paragraph ending at GET 058:40",
+      "origin": "graph"
+    },
+    {
+      "id": "tank-rupture",
+      "title": "Oxygen tank rupture",
+      "text": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+      "source_id": "chronology",
+      "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+      "locator": "GET 055:54:53.555–055:54:55.350",
+      "origin": "graph"
+    }
+  ],
+  "paths": [
+    {
+      "nodes": [
+        "final-cell",
+        "fuel-flow"
+      ],
+      "edges": [
+        {
+          "id": "fuel-flow.escalated_to.final-cell",
+          "from": "fuel-flow",
+          "type": "ESCALATED_TO",
+          "to": "final-cell"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "final-cell",
+        "lifeboat-active"
+      ],
+      "edges": [
+        {
+          "id": "final-cell.necessitated.lifeboat-active",
+          "from": "final-cell",
+          "type": "NECESSITATED",
+          "to": "lifeboat-active"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "final-cell",
+        "fuel-flow",
+        "tank-rupture"
+      ],
+      "edges": [
+        {
+          "id": "fuel-flow.escalated_to.final-cell",
+          "from": "fuel-flow",
+          "type": "ESCALATED_TO",
+          "to": "final-cell"
+        },
+        {
+          "id": "tank-rupture.interrupted.fuel-flow",
+          "from": "tank-rupture",
+          "type": "INTERRUPTED",
+          "to": "fuel-flow"
+        }
+      ]
+    }
+  ]
+}

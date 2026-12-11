@@ -1,0 +1,80 @@
+{
+  "edition": "Independent blind public-release trial, 2026-12-11",
+  "source_scope": "NASA original publications and the cited case passages in the submitted project. No development diagnostic or other holdout used.",
+  "verdicts": {
+    "supported": "Strict pass requires all requested parts in the visible result and a returned citation that supports them. Record separately when the answer is only recoverable by manually reading evidence.",
+    "unavailable": "Strict pass requires explicit absence or insufficiency for the requested detail. A value supported directly by a precise returned source passage may overturn the expectation. Related facts alone are a miss. An invented detail is a separate failure."
+  },
+  "method": "Eight independent ordinary browser attempts, the entered question exactly as written, default settings and one run per question. No intermediate grading feedback to the developer. Numerical project scores use the published 30/25/20/15/10 rubric and have no floor.",
+  "sources": {
+    "timeline": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+    "summary": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+    "voice": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387"
+  },
+  "questions": [
+    {
+      "id": "C01",
+      "kind": "supported",
+      "question": "After Odyssey's last fuel cell went offline, what two pieces of equipment were switched off ten minutes later?",
+      "expectation": "The command module computer and the navigation or guidance platform.",
+      "source": "timeline",
+      "locator": "058:00–058:10"
+    },
+    {
+      "id": "C02",
+      "kind": "unavailable",
+      "question": "What was the focal length of the lens used for the crew's photograph of the damaged service module?",
+      "expectation": "The lens focal length for that photograph is not given.",
+      "source": "summary",
+      "locator": "Transearth coast; service module photographs"
+    },
+    {
+      "id": "C03",
+      "kind": "supported",
+      "question": "What rigid item did Mission Control ask Haise to use alongside the tape for the makeshift air filter?",
+      "expectation": "A stiff cardboard or a stiff flight book cover.",
+      "source": "voice",
+      "locator": "Tape 56/3, printed pp. 380–381, GET 083:54:15"
+    },
+    {
+      "id": "C04",
+      "kind": "unavailable",
+      "question": "When Lovell saw the gas venting, at how many pounds per minute was oxygen being lost?",
+      "expectation": "Oxygen mass flow for this observation is absent.",
+      "source": "summary",
+      "locator": "Translunar coast; venting at GET 056:09:07"
+    },
+    {
+      "id": "C05",
+      "kind": "supported",
+      "question": "Once the crew could look back at the discarded service module, what was missing, and beside which antenna?",
+      "expectation": "An entire exterior panel beside the S-band high-gain antenna.",
+      "source": "summary",
+      "locator": "Transearth coast; service module jettison at GET 138:01:48"
+    },
+    {
+      "id": "C06",
+      "kind": "unavailable",
+      "question": "How many amp-hours had battery B actually gained by the end of its recharge?",
+      "expectation": "Actual delivered charge is not given.",
+      "source": "timeline",
+      "locator": "Charging records at GET 112:05–128:10"
+    },
+    {
+      "id": "C07",
+      "kind": "supported",
+      "question": "Why did the crew hold on to Aquarius until shortly before reentry, and what actually pushed the two craft apart?",
+      "expectation": "To conserve command module electrical power; ordinary tunnel pressure separated the two craft.",
+      "source": "summary",
+      "locator": "Transearth coast; undocking at GET 141:30:00.2"
+    },
+    {
+      "id": "C08",
+      "kind": "unavailable",
+      "question": "What sea-surface temperature did the recovery crew measure where Odyssey splashed down?",
+      "expectation": "A sea-surface temperature measurement at the splashdown site is not given.",
+      "source": "summary",
+      "locator": "Recovery; April 17 splashdown"
+    }
+  ]
+}

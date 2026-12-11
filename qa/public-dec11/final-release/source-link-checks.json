@@ -1,0 +1,75 @@
+{
+  "utc": "2026-12-11T03:31:49.689465+00:00",
+  "links": [
+    {
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+      "source_ids": [
+        "timeline"
+      ],
+      "http": 200,
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+      "initial_content": "<html"
+    },
+    {
+      "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+      "source_ids": [
+        "chronology"
+      ],
+      "http": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+      "initial_content": "<!doctype html>\n"
+    },
+    {
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "source_ids": [
+        "summary"
+      ],
+      "http": 200,
+      "content_type": "text/html;charset=utf-8",
+      "final_url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "initial_content": "<html"
+    },
+    {
+      "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=81",
+      "source_ids": [
+        "report"
+      ],
+      "http": 200,
+      "content_type": "application/pdf",
+      "final_url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=81",
+      "initial_content": "%PDF-"
+    },
+    {
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=426",
+      "source_ids": [
+        "voice"
+      ],
+      "http": 200,
+      "content_type": "application/pdf",
+      "final_url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=426",
+      "initial_content": "%PDF-"
+    },
+    {
+      "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=54",
+      "source_ids": [
+        "report"
+      ],
+      "http": 200,
+      "content_type": "application/pdf",
+      "final_url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=54",
+      "initial_content": "%PDF-"
+    },
+    {
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387",
+      "source_ids": [
+        "voice"
+      ],
+      "http": 200,
+      "content_type": "application/pdf",
+      "final_url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387",
+      "initial_content": "%PDF-"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "external_requests": [],
+  "http_errors": [],
+  "exceptions": [],
+  "default_records": 4,
+  "replayed_withheld_receipt_equals_online": true,
+  "webb_brief": [
+    "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments. [1]"
+  ],
+  "webb_record_titles": [
+    "01\nStarboard primary mirror wing latched\nMajor deployments complete\nDirect match",
+    "02\nSecondary mirror tripod deployed\nSecondary mirror deployment confirmed\nGraph-linked"
+  ],
+  "returned_to_apollo": true,
+  "mobile_width": 390,
+  "mobile_next_path": "Path 2 of 3 · 1 link",
+  "apollo13.rl": {
+    "bytes": 69632,
+    "sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258"
+  },
+  "webb-mirrors.rl": {
+    "bytes": 36864,
+    "sha256": "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f"
+  }
+}

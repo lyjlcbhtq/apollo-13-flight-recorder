@@ -1,5 +1,6 @@
 """Exercise every displayed cabin-air relationship in anonymous Chromium."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -63,6 +64,16 @@ def run(url, output):
             expect(page.locator("#brief .answer")).to_contain_text("starboard")
             if width == 1440:
                 page.screenshot(path=output/"webb-public.jpg", type="jpeg", quality=95, animations="disabled")
+            page.get_by_role("button", name="Withhold link", exact=True).click()
+            expect(page.locator("#ledger-count")).to_have_text("1")
+            expect(page.locator("#brief .answer")).to_contain_text("starboard")
+            page.get_by_role("button", name="Restore link", exact=True).click()
+            expect(page.locator("#ledger-count")).to_have_text("2")
+            with page.expect_download() as archive_download:
+                page.get_by_role("button", name="Save .rl", exact=True).click()
+            archived = Path(temp) / "exported-webb.rl"
+            archive_download.value.save_as(archived)
+            assert sha256(archived.read_bytes()).hexdigest() == "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f"
             page.get_by_role("button", name="Sources", exact=True).click()
             announcement = page.locator(".source-item").filter(has_text="Major deployments complete").get_by_role("link", name="Open source")
             expect(announcement).to_have_attribute("href", "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/")
@@ -70,7 +81,8 @@ def run(url, output):
             expect(page.locator("#case-title")).to_have_text("Apollo 13")
             expect(picker).to_have_value("adapter-assembly.verified_by.co2-recovery")
             result["sessions"].append({"width": width, "comparisons": samples, "default_restored_on_new_query": True,
-                                       "webb_answer": "starboard", "returned_to_apollo": True})
+                                       "webb_answer": "starboard", "webb_record_counts": [2, 1, 2],
+                                       "webb_export_byte_identical": True, "returned_to_apollo": True})
             page.close()
         browser.close()
     assert not result["errors"], result["errors"]
