@@ -1,0 +1,328 @@
+{
+  "engine_revision": "c6bc0407abaa25f0d21d0be9dff91e16a8702530",
+  "protocol": "Public regression diagnostics; inspect displayed text and its referenced source.",
+  "groups": {
+    "initial": {
+      "passed": 7,
+      "total": 7,
+      "fixture_sha256": "21ba6c166f93a33f02cd0fe488036b8388151ddadcc3f8e09e42ea676e79f55e",
+      "results": [
+        {
+          "id": "J1",
+          "question": "What could Lovell actually see outside after the alarm?",
+          "status": "supported",
+          "answer": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling. [1]",
+          "cited_records": {
+            "venting": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "J2",
+          "question": "How did Houston make spare carbon dioxide cartridges usable in the lifeboat?",
+          "status": "supported",
+          "answer": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed. [4] Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air. [2] With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period. [3]",
+          "cited_records": {
+            "ground-design": {
+              "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387",
+              "locator": "Tape 56/3, printed pp. 380–381, GET 083:54:15"
+            },
+            "adapter-assembly": {
+              "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=426",
+              "locator": "Tape 62/3–4, printed pp. 419–420, GET 091:10:26–091:12:30"
+            },
+            "co2-recovery": {
+              "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=54",
+              "locator": "§6.7 Environmental Control, cartridge performance, printed p. 6-10"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "J3",
+          "question": "Why did they need an engine firing to get back onto a path home?",
+          "status": "supported",
+          "answer": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing. [2] The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth. [1]",
+          "cited_records": {
+            "outbound-course": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+              "locator": "GET 030:40:49.65, midcourse correction"
+            },
+            "free-return-burn": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Translunar coast, GET 061:29:43.49"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "J4",
+          "question": "How did Odyssey get enough power for the trip through the atmosphere?",
+          "status": "supported",
+          "answer": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10. [2] Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach. [1]",
+          "cited_records": {
+            "battery-charge": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+              "locator": "GET 112:05–128:10, power transfer and battery charging"
+            },
+            "cm-restart": {
+              "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=81",
+              "locator": "§8.9.5 Command Module Activation, printed p. 8-16"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "J5",
+          "question": "When and where did the three astronauts finally come down?",
+          "status": "supported",
+          "answer": "Mission elapsed time was 142:54:41. Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely. [1]",
+          "cited_records": {
+            "splashdown": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Recovery, splashdown at 18:07:41 GMT on April 17"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "J6",
+          "question": "What flavor of birthday cake did the Apollo 13 crew eat?",
+          "status": "no_evidence",
+          "answer": "The archive does not provide enough evidence to answer this question.",
+          "cited_records": {},
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "J7",
+          "question": "Would another oxygen tank fan have guaranteed a safe lunar landing?",
+          "status": "no_evidence",
+          "answer": "These flight records document what happened. They cannot establish the outcome of that hypothetical scenario.",
+          "cited_records": {},
+          "pass": true,
+          "failed_checks": []
+        }
+      ]
+    },
+    "second": {
+      "passed": 6,
+      "total": 6,
+      "fixture_sha256": "a9d94439f04369597637a2b23a8a1c167f6061606044d18be744c11e3b43a664",
+      "results": [
+        {
+          "id": "H1",
+          "question": "Which astronaut called Houston first about the accident?",
+          "status": "supported",
+          "answer": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B. [1]",
+          "cited_records": {
+            "crew-call": {
+              "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+              "locator": "GET 055:55:20–055:55:35, Swigert and Lovell"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "H2",
+          "question": "How long did the descent engine run to restore the free-return course?",
+          "status": "supported",
+          "answer": "The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth. [1]",
+          "cited_records": {
+            "free-return-burn": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Translunar coast, GET 061:29:43.49"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "H3",
+          "question": "At what time did the crew release Aquarius?",
+          "status": "supported",
+          "answer": "Mission elapsed time was 141:30:00.2. The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles. [1]",
+          "cited_records": {
+            "lunar-jettison": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Transearth coast, GET 141:30:00.2"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "H4",
+          "question": "Which batteries were charged before reentry?",
+          "status": "supported",
+          "answer": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10. [1]",
+          "cited_records": {
+            "battery-charge": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+              "locator": "GET 112:05–128:10, power transfer and battery charging"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "H5",
+          "question": "What stocks did the commander own?",
+          "status": "no_evidence",
+          "answer": "The archive does not provide enough evidence to answer this question.",
+          "cited_records": {},
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "H6",
+          "question": "Which company insured the flight and what was the premium?",
+          "status": "no_evidence",
+          "answer": "The archive does not provide enough evidence to answer this question.",
+          "cited_records": {},
+          "pass": true,
+          "failed_checks": []
+        }
+      ]
+    },
+    "public_six": {
+      "passed": 1,
+      "total": 6,
+      "fixture_sha256": "fba232aae32d443b6b8a6606fe9e52a4c549b5c1678b26da2bd05b7e2fcb22fd",
+      "results": [
+        {
+          "id": "P1",
+          "question": "Where did the astronauts lift off, and which lunar landing site were they originally heading for?",
+          "status": "supported",
+          "answer": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing. [1]",
+          "cited_records": {
+            "outbound-course": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+              "locator": "GET 030:40:49.65, midcourse correction"
+            }
+          },
+          "pass": false,
+          "failed_checks": [
+            "Missing linked public source in displayed citation for launch",
+            "Missing Kennedy Space Center in the claim citing launch",
+            "Missing Fra Mauro in the claim citing launch"
+          ]
+        },
+        {
+          "id": "P2",
+          "question": "When the discarded service module was photographed, what part was missing and what antenna was it next to?",
+          "status": "supported",
+          "answer": "Mission elapsed time was 138:01:48. After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna. [1]",
+          "cited_records": {
+            "service-separation": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Transearth coast, GET 138:01:48, observations after separation"
+            }
+          },
+          "pass": true,
+          "failed_checks": []
+        },
+        {
+          "id": "P3",
+          "question": "On the Apollo 13 roster, who was the lunar module pilot and who was the command module pilot?",
+          "status": "supported",
+          "answer": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro. [1]",
+          "cited_records": {
+            "launch": {
+              "url": "https://www.nasa.gov/mission/apollo-13/",
+              "locator": "Mission overview and crew"
+            }
+          },
+          "pass": false,
+          "failed_checks": [
+            "Missing linked public source in displayed citation for haise",
+            "Missing Fred Haise in the claim citing haise",
+            "Missing lunar module pilot in the claim citing haise",
+            "Missing linked public source in displayed citation for swigert",
+            "Missing Jack Swigert in the claim citing swigert",
+            "Missing command module pilot in the claim citing swigert"
+          ]
+        },
+        {
+          "id": "N1",
+          "question": "Which crew member held the camera when the damaged service module was photographed?",
+          "status": "supported",
+          "answer": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna. [1]",
+          "cited_records": {
+            "service-separation": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Transearth coast, GET 138:01:48, observations after separation"
+            }
+          },
+          "pass": false,
+          "failed_checks": [
+            "Expected an explicit abstention and empty evidence."
+          ]
+        },
+        {
+          "id": "N2",
+          "question": "From which numbered launch pad did the crew depart Kennedy Space Center?",
+          "status": "supported",
+          "answer": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro. [1]",
+          "cited_records": {
+            "launch": {
+              "url": "https://www.nasa.gov/mission/apollo-13/",
+              "locator": "Mission overview and crew"
+            }
+          },
+          "pass": false,
+          "failed_checks": [
+            "Expected an explicit abstention and empty evidence."
+          ]
+        },
+        {
+          "id": "N3",
+          "question": "Which ship recovered the crew after Odyssey splashed down in the South Pacific?",
+          "status": "supported",
+          "answer": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely. [1]",
+          "cited_records": {
+            "splashdown": {
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+              "locator": "Recovery, splashdown at 18:07:41 GMT on April 17"
+            }
+          },
+          "pass": false,
+          "failed_checks": [
+            "Expected an explicit abstention and empty evidence."
+          ]
+        }
+      ]
+    }
+  },
+  "store_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "edge_ablation": {
+    "question": "How did the crew adapt the square carbon dioxide filters?",
+    "withheldId": "adapter-assembly.verified_by.co2-recovery",
+    "original": [
+      "adapter-assembly",
+      "co2-recovery",
+      "co2-rise",
+      "ground-design"
+    ],
+    "withheld": [
+      "adapter-assembly",
+      "co2-rise",
+      "ground-design"
+    ],
+    "checks": {
+      "preservedSeeds": true,
+      "removedVerification": true,
+      "retainedOtherRecords": true,
+      "restored": true
+    }
+  }
+}

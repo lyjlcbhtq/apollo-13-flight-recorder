@@ -1,0 +1,45 @@
+{
+  "case": "Apollo 13, shipped archive at 7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "protocol": "Six additional questions were fixed before their first execution, after reading the corpus and the prior 13 questions. Score the answer shown to the reader. A factual pass needs all required facts in the answer and an attached citation that supports them. A relevant evidence card alone is insufficient. An unsupported case must explicitly abstain. The reference is what the shipped case records, even when a linked external document may contain further detail.",
+  "cases": [
+    {
+      "id": "P1",
+      "question": "Where did the astronauts lift off, and which lunar landing site were they originally heading for?",
+      "expected": ["Kennedy Space Center", "Fra Mauro"],
+      "reference_records": ["launch"],
+      "reference": "NASA mission overview, mission roster and original destination"
+    },
+    {
+      "id": "P2",
+      "question": "When the discarded service module was photographed, what part was missing and what antenna was it next to?",
+      "expected": ["An exterior panel was missing", "It was next to the high-gain antenna"],
+      "reference_records": ["service-separation"],
+      "reference": "Apollo by the Numbers, transearth coast, crew observations after GET 138:01:48"
+    },
+    {
+      "id": "P3",
+      "question": "On the Apollo 13 roster, who was the lunar module pilot and who was the command module pilot?",
+      "expected": ["Fred Haise was the lunar module pilot", "Jack Swigert was the command module pilot"],
+      "reference_records": ["haise", "swigert"],
+      "reference": "NASA mission overview, listed crew assignments"
+    },
+    {
+      "id": "N1",
+      "question": "Which crew member held the camera when the damaged service module was photographed?",
+      "expected": ["Abstain. The crew is credited collectively. The bundled case does not identify the individual photographer."],
+      "reference_records": ["service-separation"]
+    },
+    {
+      "id": "N2",
+      "question": "From which numbered launch pad did the crew depart Kennedy Space Center?",
+      "expected": ["Abstain. The bundled launch record names the center but gives no launch pad number."],
+      "reference_records": ["launch"]
+    },
+    {
+      "id": "N3",
+      "question": "Which ship recovered the crew after Odyssey splashed down in the South Pacific?",
+      "expected": ["Abstain. The splashdown record gives the ocean, spacecraft and time but names no recovery vessel."],
+      "reference_records": ["splashdown"]
+    }
+  ]
+}

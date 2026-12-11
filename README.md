@@ -95,3 +95,5 @@ See the [test report](qa/TEST_REPORT.md) for browser, native, model and receipt 
 
 Flight Recorder application code is distributed under the [MIT license](LICENSE).
 
+The December 11 evidence-coverage report compares the original and revised retrieval engine on the same Apollo file. The published six-question set improved from 1/6 to 6/6. A final independent set scored 5/6 and exposes a remaining error on an undocumented radio frequency. [Questions, results and offline release checks](reviews/evidence-coverage.md)
+

@@ -1,0 +1,66 @@
+{
+  "format": "flight-recorder/receipt-v1",
+  "database_sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "question": "Who were the lunar module pilot and command module pilot?",
+  "status": "supported",
+  "excluded_edge_ids": [],
+  "records": [
+    {
+      "id": "launch",
+      "title": "Launch from Kennedy",
+      "text": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro.",
+      "source_id": "overview",
+      "url": "https://www.nasa.gov/mission/apollo-13/",
+      "locator": "Mission overview and crew",
+      "origin": "seed"
+    },
+    {
+      "id": "haise",
+      "title": "Fred Haise",
+      "text": "Apollo 13 lunar module pilot.",
+      "source_id": "overview",
+      "url": "https://www.nasa.gov/mission/apollo-13/",
+      "locator": "",
+      "origin": "graph"
+    },
+    {
+      "id": "swigert",
+      "title": "Jack Swigert",
+      "text": "Apollo 13 command module pilot.",
+      "source_id": "overview",
+      "url": "https://www.nasa.gov/mission/apollo-13/",
+      "locator": "",
+      "origin": "graph"
+    }
+  ],
+  "paths": [
+    {
+      "nodes": [
+        "launch",
+        "haise"
+      ],
+      "edges": [
+        {
+          "id": "launch.carried.haise",
+          "from": "launch",
+          "type": "CARRIED",
+          "to": "haise"
+        }
+      ]
+    },
+    {
+      "nodes": [
+        "launch",
+        "swigert"
+      ],
+      "edges": [
+        {
+          "id": "launch.carried.swigert",
+          "from": "launch",
+          "type": "CARRIED",
+          "to": "swigert"
+        }
+      ]
+    }
+  ]
+}

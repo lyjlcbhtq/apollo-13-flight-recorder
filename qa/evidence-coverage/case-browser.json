@@ -1,0 +1,99 @@
+{
+  "browser": "158.0.8127.108",
+  "engine_revision": "082b1ea5db2d028749509642c77b2ab6c2648d4a",
+  "javascript": "index-DprcjaSn.js",
+  "javascript_sha256": "c2d7d871080c4afd958e0283635ae97c4a1741df2173d5513c8da6ccba66273a",
+  "assertions": [
+    {
+      "case": "Apollo 13",
+      "question": "Who were the lunar module pilot and command module pilot?",
+      "displayed": "Fred Haise — Apollo 13 lunar module pilot. [2] Jack Swigert — Apollo 13 command module pilot. [3]",
+      "displayed_citations": [
+        "haise",
+        "swigert"
+      ]
+    },
+    {
+      "case": "Apollo 13",
+      "question": "Which crew member held the camera when the damaged service module was photographed?",
+      "displayed": "The matching record credits the group. It does not identify the individual responsible for this action.",
+      "displayed_citations": []
+    },
+    {
+      "case": "Apollo 13",
+      "question": "Which astronaut reported that the first filter adapter had been assembled?",
+      "displayed": "Jack Swigert [2]. Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air. [1]",
+      "displayed_citations": [
+        "swigert",
+        "adapter-assembly"
+      ]
+    },
+    {
+      "case": "Apollo 13",
+      "question": "How many inches wide was the missing exterior panel?",
+      "displayed": "No cited passage establishes the requested dimension of that object.",
+      "displayed_citations": []
+    },
+    {
+      "case": "Apollo 13",
+      "question": "Which fuel cell did the crew shut down, and how long afterwards did the command module computer and navigation platform follow?",
+      "displayed": "The crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later. [1]",
+      "displayed_citations": [
+        "final-cell"
+      ]
+    },
+    {
+      "case": "Apollo 13",
+      "question": "Where did Odyssey splash down and on what calendar date?",
+      "displayed": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely. [1]",
+      "displayed_citations": [
+        "splashdown"
+      ]
+    },
+    {
+      "case": "Apollo 13",
+      "question": "How many amp-hours did battery B receive when charging began at 126:10?",
+      "displayed": "No cited passage establishes the requested electric charge for that equipment.",
+      "displayed_citations": []
+    },
+    {
+      "case": "Field survey",
+      "question": "Which individual photographed the calibration board?",
+      "displayed": "Sol Ren [2]. Sol Ren photographed the calibration board before checking the mast. [1]",
+      "displayed_citations": [
+        "surveyor",
+        "calibration"
+      ]
+    },
+    {
+      "case": "Field survey",
+      "question": "Which individual photographed the cracked housing?",
+      "displayed": "The matching record credits the group. It does not identify the individual responsible for this action.",
+      "displayed_citations": []
+    },
+    {
+      "case": "Field survey",
+      "question": "Which vessel collected the team?",
+      "displayed": "The team arrived at Tide Pool. The recovery vessel Moorhen collected the team. [1]",
+      "displayed_citations": [
+        "arrival"
+      ]
+    },
+    {
+      "case": "Webb",
+      "question": "Which primary mirror wing latched?",
+      "displayed": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments. [1]",
+      "displayed_citations": [
+        "wing"
+      ]
+    }
+  ],
+  "role_receipt_replayed": true,
+  "both_role_citations_opened": true,
+  "locally_imported_sha256": {
+    "field-survey.rl": "3748a35b38711820ed52061ff88add009da9a68cc42e1c937145306f9ac6a2c8",
+    "judge-webb.rl": "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f"
+  },
+  "external_requests": [],
+  "page_errors": []
+}
