@@ -4,6 +4,7 @@ import { prepareCase } from '../engine/case-data.js';
 import { words } from '../engine/features.js';
 import { investigate } from '../engine/retrieval.js';
 import { batches, indexes } from '../engine/schema.js';
+import { findRelatedReading } from '../engine/related-reading.js';
 
 export async function openFixture(url) {
   await init({
@@ -27,6 +28,7 @@ export async function openFixture(url) {
   const vocabulary = new Set(input.events.flatMap((e) => words([e.label, e.summary, e.aliases].join(' '))));
   return {
     search: (q, options) => investigate(read, graph, vocabulary, q, options),
+    relatedPassages: (q, excluded) => findRelatedReading(read, q, excluded),
     close: () => database.free(),
   };
 }

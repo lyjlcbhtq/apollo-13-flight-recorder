@@ -5,7 +5,7 @@ import { duration, html, icon, plural, webLink } from './ui.js';
 import { saveReceipt } from './receipt.js';
 import { replayReceipt } from './replay.js';
 import { renderModelFollowUp } from './model-followup.js';
-import { passageForm, bindPassageForm } from './source-passages.js';
+import { passageForm, bindPassageForm, relatedReadingHtml } from './source-passages.js';
 import './source-passages.css';
 
 const byId = id => document.getElementById(id);
@@ -193,6 +193,7 @@ function renderBrief() {
   const preview = source ? `<div class="source-preview"><div class="eyebrow">${labels[source.origin] || 'Source record'}</div><button data-action="record" data-id="${html(source.id)}">${html(source.title)}${icon('arrow-down',14)}</button><small>${html([source.sourceTitle,source.loc].filter(Boolean).join(' · '))}</small></div>` : '';
   const change = delta ? `<div class="change-detail"><strong>${delta.sameSeeds ? 'Same direct matches.' : 'Direct matches changed.'}</strong> ${delta.lost.length ? 'No longer returned: ' + html(delta.lost.map(item => item.title).join(', ')) + '.' : 'Every previous record remains reachable.'}</div>` : '';
   byId('brief').innerHTML = `<div class="answer">${answerHtml(result.answer, records)}</div>
+    ${relatedReadingHtml(result,state.mission,state.withheld ? [state.withheld] : [])}
     ${result.status === 'no_evidence' ? '<div class="passage-shortcut"><button class="outline-button" data-action="open-passages">Search source passages</button><span>Look up words in the open file.</span></div>' : ''}
     <div class="retrieval-metrics"><button class="metric" data-action="metric" data-id="seed"><strong>${direct.length}</strong><span>Direct<br>matches</span>${icon('arrow-down',13)}</button><button class="metric graph" data-action="metric" data-id="graph"><strong>+${graphRecords.length}</strong><span>Added by<br>relationships</span>${icon('arrow-down',13)}</button></div>
     ${change}${preview}${next ? `<div class="follow-up"><span>Next lead</span><button data-action="lead" data-id="${html(next.id)}" title="${html(next.question)}">${html(next.shortLabel)} ${icon('arrow-right',13)}</button></div>` : ''}`;

@@ -1,0 +1,13 @@
+{
+  "fixture":"fictional-conservation.json",
+  "criteria":"A reader asks exactly the supplied question. For an unverified answer, a related passage should be visible without a second query. At most two passages may appear. A useful match must include the expected stored record, its exact text, citation and locator. Off-topic controls should show no passages. The content of a related passage may still leave the question unresolved.",
+  "cases":[
+    {"question":"Which adhesive brand was used on the atlas hinge?","expected":"hinge"},
+    {"question":"What was the shelf number for the blue varnish sample?","expected":"varnish"},
+    {"question":"How much did the velvet frame lining cost?","expected":"frame"},
+    {"question":"Who cleaned the glass camera lens?","expected":"lens"},
+    {"question":"What did the bakery charge for a cinnamon loaf?","expected":null},
+    {"question":"Where can I buy a glass coffee mug?","expected":null},
+    {"question":"Which football team signed the velvet rabbit?","expected":null}
+  ]
+}

@@ -12,3 +12,6 @@
 .passage-results li{border-top:1px solid #cfdbda;padding:.8rem 0 .25rem;margin-top:.65rem;overflow-wrap:anywhere}
 .passage-results h4{margin:0;font-size:.97rem}.passage-results p{margin:.35rem 0 .55rem;font-size:.94rem}
 .passage-results li>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .65rem}
+.related-reading{margin:1rem 0;padding:.85rem 1rem;background:#f6f9f8;border-left:2px solid #8ca6a3;border-radius:.2rem}
+.related-reading h3{margin:0;font-size:1rem}
+.related-reading .related-note{margin:.3rem 0;color:#4d5961;font-size:.84rem;line-height:1.45}

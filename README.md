@@ -6,6 +6,8 @@
 
 [![Apollo 13 investigation workbench](qa/public-dec11/final-release/browser/overview.png)](qa/public-dec11/final-release/browser/overview.png)
 
+When a question asks for a fact the investigator cannot establish, the brief can still suggest up to two related records from the open case. Follow the publication link to check the printed page yourself. In a classroom exercise the first suggestion located both Apollo carbon dioxide readings on the same report page. The automatic answer and the records suggested for reading are evaluated separately. [Classroom task and held-out questions](qa/dec12-final-jury/FLAGSHIP_INDEPENDENT_REVIEW.md)
+
 ## Try it in a minute
 
 **Download and run offline.** Extract [the prebuilt ZIP](deliverables/flight-recorder-offline.zip). Double-click **Open Flight Recorder.cmd** on Windows, or run `python3 serve_release.py` on macOS or Linux. Python 3.8+ and a current Chromium browser are sufficient. The archive includes the application, Relate WASM, fonts and database. The browser opens on a loopback address.

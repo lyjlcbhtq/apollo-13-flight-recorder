@@ -1,0 +1,14 @@
+{
+  "sources":[
+    {"id":"bench","title":"Fictional conservation bench log","url":"https://example.org/bench.pdf","publisher":"Synthetic test fixture"},
+    {"id":"stores","title":"Fictional materials register","url":"https://example.org/stores","publisher":"Synthetic test fixture"}
+  ],
+  "events":[
+    {"id":"hinge","label":"Atlas hinge repair","summary":"A linen guard supported the split atlas hinge while the adhesive cured.","aliases":"cover repair binding fabric","sourceId":"bench","loc":"Bench log, page 3","sourceFragment":"#page=3"},
+    {"id":"varnish","label":"Blue varnish sample stored","summary":"The blue varnish sample was placed in the north cabinet in a sealed jar.","aliases":"pigment storage glass","sourceId":"stores","loc":"Materials register, row 8"},
+    {"id":"frame","label":"Velvet frame lining","summary":"The frame's velvet lining was brushed to lift surface dust.","aliases":"textile cleaning","sourceId":"bench","loc":"Bench log, page 4","sourceFragment":"#page=4"},
+    {"id":"lens","label":"Camera lens cleaning","summary":"A glass camera lens was wiped with a dry cloth before photography.","aliases":"optics","sourceId":"bench","loc":"Bench log, page 5","sourceFragment":"#page=5"},
+    {"id":"return","label":"Atlas returned to storage","summary":"The restored atlas went to the shaded cabinet after the closure straps were replaced.","aliases":"return binding cover","sourceId":"stores","loc":"Materials register, row 9"}
+  ],
+  "evidenceLinks":[["hinge","PRECEDED","return","earlier treatment","bench"]]
+}

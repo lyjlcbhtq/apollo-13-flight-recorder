@@ -10,6 +10,16 @@ RETURN DISTINCT n.id AS id, n.label AS label, n.summary AS text, n.loc AS loc,
        CASE WHEN toLower(n.summary) CONTAINS $phrase THEN 0 ELSE 1 END AS rank
 ORDER BY rank, label, id LIMIT 13`;
 
+export function passageRow(r) {
+  let sourceUrl = '';
+  try {
+    const href = new URL(r.sourceUrl);
+    if (typeof r.fragment === 'string' && r.fragment.startsWith('#')) href.hash = r.fragment;
+    if (['https:','http:'].includes(href.protocol)) sourceUrl=href.href;
+  } catch { /* The UI still displays the stored source title and locator. */ }
+  return {id:r.id, label:r.label, text:r.text, loc:r.loc || '', sourceTitle:r.sourceTitle, sourceUrl};
+}
+
 export function findSourcePassages(read, input) {
   const query = String(input ?? '').trim();
   const terms = query.toLowerCase().split(/\s+/u);
@@ -17,13 +27,5 @@ export function findSourcePassages(read, input) {
     return {status:'invalid', rows:[], more:false};
   }
   const rows = read(statement, {first:terms[0], second:terms[1] || '', phrase:terms.join(' ')}).rows;
-  return {status:'ok', more:rows.length>cap, rows:rows.slice(0,cap).map(r => {
-    let sourceUrl = '';
-    try {
-      const href = new URL(r.sourceUrl);
-      if (typeof r.fragment === 'string' && r.fragment.startsWith('#')) href.hash = r.fragment;
-      if (['https:','http:'].includes(href.protocol)) sourceUrl=href.href;
-    } catch { /* The UI still displays the stored source title and locator. */ }
-    return {id:r.id, label:r.label, text:r.text, loc:r.loc || '', sourceTitle:r.sourceTitle, sourceUrl};
-  })};
+  return {status:'ok', more:rows.length>cap, rows:rows.slice(0,cap).map(passageRow)};
 }
