@@ -1,6 +1,13 @@
+import { coordinatedDates, milestoneRequest } from './milestones.js';
+import { documentedRelationRequest } from './documented-relations.js';
+
 // Split explicit independent questions only. A list of roles or requested
 // places is resolved together by its own evidence validator.
 export function independentClauses(question, classify) {
+  const dated = coordinatedDates(question);
+  if (dated) return dated;
+  if (milestoneRequest(question)?.joint) return [];
+  if (documentedRelationRequest(question)?.joint) return [];
   const shared = question.match(
     /^\s*(when|where)\s+and\s+(when|where)\s+((?:did|does|do|is|are|was|were|has|have|had)\b.+)/i
   );

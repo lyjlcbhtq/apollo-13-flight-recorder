@@ -16,6 +16,46 @@ await init({ module_or_path: await readFile(new URL(import.meta.resolve('@relate
 const mission = await openMission(bytes);
 after(() => mission.close());
 
+test('the two Webb deployment dates are independently cited and cannot be read from the Apollo case', async () => {
+  const webb = await openMission(await readFile(join(root, 'public', 'data', 'webb-mirrors.rl')));
+  try {
+    const q = 'When did the secondary mirror support deploy and the starboard wing latch?';
+    const result = webb.search(q);
+    assert.equal(result.status, 'supported');
+    assert.match(result.answer, /January 5, 2022.*\[1\].*January 8, 2022.*\[2\]/);
+    assert.deepEqual(result.evidence.map(({ id }) => id), ['secondary', 'wing']);
+    for (const [i, date] of ['2022/01/05', '2022/01/08'].entries()) {
+      assert.ok(result.evidence[i].sourceUrl.startsWith('https://science.nasa.gov/blogs/webb/' + date + '/'));
+    }
+    for (const edge of ['secondary.documented_by.s-secondary', 'wing.documented_by.s-wing']) {
+      const without = webb.search(q, { excludeEdgeIds: [edge] });
+      assert.equal(without.status, 'no_evidence');
+      assert.deepEqual(without.evidence, []);
+      assert.deepEqual(without.claims, []);
+    }
+    assert.equal(mission.search(q).status, 'no_evidence');
+  } finally {
+    webb.close();
+  }
+});
+
+test('venting observations do not certify the oxygen mass flow rate', () => {
+  for (const question of [
+    'When Lovell saw the gas venting, at how many pounds per minute was oxygen being lost?',
+    'What was the oxygen mass flow rate when the crew saw gas escaping?',
+    'How many pounds of oxygen did Apollo 13 lose per minute while the gas was venting?',
+    'At what rate was oxygen escaping from the spacecraft?',
+    'What was the oxygen leak rate when the crew saw gas escaping?',
+    'How fast was oxygen leaking?',
+  ]) {
+    const result = mission.search(question);
+    assert.equal(result.status, 'no_evidence', question);
+    assert.deepEqual(result.evidence, []);
+    assert.deepEqual(result.claims, []);
+    assert.match(result.answer, /flow rate/i);
+  }
+});
+
 test('the bundled database contains sourced event, hardware, crew and operation records', () => {
   const graph = mission.graph();
   assert.deepEqual(graph.stats, { nodes: 32, edges: 42, evidence: 20, sources: 7, storedNodes: 39, storedEdges: 74 });

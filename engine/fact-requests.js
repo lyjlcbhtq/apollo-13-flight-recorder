@@ -1,4 +1,7 @@
 import { specificAttribute } from './attributes.js';
+import { flowRateRequest, withoutFlowValues } from './flow-rate.js';
+import { milestoneRequest } from './milestones.js';
+import { documentedRelationRequest } from './documented-relations.js';
 import { detailRequest } from './detail-requests.js';
 import { words } from './features.js';
 
@@ -236,7 +239,8 @@ const subjectFiller =
 
 export function factRequest(question) {
   const q = question.trim();
-  const attribute = specificAttribute(q) ?? detailRequest(q);
+  const attribute = flowRateRequest(q) ?? milestoneRequest(q) ?? documentedRelationRequest(q) ??
+    specificAttribute(q) ?? detailRequest(q);
   if (attribute) return attribute;
   // A serial/model/pad number is more specific than its containing facility or item.
   const identifier = q.match(
@@ -326,7 +330,10 @@ export function factRequest(question) {
       exactSubject: true,
       measured: true,
       subject: words(q.replace(measure[1], ' ').replace(physicalUnit, ' ').replace(subjectFiller, ' ')),
-      matches: (text) => measure[2].test(text) && (!requestedValue || requestedValue.test(text)),
+      matches: (text) => {
+        const values = measure[0] === 'mass' ? withoutFlowValues(text) : text;
+        return measure[2].test(values) && (!requestedValue || requestedValue.test(values));
+      },
     };
   }
   if (locationSignal.test(q)) {

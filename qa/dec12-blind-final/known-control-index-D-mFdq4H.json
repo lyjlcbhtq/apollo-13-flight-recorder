@@ -1,0 +1,40 @@
+{
+  "notBlind": true,
+  "edge": "adapter-assembly.verified_by.co2-recovery",
+  "stages": [
+    "Full-text search",
+    "Vector search",
+    "Graph traversal",
+    "Source verification"
+  ],
+  "seeds": [
+    {
+      "id": "adapter-assembly",
+      "score": 0.17307692307692307,
+      "channels": [
+        "fulltext",
+        "vector"
+      ],
+      "fulltextScore": 5.767624518841006,
+      "vectorScore": 0.9672704935073853
+    }
+  ],
+  "before": [
+    "adapter-assembly",
+    "co2-recovery",
+    "co2-rise",
+    "ground-design"
+  ],
+  "after": [
+    "adapter-assembly",
+    "co2-rise",
+    "ground-design"
+  ],
+  "restored": [
+    "adapter-assembly",
+    "co2-recovery",
+    "co2-rise",
+    "ground-design"
+  ],
+  "nativeExportSha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258"
+}

@@ -5,7 +5,11 @@
     {"id":"delivery","label":"Research trolley arrival","summary":"The research trolley arrived at Cedar Pier on June 3, 2024. The trolley was 6 metres long.","sourceId":"log","aliases":"arrival return trolley dimensional length","loc":"Delivery"},
     {"id":"primary","label":"Battery A charge","summary":"Battery A received 8 amp-hours at 09:10, while battery B began charging at 09:10.","sourceId":"log","aliases":"battery bank charging capacity amp hours","loc":"Power log A and B"},
     {"id":"buffer","label":"Battery C charge","summary":"Battery C received 4.5 amp-hours during the test.","sourceId":"log","aliases":"battery bank charging capacity amp hours","loc":"Power log C"},
-    {"id":"converter","label":"Backup converter shutdown","summary":"The team switched off the backup converter at 09:20.","time":"010:00","sourceId":"log","aliases":"shutdown switch off","loc":"Shift log"}
+    {"id":"converter","label":"Backup converter shutdown","summary":"The team switched off the backup converter at 09:20.","time":"010:00","sourceId":"log","aliases":"shutdown switch off","loc":"Shift log"},
+    {"id":"rail","label":"Rail inspection","summary":"The east rail latched on June 8, 2024 and the west rail was inspected. The plain shutter locked on June 11, 2024. The blue shutter was scheduled to lock on July 1, 2024.","sourceId":"log","aliases":"rail shutter latch lock inspection east west","loc":"Closure log"},
+    {"id":"trestle","label":"Sensor dish trestle deployed","summary":"The sensor dish support deployed on June 7, 2024.","sourceId":"log","aliases":"dish mechanism deployment trestle support","loc":"Deployment sheet"},
+    {"id":"rack","label":"Rack checks","summary":"A steel strut supported the sample tray. The engine cover supported the bracket.","sourceId":"log","aliases":"rack tray cover bracket support","loc":"Inspection sheet"},
+    {"id":"pin","label":"Docking clamp stowed","summary":"The docking clamp retracted.","time":"002:17:32","sourceId":"log","aliases":"docking clamp retraction stowed","loc":"Elapsed clock"}
   ],
   "entities":[],"entityLinks":[],"evidenceLinks":[]
 }

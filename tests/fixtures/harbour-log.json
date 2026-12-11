@@ -6,7 +6,10 @@
     {"id":"rig","label":"Calibration rig handover","summary":"Iris Melo reported the first sampling rig assembly complete. The sampling loop pressure reached 42 kPa.","aliases":"completion report pressure","sourceId":"ledger","loc":"Entry A"},
     {"id":"book","label":"Harbour reference catalogue","summary":"The field guide Coastal Channels was published in 2008. A dock inspection reused the field guide in 2011.","aliases":"published book manual","sourceId":"ledger","loc":"Entry B"},
     {"id":"notes","label":"Winter Tides book at the dock","summary":"Workers brought the Winter Tides book to the dock in 2019.","aliases":"book reference","sourceId":"ledger","loc":"Entry C"},
-    {"id":"plates","label":"Plate inventory","summary":"The guard plate measured 15 inches wide. The spare plate was missing from its crate.","aliases":"guard plate spare plate width","sourceId":"ledger","loc":"Entry D"}
+    {"id":"plates","label":"Plate inventory","summary":"The guard plate measured 15 inches wide. The spare plate was missing from its crate.","aliases":"guard plate spare plate width","sourceId":"ledger","loc":"Entry D"},
+    {"id":"vent","label":"Vent measurements","summary":"The blue vent discharged nitrogen at 2.5 kg/min. Argon was visible at the orange vent and steam escaped at 4 lb/min. The grey canister held 9 pounds of air. Inspection lasted 3 minutes.","aliases":"mass flow rate nitrogen argon steam air outlet vent","sourceId":"ledger","loc":"Entry E"},
+    {"id":"limits","label":"Bench flow plan","summary":"The planned helium flow was 8 pounds per minute. The xenon leak was not measured at 5 lb/min. A neon sample weighed 4 grams and the watch read 9 seconds.","aliases":"mass flow helium xenon neon leakage target pressure","sourceId":"ledger","loc":"Entry F"},
+    {"id":"liquid","label":"Coolant line check","summary":"The coolant leaked at 12 litres per hour. The glycol inlet was inspected. It was flowing at 7 mL/s.","aliases":"coolant glycol volumetric leakage flow rate","sourceId":"ledger","loc":"Entry G"}
   ],
   "entities":[{"id":"iris","kind":"person","label":"Iris Melo","summary":"Harbour engineer.","sourceId":"ledger","loc":"Roster"}],
   "entityLinks":[["rig","REPORTED_BY","iris"]],

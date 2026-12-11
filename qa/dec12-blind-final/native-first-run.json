@@ -1,0 +1,503 @@
+{
+  "apollo": {
+    "sha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "rows": [
+      {
+        "id": "adapter-assembly",
+        "label": "Square cartridges adapted",
+        "summary": "Swigert reported the first adapter assembly complete. The crew fitted an Odyssey cartridge to an Aquarius suit hose to scrub the cabin air.",
+        "locator": "Tape 62/3–4, printed pp. 419–420, GET 091:10:26–091:12:30",
+        "sourceId": "voice",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf"
+      },
+      {
+        "id": "aquarius",
+        "label": "Aquarius",
+        "summary": "The lunar module supported the three astronauts during their return.",
+        "locator": null,
+        "sourceId": "details",
+        "sourceUrl": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/"
+      },
+      {
+        "id": "battery-charge",
+        "label": "Entry batteries recharged",
+        "summary": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10.",
+        "locator": "GET 112:05–128:10, power transfer and battery charging",
+        "sourceId": "timeline",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+      },
+      {
+        "id": "cartridges",
+        "label": "LiOH cartridges",
+        "summary": "Lithium hydroxide cartridges absorbed carbon dioxide from cabin air.",
+        "locator": null,
+        "sourceId": "details",
+        "sourceUrl": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/"
+      },
+      {
+        "id": "cm-restart",
+        "label": "Odyssey powered up for entry",
+        "summary": "Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach.",
+        "locator": "§8.9.5 Command Module Activation, printed p. 8-16",
+        "sourceId": "report",
+        "sourceUrl": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+      },
+      {
+        "id": "co2-recovery",
+        "label": "Cabin readings recover",
+        "summary": "With the supplemental cartridges in use, the indicated reading stayed between 0.1 and 1.8 mm Hg. The mission report records the range across the operating period.",
+        "locator": "§6.7 Environmental Control, cartridge performance, printed p. 6-10",
+        "sourceId": "report",
+        "sourceUrl": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+      },
+      {
+        "id": "co2-rise",
+        "label": "Cabin CO₂ approaches the limit",
+        "summary": "Three crew members had used the primary lunar module cartridge for about 27 hours. A secondary cartridge replaced it as indicated carbon dioxide reached 14.9 mm Hg during LM cartridge operation.",
+        "locator": "§6.7 Environmental Control, printed p. 6-10",
+        "sourceId": "report",
+        "sourceUrl": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+      },
+      {
+        "id": "crew-call",
+        "label": "Houston receives the warning",
+        "summary": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B.",
+        "locator": "GET 055:55:20–055:55:35, Swigert and Lovell",
+        "sourceId": "chronology",
+        "sourceUrl": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+      },
+      {
+        "id": "descent-engine",
+        "label": "Descent engine",
+        "summary": "The lunar module engine performed the two major return maneuvers.",
+        "locator": null,
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "entry-batteries",
+        "label": "Entry batteries",
+        "summary": "Command module batteries reserved for the return through the atmosphere.",
+        "locator": null,
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "final-cell",
+        "label": "Last fuel cell shut down",
+        "summary": "The crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later.",
+        "locator": "GET 058:00–058:10, shutdown sequence",
+        "sourceId": "timeline",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+      },
+      {
+        "id": "free-return-burn",
+        "label": "Free-return course restored",
+        "summary": "The lunar module descent engine fired for 34.23 seconds. This maneuver returned the docked spacecraft to a path that looped around the Moon toward Earth.",
+        "locator": "Translunar coast, GET 061:29:43.49",
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "fuel-cells",
+        "label": "Fuel cells",
+        "summary": "Service module generators used oxygen and hydrogen to provide electricity and water.",
+        "locator": null,
+        "sourceId": "details",
+        "sourceUrl": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/"
+      },
+      {
+        "id": "fuel-flow",
+        "label": "Fuel cells lose their oxygen",
+        "summary": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+        "locator": "GET 055:54:43 and 055:55:01",
+        "sourceId": "chronology",
+        "sourceUrl": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+      },
+      {
+        "id": "gauge-anomaly",
+        "label": "Quantity gauge goes off-scale",
+        "summary": "Oxygen tank 2 indicated more than 100 percent full shortly after a routine fan cycle. The faulty reading persisted.",
+        "locator": "GET 046:40:02–051:07:44, quantity indication",
+        "sourceId": "timeline",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+      },
+      {
+        "id": "ground-design",
+        "label": "Houston tests a filter adapter",
+        "summary": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+        "locator": "Tape 56/3, printed pp. 380–381, GET 083:54:15",
+        "sourceId": "voice",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf"
+      },
+      {
+        "id": "haise",
+        "label": "Fred Haise",
+        "summary": "Apollo 13 lunar module pilot.",
+        "locator": null,
+        "sourceId": "overview",
+        "sourceUrl": "https://www.nasa.gov/mission/apollo-13/"
+      },
+      {
+        "id": "launch",
+        "label": "Launch from Kennedy",
+        "summary": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro.",
+        "locator": "Mission overview and crew",
+        "sourceId": "overview",
+        "sourceUrl": "https://www.nasa.gov/mission/apollo-13/"
+      },
+      {
+        "id": "lifeboat-active",
+        "label": "Aquarius becomes the lifeboat",
+        "summary": "Aquarius supplied oxygen and electrical power for the journey home. The crew transferred the guidance reference and shut down the command and service module systems.",
+        "locator": "Translunar coast, paragraph ending at GET 058:40",
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "lovell",
+        "label": "Jim Lovell",
+        "summary": "Apollo 13 commander.",
+        "locator": null,
+        "sourceId": "overview",
+        "sourceUrl": "https://www.nasa.gov/mission/apollo-13/"
+      },
+      {
+        "id": "lunar-jettison",
+        "label": "Aquarius released",
+        "summary": "The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles.",
+        "locator": "Transearth coast, GET 141:30:00.2",
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "mission-control",
+        "label": "Mission Control",
+        "summary": "Flight controllers and support teams worked in Houston.",
+        "locator": null,
+        "sourceId": "details",
+        "sourceUrl": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/"
+      },
+      {
+        "id": "odyssey",
+        "label": "Odyssey",
+        "summary": "The command module carried the crew through atmospheric entry.",
+        "locator": null,
+        "sourceId": "details",
+        "sourceUrl": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/"
+      },
+      {
+        "id": "outbound-course",
+        "label": "Landing course selected",
+        "summary": "An outbound correction moved the spacecraft off its free-return path and onto the trajectory for the planned lunar landing.",
+        "locator": "GET 030:40:49.65, midcourse correction",
+        "sourceId": "timeline",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm"
+      },
+      {
+        "id": "pc2-burn",
+        "label": "Return flight accelerated",
+        "summary": "After the lunar flyby, the descent engine fired for 263.82 seconds to shorten the trip home. Controllers had selected a Pacific recovery area.",
+        "locator": "Translunar coast, GET 079:27:38.95, transearth injection",
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "service-separation",
+        "label": "Damaged module photographed",
+        "summary": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna.",
+        "locator": "Transearth coast, GET 138:01:48, observations after separation",
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "splashdown",
+        "label": "Pacific splashdown",
+        "summary": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely.",
+        "locator": "Recovery, splashdown at 18:07:41 GMT on April 17",
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      },
+      {
+        "id": "suit-loop",
+        "label": "Suit circuit",
+        "summary": "Aquarius circulated cabin air through adapted cartridges using its suit hoses.",
+        "locator": null,
+        "sourceId": "report",
+        "sourceUrl": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+      },
+      {
+        "id": "swigert",
+        "label": "Jack Swigert",
+        "summary": "Apollo 13 command module pilot.",
+        "locator": null,
+        "sourceId": "overview",
+        "sourceUrl": "https://www.nasa.gov/mission/apollo-13/"
+      },
+      {
+        "id": "tank-rupture",
+        "label": "Oxygen tank rupture",
+        "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+        "locator": "GET 055:54:53.555–055:54:55.350",
+        "sourceId": "chronology",
+        "sourceUrl": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+      },
+      {
+        "id": "tank-two",
+        "label": "Oxygen tank 2",
+        "summary": "Service module cryogenic oxygen tank.",
+        "locator": null,
+        "sourceId": "chronology",
+        "sourceUrl": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+      },
+      {
+        "id": "venting",
+        "label": "Lovell spots venting",
+        "summary": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling.",
+        "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings",
+        "sourceId": "summary",
+        "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+      }
+    ],
+    "links": [
+      {
+        "origin": "adapter-assembly",
+        "relation": "CONNECTED_TO",
+        "destination": "suit-loop"
+      },
+      {
+        "origin": "adapter-assembly",
+        "relation": "REPORTED_BY",
+        "destination": "swigert"
+      },
+      {
+        "origin": "adapter-assembly",
+        "relation": "USED",
+        "destination": "cartridges"
+      },
+      {
+        "origin": "adapter-assembly",
+        "relation": "VERIFIED_BY",
+        "destination": "co2-recovery"
+      },
+      {
+        "origin": "battery-charge",
+        "relation": "CHARGED",
+        "destination": "entry-batteries"
+      },
+      {
+        "origin": "battery-charge",
+        "relation": "ENABLED",
+        "destination": "cm-restart"
+      },
+      {
+        "origin": "battery-charge",
+        "relation": "POWERED_BY",
+        "destination": "aquarius"
+      },
+      {
+        "origin": "cm-restart",
+        "relation": "ACTIVATED",
+        "destination": "odyssey"
+      },
+      {
+        "origin": "cm-restart",
+        "relation": "PRECEDED",
+        "destination": "lunar-jettison"
+      },
+      {
+        "origin": "co2-recovery",
+        "relation": "MEASURED_IN",
+        "destination": "aquarius"
+      },
+      {
+        "origin": "co2-rise",
+        "relation": "ADDRESSED_BY",
+        "destination": "adapter-assembly"
+      },
+      {
+        "origin": "co2-rise",
+        "relation": "MEASURED_IN",
+        "destination": "aquarius"
+      },
+      {
+        "origin": "crew-call",
+        "relation": "RECEIVED_BY",
+        "destination": "mission-control"
+      },
+      {
+        "origin": "crew-call",
+        "relation": "REPORTED_BY",
+        "destination": "swigert"
+      },
+      {
+        "origin": "final-cell",
+        "relation": "AFFECTED",
+        "destination": "fuel-cells"
+      },
+      {
+        "origin": "final-cell",
+        "relation": "NECESSITATED",
+        "destination": "lifeboat-active"
+      },
+      {
+        "origin": "free-return-burn",
+        "relation": "FOLLOWED_BY",
+        "destination": "pc2-burn"
+      },
+      {
+        "origin": "free-return-burn",
+        "relation": "USED",
+        "destination": "descent-engine"
+      },
+      {
+        "origin": "fuel-flow",
+        "relation": "AFFECTED",
+        "destination": "fuel-cells"
+      },
+      {
+        "origin": "fuel-flow",
+        "relation": "ESCALATED_TO",
+        "destination": "final-cell"
+      },
+      {
+        "origin": "gauge-anomaly",
+        "relation": "MEASURED",
+        "destination": "tank-two"
+      },
+      {
+        "origin": "gauge-anomaly",
+        "relation": "PRECEDED",
+        "destination": "tank-rupture"
+      },
+      {
+        "origin": "ground-design",
+        "relation": "IMPLEMENTED_AS",
+        "destination": "adapter-assembly"
+      },
+      {
+        "origin": "ground-design",
+        "relation": "RELAYED_TO",
+        "destination": "haise"
+      },
+      {
+        "origin": "ground-design",
+        "relation": "TESTED_BY",
+        "destination": "mission-control"
+      },
+      {
+        "origin": "launch",
+        "relation": "CARRIED",
+        "destination": "haise"
+      },
+      {
+        "origin": "launch",
+        "relation": "CARRIED",
+        "destination": "lovell"
+      },
+      {
+        "origin": "launch",
+        "relation": "CARRIED",
+        "destination": "swigert"
+      },
+      {
+        "origin": "lifeboat-active",
+        "relation": "ACTIVATED",
+        "destination": "aquarius"
+      },
+      {
+        "origin": "lifeboat-active",
+        "relation": "POWERED_DOWN",
+        "destination": "odyssey"
+      },
+      {
+        "origin": "lunar-jettison",
+        "relation": "PRECEDED",
+        "destination": "splashdown"
+      },
+      {
+        "origin": "lunar-jettison",
+        "relation": "RELEASED",
+        "destination": "aquarius"
+      },
+      {
+        "origin": "outbound-course",
+        "relation": "REVERSED_BY",
+        "destination": "free-return-burn"
+      },
+      {
+        "origin": "pc2-burn",
+        "relation": "USED",
+        "destination": "descent-engine"
+      },
+      {
+        "origin": "splashdown",
+        "relation": "RECOVERED",
+        "destination": "odyssey"
+      },
+      {
+        "origin": "tank-rupture",
+        "relation": "CORROBORATED_BY",
+        "destination": "service-separation"
+      },
+      {
+        "origin": "tank-rupture",
+        "relation": "CORROBORATED_BY",
+        "destination": "venting"
+      },
+      {
+        "origin": "tank-rupture",
+        "relation": "DISABLED",
+        "destination": "fuel-cells"
+      },
+      {
+        "origin": "tank-rupture",
+        "relation": "INTERRUPTED",
+        "destination": "fuel-flow"
+      },
+      {
+        "origin": "tank-rupture",
+        "relation": "OCCURRED_IN",
+        "destination": "tank-two"
+      },
+      {
+        "origin": "tank-rupture",
+        "relation": "PROMPTED",
+        "destination": "crew-call"
+      },
+      {
+        "origin": "venting",
+        "relation": "OBSERVED_BY",
+        "destination": "lovell"
+      }
+    ]
+  },
+  "webb": {
+    "sha256": "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f",
+    "rows": [
+      {
+        "id": "secondary",
+        "label": "Secondary mirror tripod deployed",
+        "summary": "The secondary mirror support deployed on January 5, 2022.",
+        "locator": "January 5 announcement, opening paragraph",
+        "sourceId": "s-secondary",
+        "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/"
+      },
+      {
+        "id": "wing",
+        "label": "Starboard primary mirror wing latched",
+        "summary": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.",
+        "locator": "January 8 announcement, opening paragraph",
+        "sourceId": "s-wing",
+        "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/"
+      }
+    ],
+    "links": [
+      {
+        "origin": "secondary",
+        "relation": "PRECEDED",
+        "destination": "wing"
+      }
+    ]
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "observedUtc": "2026-12-11T17:31:41.124Z",
+  "variant": "integrated-final",
+  "gitHead": "0ede6143a065c8039f482ac131f2d5c2a10cbfdd",
+  "node": "v24.18.0",
+  "wasmSha256": "6f8fbec6a0d2cbd472ca7d035263055931bed21b054c5f26ba77e65c8048e23f",
+  "engineHashes": {
+    "archive.js": "c9e818168b18c722951ffaa8bd739a810befbd79ecd88d3bcb5941b9fcd1eb70",
+    "attributes.js": "ab2033b71d3f6313b502734aab5ddfc2ff524d1f52d7425d29218690949702dd",
+    "bundle.js": "0b3f05dcd79e5d793458b8ab6df02b282900a5f026cf0aa346b4de7da3ab4796",
+    "case-data.js": "ee8f64dd23d4206c30ad5349b80faa7c871e46dd9f28b741f8c90e8cd7235ad3",
+    "compound.js": "33e531444cdab0d45c222d4a445cc6e6f3f53751f642e82611a902ebca30ef85",
+    "detail-requests.js": "6b05fe93430509d513953f83699ab14e661fe6eb77922e3d356db222d68324ac",
+    "documented-relations.js": "2974e282f6a2a1e53c49ae8fb708c5bd812f6b56b3e368d2ccd18843c42d88f4",
+    "fact-evidence.js": "8a10a21b5548572162e91327b48fea7f95af116b43608073ec8c7ec194b793aa",
+    "fact-requests.js": "fe342e22789cdc7ad938018ea8b540a7aad2bee3b1078debccd6dd2bedd725f9",
+    "features.js": "1f05afe5f24d98fb00b9873192e9f772c41c63f4e006769f5a01ef65b17f9823",
+    "flow-rate.js": "fd96129eb94a7bbe90609fa80885b4e67b01736b82bf5471941f1f4683590489",
+    "milestones.js": "c9bee4d318a87bd71966f200de5280ad29bb96387e2714064693cd5f3f26ca55",
+    "mission.js": "5adc57b645cf2c60582c764d72a7eaecc93a7155a1c68576fadb08388c61e8b3",
+    "questions.js": "dd94eb70452d5cd1748e1f3108d07c8480d74c043a5644d423550c1f4a43ca7b",
+    "retrieval.js": "2c02f4390738383794c92945f9089d2e5a9b64d72fc3f7a34107040825f26945",
+    "schema.js": "2a4064470b83d21d4c921273119476521fb4da614fa97360524d8e6a5ea34bd2"
+  },
+  "archives": {
+    "apollo": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "webb": "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f"
+  },
+  "suiteSha256": "44dd26f1cc237c18458b941d384c7ecc22eee3af39ce8e72009df62e25480948",
+  "dataEvidence": {
+    "apollo.ground-design": {
+      "id": "ground-design",
+      "label": "Houston tests a filter adapter",
+      "kind": "event",
+      "summary": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+      "time": "083:54:15",
+      "sourceId": "voice",
+      "loc": "Tape 56/3, printed pp. 380–381, GET 083:54:15",
+      "aliases": "ground test design filter engineering parts bag tape cardboard Houston",
+      "source": {
+        "id": "voice",
+        "title": "Technical air-to-ground transcript",
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf",
+        "publisher": "NASA Manned Spacecraft Center"
+      }
+    },
+    "apollo.service-separation": {
+      "id": "service-separation",
+      "label": "Damaged module photographed",
+      "kind": "event",
+      "summary": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna.",
+      "time": "138:01:48",
+      "sourceId": "summary",
+      "loc": "Transearth coast, GET 138:01:48, observations after separation",
+      "aliases": "photograph damage service module jettison missing panel antenna visual evidence",
+      "source": {
+        "id": "summary",
+        "title": "Apollo by the Numbers",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+        "publisher": "NASA · SP-4029"
+      }
+    },
+    "webb.secondary": {
+      "id": "secondary",
+      "label": "Secondary mirror tripod deployed",
+      "kind": "event",
+      "summary": "The secondary mirror support deployed on January 5, 2022.",
+      "time": "",
+      "sourceId": "s-secondary",
+      "loc": "January 5 announcement, opening paragraph",
+      "aliases": "secondary tripod mirror support telescope",
+      "source": {
+        "id": "s-secondary",
+        "title": "Secondary mirror deployment confirmed",
+        "url": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/",
+        "publisher": "NASA Science"
+      }
+    },
+    "webb.wing": {
+      "id": "wing",
+      "label": "Starboard primary mirror wing latched",
+      "kind": "event",
+      "summary": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.",
+      "time": "",
+      "sourceId": "s-wing",
+      "loc": "January 8 announcement, opening paragraph",
+      "aliases": "primary mirror wing latch starboard completed telescope deployment",
+      "source": {
+        "id": "s-wing",
+        "title": "Major deployments complete",
+        "url": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/",
+        "publisher": "NASA Science"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "C03",
+      "set": "prior",
+      "archive": "apollo",
+      "q": "What rigid item did Mission Control ask Haise to use alongside the tape for the makeshift air filter?",
+      "target": "book",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed. [1]",
+      "evidence": [
+        {
+          "id": "ground-design",
+          "title": "Houston tests a filter adapter",
+          "text": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387",
+          "loc": "Tape 56/3, printed pp. 380–381, GET 083:54:15"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 6
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "set": "prior",
+      "archive": "apollo",
+      "q": "Once the crew could look back at the discarded service module, what was missing, and beside which antenna?",
+      "target": "panel",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna. [1]",
+      "evidence": [
+        {
+          "id": "service-separation",
+          "title": "Damaged module photographed",
+          "text": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna.",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "loc": "Transearth coast, GET 138:01:48, observations after separation"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 8
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "set": "new",
+      "archive": "apollo",
+      "q": "What did the ground team want Fred Haise to have besides tape, something rigid enough to serve as a backing?",
+      "target": "book",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed. [1]",
+      "evidence": [
+        {
+          "id": "ground-design",
+          "title": "Houston tests a filter adapter",
+          "text": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387",
+          "loc": "Tape 56/3, printed pp. 380–381, GET 083:54:15"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 3
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "set": "new",
+      "archive": "apollo",
+      "q": "Which part of the service module was absent in the crew's pictures, and what communications hardware was alongside it?",
+      "target": "panel",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna. [1]",
+      "evidence": [
+        {
+          "id": "service-separation",
+          "title": "Damaged module photographed",
+          "text": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna.",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "loc": "Transearth coast, GET 138:01:48, observations after separation"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 8
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "set": "new",
+      "archive": "webb",
+      "q": "Which primary mirror wing was locked into place, and on what date?",
+      "target": "wing",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments. [1]",
+      "evidence": [
+        {
+          "id": "wing",
+          "title": "Starboard primary mirror wing latched",
+          "text": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.",
+          "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/",
+          "loc": "January 8 announcement, opening paragraph"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "set": "new",
+      "archive": "apollo",
+      "q": "Which primary mirror wing was locked into place, and on what date?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "No cited passage establishes that component and the requested event details.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 3
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "set": "new",
+      "archive": "webb",
+      "q": "What supported the secondary mirror, and on which January day did that structure deploy?",
+      "target": "tripod",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "Secondary mirror tripod deployed. The secondary mirror support deployed on January 5, 2022. [1]",
+      "evidence": [
+        {
+          "id": "secondary",
+          "title": "Secondary mirror tripod deployed",
+          "text": "The secondary mirror support deployed on January 5, 2022.",
+          "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/",
+          "loc": "January 5 announcement, opening paragraph"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "set": "new",
+      "archive": "webb",
+      "q": "Which part of the service module was absent in the crew's pictures, and what communications hardware was alongside it?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 0
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "set": "new",
+      "archive": "apollo",
+      "q": "Who received the instructions about the bag and tape, and what rigid object did the instructions require?",
+      "target": "recipient",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed. [1]",
+      "evidence": [
+        {
+          "id": "ground-design",
+          "title": "Houston tests a filter adapter",
+          "text": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf#page=387",
+          "loc": "Tape 56/3, printed pp. 380–381, GET 083:54:15"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "set": "new",
+      "archive": "webb",
+      "q": "How thick was the starboard primary mirror wing when it latched?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "No cited passage establishes the requested dimension of that object.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "set": "new",
+      "archive": "apollo",
+      "q": "How thick was the stiff backing that Mission Control told Haise to use?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "No cited passage establishes the requested dimension of that object.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 4
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "set": "new",
+      "archive": "webb",
+      "q": "On which dates did the secondary mirror support deploy and the starboard wing latch?",
+      "target": "sequence",
+      "status": "supported",
+      "pass": true,
+      "issue": [],
+      "answer": "The secondary mirror support deployed on January 5, 2022. [1] Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments. [2]",
+      "evidence": [
+        {
+          "id": "secondary",
+          "title": "Secondary mirror tripod deployed",
+          "text": "The secondary mirror support deployed on January 5, 2022.",
+          "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/",
+          "loc": "January 5 announcement, opening paragraph"
+        },
+        {
+          "id": "wing",
+          "title": "Starboard primary mirror wing latched",
+          "text": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.",
+          "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/",
+          "loc": "January 8 announcement, opening paragraph"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        },
+        {
+          "stage": "Full-text search",
+          "rows": 1
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        },
+        {
+          "stage": "Source verification",
+          "rows": 1
+        }
+      ]
+    }
+  ]
+}

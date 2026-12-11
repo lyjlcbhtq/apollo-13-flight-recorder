@@ -19,6 +19,26 @@ function ask(query, expected, source) {
   return result;
 }
 
+test('mass flow requires a measured mass per time for the same subject and requested units', () => {
+  ask('What was the nitrogen mass flow rate at the blue vent?', /2\.5 kg\/min/, 'vent');
+  ask('How many kilograms of nitrogen per minute did the blue vent discharge?', /2\.5 kg\/min/, 'vent');
+  ask('At how many pounds per minute did steam escape?', /4 lb\/min/, 'vent');
+  ask('What was the argon mass flow rate?', null); // The neighbouring steam rate does not establish this.
+  ask('How many pounds of air per minute were recorded at the grey canister?', null);
+  ask('What was the helium mass flow rate?', null); // A planned rate is not a measurement.
+  ask('What was the xenon mass flow rate?', null); // Negation.
+  ask('What was the neon mass flow rate?', null); // Separate mass and time in the same record.
+  ask('How many kg per second of nitrogen did the blue vent discharge?', null);
+  ask('How many pounds per minute of nitrogen did the blue vent discharge?', null);
+  ask('What was the coolant leak rate?', /12 litres per hour/, 'liquid');
+  ask('What was the coolant volumetric flow rate?', /12 litres per hour/, 'liquid');
+  ask('At what rate did the coolant leak?', /12 litres per hour/, 'liquid');
+  ask('What was the coolant mass flow rate?', null);
+  ask('What was the mass of nitrogen at the blue vent?', null);
+  ask('What was the mass of air in the grey canister?', /9 pounds/, 'vent');
+  ask('What was the glycol volumetric flow rate?', null); // The next sentence does not name the material.
+});
+
 test('a reported completion can be expressed as a verb or the resulting assembly', () => {
   ask('Which individual reported that the first sampling rig had been assembled?', /Iris Melo/, 'rig');
   ask('Who reported that the first tunnel crane had been assembled?', null);

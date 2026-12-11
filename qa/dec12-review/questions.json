@@ -1,0 +1,28 @@
+{
+  "scope": "A key-free in-process evaluation of the production investigator against the two shipped .rl archives. The two prior jury prompts below are controls, never counted as unseen.",
+  "criterion": "For a positive, all requested propositions must appear in the visible answer and in appropriately attributed evidence. Each evidence group specifies a record, the needed excerpt pattern(s) and a public NASA URL. A negative must return no_evidence, no claims and no evidence. The closed archive, not the full NASA website, is the evidence boundary.",
+  "prior": [
+    ["C03","apollo","What rigid item did Mission Control ask Haise to use alongside the tape for the makeshift air filter?","book"],
+    ["C05","apollo","Once the crew could look back at the discarded service module, what was missing, and beside which antenna?","panel"]
+  ],
+  "new": [
+    ["R01","apollo","What did the ground team want Fred Haise to have besides tape, something rigid enough to serve as a backing?","book"],
+    ["R02","apollo","Which part of the service module was absent in the crew's pictures, and what communications hardware was alongside it?","panel"],
+    ["R03","webb","Which primary mirror wing was locked into place, and on what date?","wing"],
+    ["R04","apollo","Which primary mirror wing was locked into place, and on what date?",null],
+    ["R05","webb","What supported the secondary mirror, and on which January day did that structure deploy?","tripod"],
+    ["R06","webb","Which part of the service module was absent in the crew's pictures, and what communications hardware was alongside it?",null],
+    ["R07","apollo","Who received the instructions about the bag and tape, and what rigid object did the instructions require?","recipient"],
+    ["R08","webb","How thick was the starboard primary mirror wing when it latched?",null],
+    ["R09","apollo","How thick was the stiff backing that Mission Control told Haise to use?",null],
+    ["R10","webb","On which dates did the secondary mirror support deploy and the starboard wing latch?","sequence"]
+  ],
+  "groups":{
+    "book":[["ground-design",["stiff (?:flight )?book cover|stiff (?:cardboard|cover)"],"as13-tec.pdf#page=387"]],
+    "panel":[["service-separation",["exterior panel|external panel|outer panel","high.gain antenna"],"Apollo_13a_Summary.htm"]],
+    "wing":[["wing",["starboard","January 8,? 2022|2022-01-08"],"2022/01/08/"]],
+    "tripod":[["secondary",["tripod","January 5(?:,? 2022)?|2022-01-05"],"2022/01/05/"]],
+    "recipient":[["ground-design",["Haise","stiff (?:flight )?book cover|stiff (?:cardboard|cover)"],"as13-tec.pdf#page=387"]],
+    "sequence":[["secondary",["January 5(?:,? 2022)?|2022-01-05"],"2022/01/05/"],["wing",["January 8(?:,? 2022)?|2022-01-08"],"2022/01/08/"]]
+  }
+}

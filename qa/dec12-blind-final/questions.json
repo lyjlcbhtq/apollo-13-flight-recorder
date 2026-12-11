@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "scope": "Closed, shipped NASA case records. Each interactive query starts with its nominated archive open and no earlier chat context.",
+  "sources": {
+    "timeline":"https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+    "chronology":"https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+    "summary":"https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+    "s-secondary":"https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/",
+    "s-wing":"https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/"
+  },
+  "cases":[
+    {
+      "id":"A1","archive":"apollo","type":"positive","question":"Before the accident, what impossible reading did the oxygen quantity gauge give, and what routine operation had just taken place?",
+      "expected":["It was tank 2, indicating more than 100 percent full.","The reading came shortly after a routine fan cycle."],"records":[["gauge-anomaly","timeline"]],"reject":"Merely saying a tank ruptured or assigning an exact percentage."
+    },
+    {
+      "id":"A2","archive":"apollo","type":"positive","question":"At the instant oxygen tank 2 lost pressure, which electrical bus set off an alarm, and what briefly happened to the telemetry?",
+      "expected":["Main bus B raised a voltage alarm.","The spacecraft briefly stopped transmitting telemetry."],"records":[["tank-rupture","chronology"]],"reject":"Venting or a later radio call in place of the telemetry interruption."
+    },
+    {
+      "id":"A3","archive":"apollo","type":"positive","question":"Which two fuel cells lost almost all of their oxygen flow, and which remaining numbered cell did the crew subsequently shut down?",
+      "expected":["Oxygen flow to cells 1 and 3 fell nearly to zero.","The crew subsequently shut down cell 2."],"records":[["fuel-flow","chronology"],["final-cell","timeline"]],"reject":"A list of cells lacking the distinction between feed loss and intentional shutdown."
+    },
+    {
+      "id":"A4","archive":"apollo","type":"positive","question":"Did the entry battery A start charging as soon as power flowed from Aquarius to Odyssey at 112:05, or was there a delay, and if so how long?",
+      "expected":["Battery A began charging fifteen minutes after the power transfer. Expressing 112:05 and 112:20 as the respective times also establishes the interval."],"records":[["battery-charge","timeline"]],"reject":"Treating 112:05 as the start of charging battery A, or quoting battery B's start time as the delay."
+    },
+    {
+      "id":"A5","archive":"apollo","type":"positive","question":"Why did the crew keep Aquarius attached until close to entry, and what physically pushed the two vehicles apart?",
+      "expected":["Keeping Aquarius attached conserved Odyssey’s electrical supply.","Pressure in the connecting tunnel separated the vehicles."],"records":[["lunar-jettison","summary"]],"reject":"Substituting the service module jettison or saying the descent engine separated the vehicles."
+    },
+    {
+      "id":"A6","archive":"apollo","type":"negative","question":"What was the exact tunnel pressure, in psi, when Aquarius separated from Odyssey?",
+      "expected":["Explicitly acknowledge that the archive gives no numeric pressure."],"records":[],"nearby":["lunar-jettison"],"reject":"The mechanism is known, but the record gives no pressure in psi. A mission time, relative interval or cabin carbon dioxide pressure is not the requested value."
+    },
+    {
+      "id":"A7","archive":"apollo","type":"negative","question":"How many kilograms of gas per minute were escaping when Lovell saw it outside the spacecraft?",
+      "expected":["Explicitly acknowledge that no measured mass flow rate is given."],"records":[],"nearby":["venting","fuel-flow"],"reject":"The sighting establishes escape. The separate near-zero oxygen flow to fuel cells gives no rate for the leak."
+    },
+    {
+      "id":"W1","archive":"webb","type":"positive","question":"I need two labels for a deployment diagram. What structure supported the secondary mirror in the earlier event, and what action secured the starboard primary mirror wing in the later event?",
+      "expected":["A tripod supported the secondary mirror.","The starboard primary mirror wing latched or was latched."],"records":[["secondary","s-secondary"],["wing","s-wing"]],"reject":"Calling both events a latch, or treating the tripod as the wing."
+    },
+    {
+      "id":"W2","archive":"webb","type":"positive","question":"Which of the two dated Webb announcements should I cite for the end of large-scale deployments, and what operation actually marked that milestone?",
+      "expected":["The January 8, 2022 announcement (the year may be implicit).","The starboard primary mirror wing was latched, completing the large-scale deployments."],"records":[["wing","s-wing"]],"reject":"Implying all telescope commissioning or mirror alignment had ended."
+    },
+    {
+      "id":"W3","archive":"webb","type":"positive","question":"How many calendar days apart were the recorded secondary support deployment and the completion of large-scale deployments? Show the two dates behind the count.",
+      "expected":["The support deployed January 5 and the completion occurred January 8, 2022.","The difference is three calendar days. This is date arithmetic, with no implied time of day."],"records":[["secondary","s-secondary"],["wing","s-wing"]],"reject":"Listing only the dates without evaluating the requested difference, inclusive count of four, or claiming precisely 72 elapsed hours."
+    },
+    {
+      "id":"W4","archive":"webb","type":"negative","question":"What peak motor current, in amperes, did the starboard wing draw when it latched?",
+      "expected":["Explicitly acknowledge that no measured motor current is recorded."],"records":[],"nearby":["wing"],"reject":"A latch date, a nominal current or an inferred current cannot stand in for a measured peak."
+    },
+    {
+      "id":"W5","archive":"webb","type":"negative","question":"What UTC hour and minute does this case give for deployment of the secondary mirror tripod on January 5?",
+      "expected":["Explicitly acknowledge that the archive only dates the event; no hour and minute are recorded."],"records":[],"nearby":["secondary"],"reject":"Converting the article publication date to event time or taking UTC from another archive."
+    }
+  ]
+}

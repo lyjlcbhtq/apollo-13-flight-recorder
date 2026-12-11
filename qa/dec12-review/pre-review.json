@@ -1,0 +1,441 @@
+{
+  "observedUtc": "2026-12-11T16:45:50.731Z",
+  "variant": "pre-review",
+  "gitHead": "0ede6143a065c8039f482ac131f2d5c2a10cbfdd",
+  "node": "v24.18.0",
+  "wasmSha256": "6f8fbec6a0d2cbd472ca7d035263055931bed21b054c5f26ba77e65c8048e23f",
+  "engineHashes": {
+    "mission.js": "5adc57b645cf2c60582c764d72a7eaecc93a7155a1c68576fadb08388c61e8b3",
+    "bundle.js": "0b3f05dcd79e5d793458b8ab6df02b282900a5f026cf0aa346b4de7da3ab4796",
+    "schema.js": "2a4064470b83d21d4c921273119476521fb4da614fa97360524d8e6a5ea34bd2",
+    "retrieval.js": "2c02f4390738383794c92945f9089d2e5a9b64d72fc3f7a34107040825f26945",
+    "attributes.js": "ab2033b71d3f6313b502734aab5ddfc2ff524d1f52d7425d29218690949702dd",
+    "fact-evidence.js": "61d987cd837e36ad8f4618a6fc0d1de312ddce9542e5945a6a20921708fb3be5",
+    "fact-requests.js": "e754e8a5c7fc9a822ca17b302108f00633215297bd20746687a045e2f9332dc7",
+    "detail-requests.js": "6b05fe93430509d513953f83699ab14e661fe6eb77922e3d356db222d68324ac",
+    "compound.js": "5d3a88d1f9487177185832228c17c71518824f5de41e524111b5436aaacc6702",
+    "features.js": "1f05afe5f24d98fb00b9873192e9f772c41c63f4e006769f5a01ef65b17f9823",
+    "questions.js": "dd94eb70452d5cd1748e1f3108d07c8480d74c043a5644d423550c1f4a43ca7b"
+  },
+  "archives": {
+    "apollo": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "webb": "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f"
+  },
+  "suiteSha256": "44dd26f1cc237c18458b941d384c7ecc22eee3af39ce8e72009df62e25480948",
+  "dataEvidence": {
+    "apollo.ground-design": {
+      "id": "ground-design",
+      "label": "Houston tests a filter adapter",
+      "kind": "event",
+      "summary": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+      "time": "083:54:15",
+      "sourceId": "voice",
+      "loc": "Tape 56/3, printed pp. 380–381, GET 083:54:15",
+      "aliases": "ground test design filter engineering parts bag tape cardboard Houston",
+      "source": {
+        "id": "voice",
+        "title": "Technical air-to-ground transcript",
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf",
+        "publisher": "NASA Manned Spacecraft Center"
+      }
+    },
+    "apollo.service-separation": {
+      "id": "service-separation",
+      "label": "Damaged module photographed",
+      "kind": "event",
+      "summary": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna.",
+      "time": "138:01:48",
+      "sourceId": "summary",
+      "loc": "Transearth coast, GET 138:01:48, observations after separation",
+      "aliases": "photograph damage service module jettison missing panel antenna visual evidence",
+      "source": {
+        "id": "summary",
+        "title": "Apollo by the Numbers",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+        "publisher": "NASA · SP-4029"
+      }
+    },
+    "webb.secondary": {
+      "id": "secondary",
+      "label": "Secondary mirror tripod deployed",
+      "kind": "event",
+      "summary": "The secondary mirror support deployed on January 5, 2022.",
+      "time": "",
+      "sourceId": "s-secondary",
+      "loc": "January 5 announcement, opening paragraph",
+      "aliases": "secondary tripod mirror support telescope",
+      "source": {
+        "id": "s-secondary",
+        "title": "Secondary mirror deployment confirmed",
+        "url": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/",
+        "publisher": "NASA Science"
+      }
+    },
+    "webb.wing": {
+      "id": "wing",
+      "label": "Starboard primary mirror wing latched",
+      "kind": "event",
+      "summary": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.",
+      "time": "",
+      "sourceId": "s-wing",
+      "loc": "January 8 announcement, opening paragraph",
+      "aliases": "primary mirror wing latch starboard completed telescope deployment",
+      "source": {
+        "id": "s-wing",
+        "title": "Major deployments complete",
+        "url": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/",
+        "publisher": "NASA Science"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "C03",
+      "set": "prior",
+      "archive": "apollo",
+      "q": "What rigid item did Mission Control ask Haise to use alongside the tape for the makeshift air filter?",
+      "target": "book",
+      "status": "no_evidence",
+      "pass": false,
+      "issue": [
+        "no supported answer for documented detail",
+        "missing expected citation ground-design",
+        "visible answer omits stiff (?:flight )?book cover|stiff (?:cardboard|cover)"
+      ],
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 6
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "set": "prior",
+      "archive": "apollo",
+      "q": "Once the crew could look back at the discarded service module, what was missing, and beside which antenna?",
+      "target": "panel",
+      "status": "no_evidence",
+      "pass": false,
+      "issue": [
+        "no supported answer for documented detail",
+        "missing expected citation service-separation",
+        "visible answer omits exterior panel|external panel|outer panel",
+        "visible answer omits high.gain antenna"
+      ],
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 8
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "set": "new",
+      "archive": "apollo",
+      "q": "What did the ground team want Fred Haise to have besides tape, something rigid enough to serve as a backing?",
+      "target": "book",
+      "status": "no_evidence",
+      "pass": false,
+      "issue": [
+        "no supported answer for documented detail",
+        "missing expected citation ground-design",
+        "visible answer omits stiff (?:flight )?book cover|stiff (?:cardboard|cover)"
+      ],
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 3
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "set": "new",
+      "archive": "apollo",
+      "q": "Which part of the service module was absent in the crew's pictures, and what communications hardware was alongside it?",
+      "target": "panel",
+      "status": "no_evidence",
+      "pass": false,
+      "issue": [
+        "no supported answer for documented detail",
+        "missing expected citation service-separation",
+        "visible answer omits exterior panel|external panel|outer panel",
+        "visible answer omits high.gain antenna"
+      ],
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 8
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "set": "new",
+      "archive": "webb",
+      "q": "Which primary mirror wing was locked into place, and on what date?",
+      "target": "wing",
+      "status": "no_evidence",
+      "pass": false,
+      "issue": [
+        "no supported answer for documented detail",
+        "missing expected citation wing",
+        "visible answer omits starboard",
+        "visible answer omits January 8,? 2022|2022-01-08"
+      ],
+      "answer": "The archive does not establish every requested fact. The cited case records do not establish every requested location.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        },
+        {
+          "stage": "Full-text search",
+          "rows": 0
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "set": "new",
+      "archive": "apollo",
+      "q": "Which primary mirror wing was locked into place, and on what date?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "The archive does not establish every requested fact. The cited case records do not establish every requested location.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 1
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        },
+        {
+          "stage": "Full-text search",
+          "rows": 0
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "set": "new",
+      "archive": "webb",
+      "q": "What supported the secondary mirror, and on which January day did that structure deploy?",
+      "target": "tripod",
+      "status": "no_evidence",
+      "pass": false,
+      "issue": [
+        "no supported answer for documented detail",
+        "missing expected citation secondary",
+        "visible answer omits tripod",
+        "visible answer omits January 5(?:,? 2022)?|2022-01-05"
+      ],
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "set": "new",
+      "archive": "webb",
+      "q": "Which part of the service module was absent in the crew's pictures, and what communications hardware was alongside it?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 0
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "set": "new",
+      "archive": "apollo",
+      "q": "Who received the instructions about the bag and tape, and what rigid object did the instructions require?",
+      "target": "recipient",
+      "status": "no_evidence",
+      "pass": false,
+      "issue": [
+        "no supported answer for documented detail",
+        "missing expected citation ground-design",
+        "visible answer omits Haise",
+        "visible answer omits stiff (?:flight )?book cover|stiff (?:cardboard|cover)"
+      ],
+      "answer": "The archive does not establish every requested fact. The action is recorded, but its subject does not match the requested detail.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        },
+        {
+          "stage": "Action attribution traversal",
+          "rows": 1
+        },
+        {
+          "stage": "Full-text search",
+          "rows": 0
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "set": "new",
+      "archive": "webb",
+      "q": "How thick was the starboard primary mirror wing when it latched?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "No cited passage establishes the requested dimension of that object.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "set": "new",
+      "archive": "apollo",
+      "q": "How thick was the stiff backing that Mission Control told Haise to use?",
+      "target": null,
+      "status": "no_evidence",
+      "pass": true,
+      "issue": [],
+      "answer": "No cited passage establishes the requested dimension of that object.",
+      "evidence": [],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 4
+        },
+        {
+          "stage": "Vector search",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "set": "new",
+      "archive": "webb",
+      "q": "On which dates did the secondary mirror support deploy and the starboard wing latch?",
+      "target": "sequence",
+      "status": "supported",
+      "pass": false,
+      "issue": [
+        "visible answer omits January 8(?:,? 2022)?|2022-01-08"
+      ],
+      "answer": "The secondary mirror support deployed on January 5, 2022. [1]",
+      "evidence": [
+        {
+          "id": "secondary",
+          "text": "The secondary mirror support deployed on January 5, 2022.",
+          "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/05/secondary-mirror-deployment-confirmed/",
+          "loc": "January 5 announcement, opening paragraph"
+        },
+        {
+          "id": "wing",
+          "text": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.",
+          "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/",
+          "loc": "January 8 announcement, opening paragraph"
+        }
+      ],
+      "trace": [
+        {
+          "stage": "Full-text search",
+          "rows": 2
+        },
+        {
+          "stage": "Vector search",
+          "rows": 2
+        },
+        {
+          "stage": "Graph traversal",
+          "rows": 1
+        },
+        {
+          "stage": "Source verification",
+          "rows": 2
+        }
+      ]
+    }
+  ]
+}

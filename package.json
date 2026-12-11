@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/engine.test.mjs tests/evidence-coverage.test.mjs tests/evidence-fields.test.mjs tests/evidence-temporal.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/evidence-coverage.test.mjs tests/evidence-fields.test.mjs tests/evidence-temporal.test.mjs tests/documented-relations.test.mjs",
     "data:build": "node engine/build.mjs"
   },
   "dependencies": {

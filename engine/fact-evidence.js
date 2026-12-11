@@ -1,6 +1,8 @@
 import { mentions, words } from './features.js';
 import { hasIdentifier, hasLocation, nameMentions } from './fact-requests.js';
 import { equipmentTags } from './attributes.js';
+import { findMilestone } from './milestones.js';
+import { findDocumentedRelations } from './documented-relations.js';
 
 const noise = new Set(
   (
@@ -219,16 +221,20 @@ function placeSubjectFits(question, sources) {
 
 export function findFacts(question, request, graph, ranking, attributionEdges) {
   const candidates = strongCandidates(question, graph, ranking, request);
+  if (request.type === 'milestone') return findMilestone(request, candidates);
+  if (request.type === 'documentedRelation') return findDocumentedRelations(request, candidates, graph);
   if (request.type === 'actor') return findActor(question, request, candidates, graph, attributionEdges);
   if (request.type === 'attribute') {
     const tags = request.exactSubject ? equipmentTags(question) : [];
     for (const { node } of candidates) {
-      const sentences = detailClauses(node.summary, request.exactSubject);
+      const clauses = detailClauses(node.summary, request.exactSubject);
+      const sentences = request.splitClause ? clauses.flatMap(request.splitClause) : clauses;
       for (let i = 0; i < sentences.length; i++) {
         const sentence = sentences[i];
         if (!request.matches(sentence) || (request.measured && unobserved.test(sentence))) continue;
         let excerpt = sentence;
         if (!subjectFits(request.subject, [{ summary: sentence }], request.exactSubject)) {
+          if (request.sameClause) continue;
           const referring = sentence.match(/^(?:It|Its|The ([a-z-]+))\s+(?:was|is|measured|reached|had)\b/i);
           const refersToPrevious =
             request.priorContext?.(sentence) ||
