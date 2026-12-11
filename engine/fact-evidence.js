@@ -193,10 +193,28 @@ export function findFacts(question, request, graph, ranking, attributionEdges) {
   if (request.type === 'actor') return findActor(question, request, candidates, graph, attributionEdges);
   if (request.type === 'attribute') {
     for (const { node } of candidates) {
-      const exact = sentenceParts(node.summary).find(
-        (sentence) => request.matches(sentence) && subjectFits(request.subject, [{ summary: sentence }])
+      const sentences = sentenceParts(node.summary).flatMap((sentence) =>
+        sentence.split(
+          /,?\s+(?:whereas|while|but)\s+|,?\s+and\s+(?=(?:the\s+)?(?:battery|channel|sensor|unit|tank|pump)\s+(?:[a-z]|\d+)\b)/i
+        )
       );
-      if (exact) return { ids: [node.id], paths: [], excerpts: { [node.id]: exact } };
+      for (let i = 0; i < sentences.length; i++) {
+        const sentence = sentences[i];
+        if (!request.matches(sentence)) continue;
+        let excerpt = sentence;
+        if (!subjectFits(request.subject, [{ summary: sentence }])) {
+          const referring = sentence.match(/^(?:It|Its|The ([a-z-]+))\s+(?:was|is|measured|reached|had)\b/i);
+          if (
+            !i ||
+            !referring ||
+            (referring[1] && !words(sentences[i - 1]).includes(referring[1].toLowerCase()))
+          )
+            continue;
+          excerpt = sentences[i - 1] + ' ' + sentence;
+          if (!subjectFits(request.subject, [{ summary: excerpt }])) continue;
+        }
+        return { ids: [node.id], paths: [], excerpts: { [node.id]: excerpt } };
+      }
     }
     return { reason: 'No cited passage establishes the requested ' + request.name + '.' };
   }

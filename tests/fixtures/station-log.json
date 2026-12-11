@@ -1,0 +1,11 @@
+{
+  "sources":[{"id":"log","title":"Invented pier station log","publisher":"Test fixture","url":"https://example.org/station-log"}],
+  "events":[
+    {"id":"shutdown","label":"Pump shutdown sequence","summary":"The team shut down pump 3. The station clock and cabin fan followed eight minutes later.","sourceId":"log","aliases":"shutdown close switch pump clock fan follow elapsed","loc":"Sequence"},
+    {"id":"delivery","label":"Research trolley arrival","summary":"The research trolley arrived at Cedar Pier on June 3, 2024. The trolley was 6 metres long.","sourceId":"log","aliases":"arrival return trolley dimensional length","loc":"Delivery"},
+    {"id":"primary","label":"Battery A charge","summary":"Battery A received 8 amp-hours at 09:10, while battery B began charging at 09:10.","sourceId":"log","aliases":"battery bank charging capacity amp hours","loc":"Power log A and B"},
+    {"id":"buffer","label":"Battery C charge","summary":"Battery C received 4.5 amp-hours during the test.","sourceId":"log","aliases":"battery bank charging capacity amp hours","loc":"Power log C"},
+    {"id":"converter","label":"Backup converter shutdown","summary":"The team switched off the backup converter at 09:20.","time":"010:00","sourceId":"log","aliases":"shutdown switch off","loc":"Shift log"}
+  ],
+  "entities":[],"entityLinks":[],"evidenceLinks":[]
+}

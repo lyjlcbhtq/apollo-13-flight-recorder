@@ -11,6 +11,14 @@ export function independentClauses(question, classify) {
     .map((part) => part.replace(/[,;?\s]+$/, '').trim())
     .filter(Boolean);
   if (parts.length < 2 || parts.length > 5) return [];
+  // In "where did X land and on what date?", the second request borrows
+  // its event from the first. An isolated calendar date has no subject.
+  for (let i = 1; i < parts.length; i++) {
+    if (/^(?:on |at |in )?(?:what|which) (?:(?:calendar|mission) )?(?:date|day|year|time)$/i.test(parts[i])) {
+      const event = parts[i - 1].match(/\b(?:did|does|do|was|were|is|are|had|has|have)\b.+/i)?.[0];
+      if (event) parts[i] += ' ' + event;
+    }
+  }
   const types = parts.map(classify);
   if (types.every((t) => !t) || types.every((t) => t === 'roster') || types.every((t) => t === 'location'))
     return [];
