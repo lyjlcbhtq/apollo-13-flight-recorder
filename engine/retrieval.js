@@ -2,7 +2,9 @@ import { encode, knownConcept } from './features.js';
 import { crewRole, durationRecord, missingAttribute, outsideNamedMission, queryWords, timeQuestion } from './questions.js';
 import { factRequest, requestedPeople, rosterRequest } from './fact-requests.js';
 import { findFacts } from './fact-evidence.js';
-import { combineAnswers, independentClauses } from './compound.js';
+import { combineAnswers, independentClauses, visiblyCovers } from './compound.js';
+import { passageRequest, fromPassageIndex } from './passage-index.js';
+import { purposeRequest } from './purpose.js';
 
 export const investigations = [
   { id: 'lifeboat', shortLabel: 'The lifeboat', question: 'Why did Aquarius become the crew’s lifeboat?' },
@@ -114,12 +116,39 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
   if (!options.singleClause) {
     const parts = independentClauses(question, clause => rosterRequest(clause,people,crewRole(clause)) ? 'roster' : factRequest(clause)?.type);
     if (parts.length) {
-      const results = parts.map(part => investigate(read,graph,vocabulary,part,{...options,singleClause:true}));
-      return combineAnswers(question,results,performance.now()-started);
+      const results=[];
+      for(const part of parts){
+        const row=investigate(read,graph,vocabulary,part,{...options,singleClause:true,requireGrounding:true});
+        results.push(row);
+        if(row.status!=='supported')break;
+      }
+      if (/(?:\band\s+(?:(?:then|also|later)\s+)?|[?;]\s+)(?:which|what)\s+(?:other|remaining|different)\b/i.test(question) && results.length===2) {
+        const [a,b]=results.map(r=>r.retrieval?.passage);
+        if(a&&b&&a.noun===b.noun&&a.identifiers.some(id=>b.identifiers.includes(id))){
+          const missing=abstain('The two cited events involve the same identifier. They do not establish another device.');
+          missing.trace=results.flatMap(r=>r.trace);
+          return missing;
+        }
+      }
+      const combined=combineAnswers(question,results,performance.now()-started);
+      if(/^why\b/i.test(question)&&combined.status==='supported'){
+        // Preserve the connected account only after independently proving every
+        // clause. Each visible passage must still appear under its own source.
+        const narrative=investigate(read,graph,vocabulary,question,{...options,singleClause:true});
+        if(narrative.status==='supported' && visiblyCovers(combined.claims,narrative))
+          return {...narrative,trace:[...combined.trace,...narrative.trace],elapsedMs:performance.now()-started,
+            retrieval:{...narrative.retrieval,verifiedClauses:combined.retrieval.verifiedClauses}};
+      }
+      return combined;
     }
   }
-  const roster = rosterRequest(question, people, crewRole(question));
-  const request = roster ? null : factRequest(question);
+  const objectRequest = passageRequest(question);
+  // In "which fan did the engineer restart", the profession is the actor
+  // named by the question. The unknown is the object, not a roster member.
+  const roster = objectRequest?.actor.length ? null : rosterRequest(question, people, crewRole(question));
+  const primary = roster ? null : (factRequest(question) ?? (options.requireGrounding ? purposeRequest(question) : null));
+  const passage = !roster && (!primary || primary.type === 'milestone') ? objectRequest : null;
+  const request = primary?.type==='milestone' && passage?.date ? passage : (primary ?? passage);
   const searchText = roster ? question + ' crew manifest roster launch departure pilot commander' : question;
   const tokens = [...new Set(queryWords(searchText, vocabulary))];
   if (!tokens.length) return abstain('Enter a mission event, person or system to look for a cited record.');
@@ -133,11 +162,13 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
   const recognized = tokens.filter(term => vocabulary.has(term) || knownConcept(term)).length;
   const enoughContext = recognized / tokens.length >= 0.55;
   const unrelated = !textHits.length && (vectorHits[0]?.score ?? 0) < 0.68;
-  if ((unrelated && !roster) || (!roster && !request && (!enoughContext || missingAttribute(question, vocabulary)))) {
+  if ((unrelated && !roster && !passage) || (!roster && !request && (!enoughContext || missingAttribute(question, vocabulary)))) {
     return abstain('The archive does not provide enough evidence to answer this question.');
   }
   const ranking = fuse(textHits, vectorHits);
   if (!ranking.length) return abstain('No cited record matched this investigation.');
+  if (options.requireGrounding && !roster && !request)
+    return abstain('A related event was found, but no cited passage establishes this part of the compound question.');
   if (roster) {
     const walks = step('Crew manifest traversal', manifest, { candidates: ranking.map(item => item.id), excluded });
     const anchor = ranking.find(hit => walks.some(walk => walk.seed === hit.id));
@@ -172,7 +203,8 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
           candidates: ranking.map(hit => hit.id), types: request.action.edges, excluded
         }).map(row => row.edge))
       : new Set();
-    const result = findFacts(question, request, graph, ranking, attributionEdges);
+    let result = request.type === 'passage' ? fromPassageIndex(request,graph) : findFacts(question, request, graph, ranking, attributionEdges, excluded);
+    if (result.reason && passage && request !== passage) result=fromPassageIndex(passage,graph);
     if (result.reason) return abstain(result.reason);
     const verified = step('Source verification', citations, { ids: result.ids, excluded });
     const records = new Map(verified.map(record => [record.id, record]));
@@ -181,18 +213,20 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
       const record = records.get(id), hit = ranking.find(item => item.id === id);
       const path = result.paths.find(path => path.nodes.at(-1) === id);
       return { ...record, loc: record.loc || '', sourceUrl: record.sourceUrl + (record.sourceFragment || ''),
-        origin: path ? 'graph' : 'seed', channels: path ? ['graph'] : hit?.channels ?? ['record label'],
-        reason: path ? 'Participant linked to the documented action.' : 'The cited record supplies a requested fact.',
+          origin: path ? 'graph' : 'seed', channels: path ? ['graph'] : result.indexed ?
+            [...(hit?.channels ?? []),'passage index'] : hit?.channels ?? ['record label'],
+          reason: result.contextIds?.includes(id) ? 'Connected source naming the project for this event.' :
+            path ? 'Participant linked to the documented action.' : 'The cited record supplies a requested fact.',
         path: path ?? {nodes:[id],edges:[]} };
     });
     const actorSource = id => '[' + (result.ids.indexOf(id) + 1) + ']';
     const names = (result.actors ?? []).map(id => records.get(id).title + ' ' + actorSource(id));
-    const answer = (names.length ? names.join(', ') + '. ' : '') + evidence.filter(r => !result.actors?.includes(r.id))
+      const answer = (names.length ? names.join(', ') + '. ' : '') + evidence.filter(r => !result.actors?.includes(r.id) && !result.contextIds?.includes(r.id))
       .map(r => (result.excerpts?.[r.id] ?? r.text) + ' ' + actorSource(r.id)).join(' ') +
       (result.groupOnly ? ' The record credits the group and does not identify an individual.' : '');
     return { question, status: 'supported', answer, evidence, paths:result.paths, trace, ablationEdgeId:null,
-      claims:evidence.map(r => ({text:result.excerpts?.[r.id] ?? r.text,evidenceIds:[r.id]})),
-      retrieval:{seeds:evidence.filter(r=>r.origin==='seed').map(row=>ranking.find(r=>r.id===row.id) ??
+      claims:result.subclaims ?? evidence.map(r => ({text:result.excerpts?.[r.id] ?? r.text,evidenceIds:[r.id]})),
+      retrieval:{...(result.verifiedClauses?{verifiedClauses:result.verifiedClauses}:{}),...(result.indexed?{passage:result.indexed}:{}),seeds:evidence.filter(r=>r.origin==='seed').map(row=>ranking.find(r=>r.id===row.id) ??
         {id:row.id,channels:row.channels}), expanded:result.paths.map(p=>p.nodes.at(-1))},
       elapsedMs:performance.now()-started };
   }

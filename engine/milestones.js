@@ -57,9 +57,10 @@ export function coordinatedDates(question) {
   const head = clean(question).match(/^((?:(?:on|in) )?(?:what|which) (?:calendar )?dates?|when) (?:did|were|was) (.+)$/i);
   if (!head) return null;
   const events = head[2].split(/\s+and\s+/i);
-  return events.length > 1 && events.length <= 5 && events.some(actionFor) &&
+  return events.length > 1 && events.some(actionFor) &&
     events.every(event => actionFor(event) || words(event).length >= 2) ?
-    events.map(event => (/^when$/i.test(head[1]) ? 'When did ' : 'On what date did ') + event + '?') : null;
+    events.map(event => (whenHead.test(event) || dateHead.test(event) ? event :
+      (/^when$/i.test(head[1]) ? 'When did ' : 'On what date did ') + event) + '?') : null;
 }
 
 export function milestoneRequest(question) {
@@ -67,7 +68,7 @@ export function milestoneRequest(question) {
   if (parts.length > 2 || uncertainty.test(question)) return null;
   const [q, rest] = parts;
   const support = supportQuestion.exec(q) || ongoingSupport.exec(q) || passiveSupport.exec(q);
-  let action = actionFor(q), subject, qualifiers = [], needsName = false;
+  let action = actionFor(q), subject, qualifiers = [], needsName = false, owner = null;
   const needsDate = dateHead.test(q) || !!rest;
   const needsTime = whenHead.test(q) || /^when\b/i.test(rest ?? '');
   if (rest) {
@@ -77,7 +78,14 @@ export function milestoneRequest(question) {
     if (ref) { action = actionFor(ref); if (!action) return null; }
   }
   if (support) subject = terms(support[1]);
-  else if (action && (dateHead.test(q) || whenHead.test(q))) subject = terms(q.replace(dateHead,' ').replace(whenHead,' ').replace(action[0],' '));
+  else if (action && (dateHead.test(q) || whenHead.test(q))) {
+    const eventText=q.replace(dateHead,'').replace(whenHead,'').replace(/^did\s+/i,'');
+    // Keep a named archive owner separate from the hardware it refers to.
+    // Each candidate must independently substantiate this name (see below).
+    const possessive=eventText.match(/^([\p{Lu}][\p{L}-]+)\s+\w+\s+its\s+/u);
+    owner=possessive?.[1]||null;
+    subject=terms((owner?eventText.slice(owner.length):eventText).replace(action[0],' '));
+  }
   else if (action && /^which\b/i.test(q)) {
     const afterWhich = q.replace(/^which\s+/i,'');
     const verb = /\b(?:was|were|has been|had been|deployed|unfolded|latched|locked|secured|retracted|stowed)\b/i.exec(afterWhich);
@@ -88,11 +96,11 @@ export function milestoneRequest(question) {
     needsName = true;
   } else return null;
   if (!subject.length) return null;
-  return { type:'milestone', subject, qualifiers, eventAction:action, support:!!support, needsName, needsDate, needsTime,
+  return { type:'milestone', subject, qualifiers, owner, eventAction:action, support:!!support, needsName, needsDate, needsTime,
     selectedMonth: needsDate ? month.exec(rest || q)?.[1] : null, joint: !!rest };
 }
 
-export function findMilestone(request, candidates) {
+export function findMilestone(request, candidates, graph, excluded = []) {
   const matches = [];
   for (const {node} of candidates) {
     const heading = node.label || '';
@@ -100,6 +108,23 @@ export function findMilestone(request, candidates) {
     for (const statement of statements) {
       if (notCompleted.test(statement) || !fits(request.subject, statement)) continue;
       if (request.qualifiers.length && !fits(request.qualifiers, statement)) continue;
+      let support = null;
+      if (request.owner && !new RegExp('\\b'+request.owner+'\\b','i').test(statement)) {
+        const source=graph.sources.find(s=>s.id===node.sourceId);
+        let section=false;
+        try { section=new URL(source.url).pathname.toLowerCase().split('/').includes(request.owner.toLowerCase()); } catch {}
+        const possessive=new RegExp('\\b'+request.owner+"['’]s\\b",'i');
+        // A URL section alone cannot attribute an action. Require the same
+        // project as an explicit possessor in directly connected source text.
+        if(!section)continue;
+        if(!possessive.test(node.summary)){
+          for(const edge of graph.edges.filter(e=>e.role==='evidence'&&!excluded.includes(e.id)&&(e.from===node.id||e.to===node.id))){
+            const other=graph.nodes.find(n=>n.id===(edge.from===node.id?edge.to:edge.from));
+            if(other&&possessive.test(other.summary)){support={id:other.id,edge:edge.id};break;}
+          }
+          if(!support)continue;
+        }
+      }
       if (request.eventAction && !request.eventAction[1].test(statement)) continue;
       let clock = '';
       if ((request.needsDate || request.needsTime) && !dated(statement, request.selectedMonth)) {
@@ -116,12 +141,13 @@ export function findMilestone(request, candidates) {
         withTitle ||= from === 'heading';
       }
       const excerpt = (withTitle ? heading + '. ' + statement : statement.trim()) + clock;
-      matches.push({id:node.id,excerpt});
+      matches.push({id:node.id,excerpt,support});
     }
   }
   if (matches.length !== 1) return {reason: matches.length ?
     'Several passages match the requested event. The archive does not distinguish one answer.' :
     'No cited passage establishes that component and the requested event details.'};
-  const [{id,excerpt}] = matches;
-  return {ids:[id], paths:[], excerpts:{[id]:excerpt}};
+  const [{id,excerpt,support}] = matches;
+  return {ids:support?[id,support.id]:[id], contextIds:support?[support.id]:[],
+    paths:support?[{nodes:[id,support.id],edges:[support.edge]}]:[], excerpts:{[id]:excerpt}};
 }

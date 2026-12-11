@@ -3,6 +3,10 @@ import { hasIdentifier, hasLocation, nameMentions } from './fact-requests.js';
 import { equipmentTags } from './attributes.js';
 import { findMilestone } from './milestones.js';
 import { findDocumentedRelations } from './documented-relations.js';
+import { findRelative } from './relative-position.js';
+import { findPurpose } from './purpose.js';
+import { findMaterial } from './materials.js';
+import { findCoincident } from './coincident-events.js';
 
 const noise = new Set(
   (
@@ -14,6 +18,7 @@ const noise = new Set(
   ).split(' ')
 );
 const similar = [
+  ['vehicle','craft','spacecraft','vessel'],
   ['left', 'leave', 'depart', 'departure', 'departed', 'launch', 'launched', 'liftoff'],
   ['collect', 'collected', 'recover', 'recovered', 'recovery', 'retrieve', 'retrieved', 'pickup'],
   ['return', 'returned', 'home', 'splashdown', 'landing', 'landed', 'arrive', 'arrival', 'arrived'],
@@ -219,14 +224,31 @@ function placeSubjectFits(question, sources) {
   return subjectFits(subject, sources);
 }
 
-export function findFacts(question, request, graph, ranking, attributionEdges) {
+export function findFacts(question, request, graph, ranking, attributionEdges, excluded = []) {
+  if (request.type === 'composition') return findMaterial(request, graph);
+  if (request.type === 'coincident') return findCoincident(request, graph);
+  if (request.type === 'relative') return findRelative(request, graph);
+  if (request.type === 'purpose') return findPurpose(request, graph);
   const candidates = strongCandidates(question, graph, ranking, request);
-  if (request.type === 'milestone') return findMilestone(request, candidates);
+  if (request.type === 'milestone') return findMilestone(request, candidates, graph, excluded);
   if (request.type === 'documentedRelation') return findDocumentedRelations(request, candidates, graph);
   if (request.type === 'actor') return findActor(question, request, candidates, graph, attributionEdges);
   if (request.type === 'attribute') {
     const tags = request.exactSubject ? equipmentTags(question) : [];
+    const matchedPairs=[];
+    if(request.vehiclePair){
+      const ranked=new Set(candidates.map(c=>c.node.id));
+      for(const node of graph.nodes.filter(n=>n.kind==='event'&&!ranked.has(n.id)))candidates.push({node});
+    }
     for (const { node } of candidates) {
+      if(request.vehiclePair&&!/\b(?:two|both|pair of) (?:craft|vehicles?|vessels?|aircraft|ships?)\b/i.test(node.summary)){
+        const flatten=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+        const description=flatten(node.summary);
+        const named=graph.nodes.filter(n=>n.kind!=='event'&&n.kind!=='person'&&
+          /\b(?:modules?|spacecraft|aircraft|vehicles?|vessels?|ships?|trucks?|boats?)\b/i.test(n.summary)&&
+          n.label.length>1&&description.includes(flatten(n.label)));
+        if(named.length!==2)continue;
+      }
       const clauses = detailClauses(node.summary, request.exactSubject);
       const sentences = request.splitClause ? clauses.flatMap(request.splitClause) : clauses;
       for (let i = 0; i < sentences.length; i++) {
@@ -245,9 +267,12 @@ export function findFacts(question, request, graph, ranking, attributionEdges) {
           if (!subjectFits(request.subject, [{ summary: excerpt }], request.exactSubject)) continue;
         }
         if (!tags.every((tag) => tag.test(excerpt))) continue;
-        return { ids: [node.id], paths: [], excerpts: { [node.id]: excerpt } };
+        const fact={ ids: [node.id], paths: [], excerpts: { [node.id]: excerpt } };
+        if(request.vehiclePair)matchedPairs.push(fact);
+        else return fact;
       }
     }
+    if(matchedPairs.length===1)return matchedPairs[0];
     return { reason: 'No cited passage establishes the requested ' + request.name + '.' };
   }
   if (request.type === 'field') {

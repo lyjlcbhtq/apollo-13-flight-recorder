@@ -1,0 +1,134 @@
+{
+  "replayed_original_evidence_answers_identical": true,
+  "archives": {
+    "apollo": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+    "webb": "f21b61aafa0c06b72940d4150d1cf709099c3bf7e86aee9d2d5c7b7615b0ea7f"
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "nativeEvidence": [
+        {
+          "id": "ground-design",
+          "label": "Houston tests a filter adapter",
+          "summary": "Mission Control told Haise that a bag from a cooling garment had worked in a ground test. Tape and a stiff book cover would also be needed.",
+          "locator": "Tape 56/3, printed pp. 380–381, GET 083:54:15",
+          "sourceId": "voice",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/2026/01/as13-tec.pdf"
+        }
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "N02",
+      "nativeEvidence": [
+        {
+          "id": "cm-restart",
+          "label": "Odyssey powered up for entry",
+          "summary": "Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach.",
+          "locator": "§8.9.5 Command Module Activation, printed p. 8-16",
+          "sourceId": "report",
+          "sourceUrl": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf"
+        }
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "N03",
+      "nativeEvidence": [
+        {
+          "id": "crew-call",
+          "label": "Houston receives the warning",
+          "summary": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B.",
+          "locator": "GET 055:55:20–055:55:35, Swigert and Lovell",
+          "sourceId": "chronology",
+          "sourceUrl": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/"
+        }
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "N04",
+      "nativeEvidence": [
+        {
+          "id": "lifeboat-active",
+          "label": "Aquarius becomes the lifeboat",
+          "summary": "Aquarius supplied oxygen and electrical power for the journey home. The crew transferred the guidance reference and shut down the command and service module systems.",
+          "locator": "Translunar coast, paragraph ending at GET 058:40",
+          "sourceId": "summary",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+        }
+      ],
+      "retrieved": [
+        "lifeboat-active",
+        "final-cell",
+        "fuel-flow",
+        "tank-rupture"
+      ]
+    },
+    {
+      "id": "N05",
+      "nativeEvidence": [
+        {
+          "id": "pc2-burn",
+          "label": "Return flight accelerated",
+          "summary": "After the lunar flyby, the descent engine fired for 263.82 seconds to shorten the trip home. Controllers had selected a Pacific recovery area.",
+          "locator": "Translunar coast, GET 079:27:38.95, transearth injection",
+          "sourceId": "summary",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+        }
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "N06",
+      "nativeEvidence": [
+        {
+          "id": "launch",
+          "label": "Launch from Kennedy",
+          "summary": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro.",
+          "locator": "Mission overview and crew",
+          "sourceId": "overview",
+          "sourceUrl": "https://www.nasa.gov/mission/apollo-13/"
+        },
+        {
+          "id": "splashdown",
+          "label": "Pacific splashdown",
+          "summary": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely.",
+          "locator": "Recovery, splashdown at 18:07:41 GMT on April 17",
+          "sourceId": "summary",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+        }
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "N07",
+      "nativeEvidence": [
+        {
+          "id": "pc2-burn",
+          "label": "Return flight accelerated",
+          "summary": "After the lunar flyby, the descent engine fired for 263.82 seconds to shorten the trip home. Controllers had selected a Pacific recovery area.",
+          "locator": "Translunar coast, GET 079:27:38.95, transearth injection",
+          "sourceId": "summary",
+          "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm"
+        }
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "N08",
+      "nativeEvidence": [
+        {
+          "id": "wing",
+          "label": "Starboard primary mirror wing latched",
+          "summary": "Latching the starboard primary mirror wing on January 8, 2022 completed Webb’s large-scale deployments.",
+          "locator": "January 8 announcement, opening paragraph",
+          "sourceId": "s-wing",
+          "sourceUrl": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/"
+        }
+      ],
+      "retrieved": []
+    }
+  ]
+}

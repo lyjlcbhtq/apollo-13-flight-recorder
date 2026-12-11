@@ -2,6 +2,9 @@ import { specificAttribute } from './attributes.js';
 import { flowRateRequest, withoutFlowValues } from './flow-rate.js';
 import { milestoneRequest } from './milestones.js';
 import { documentedRelationRequest } from './documented-relations.js';
+import { relativeRequest } from './relative-position.js';
+import { materialRequest } from './materials.js';
+import { coincidentRequest } from './coincident-events.js';
 import { detailRequest } from './detail-requests.js';
 import { words } from './features.js';
 
@@ -239,7 +242,7 @@ const subjectFiller =
 
 export function factRequest(question) {
   const q = question.trim();
-  const attribute = flowRateRequest(q) ?? milestoneRequest(q) ?? documentedRelationRequest(q) ??
+  const attribute = flowRateRequest(q) ?? relativeRequest(q) ?? materialRequest(q) ?? coincidentRequest(q) ?? milestoneRequest(q) ?? documentedRelationRequest(q) ??
     specificAttribute(q) ?? detailRequest(q);
   if (attribute) return attribute;
   // A serial/model/pad number is more specific than its containing facility or item.

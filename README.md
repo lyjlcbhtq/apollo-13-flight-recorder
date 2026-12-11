@@ -21,6 +21,8 @@ Open **http://127.0.0.1:5173/**. Select **Play guided demo**, or append `?demo=1
 
 ### A result you can challenge
 
+If a free question returns no answer, select **Search source passages** below the brief, or open **Sources**. Enter one or two words you expect in the record. The search scans the current file’s record titles and stored text, follows each record’s citation in Relate and shows its locator. The stored wording is a curator’s summary. The publication link lets you check the original. A keyword hit changes neither the validated brief nor its saved receipt.
+
 1. Choose **Cabin air**. The crew fitted a command-module cartridge to a lunar-module suit hose. The air-to-ground transcript documents the assembly. The mission report separately records cabin readings of **0.1–1.8 mm Hg** during supplemental cartridge operation.
 2. Follow the **verified by** edge from **Square cartridges adapted** to **Cabin readings recover**. Click its source record to find the mission report section and printed page.
 3. Click **Withhold link**. The same question still finds the adapter assembly. Its connected outcome drops from the result. Click **Restore link** to recover the original evidence.

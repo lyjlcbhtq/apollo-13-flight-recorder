@@ -3,6 +3,7 @@ import { maxBundleBytes, readCheckpoint } from './bundle.js';
 import { dimensions, words } from './features.js';
 import { investigate } from './retrieval.js';
 import { batches, indexes, storageLabels } from './schema.js';
+import { findSourcePassages } from './source-passages.js';
 export { investigations } from './retrieval.js';
 
 const readNodes = `MATCH (n:MissionNode)
@@ -113,6 +114,7 @@ export async function openMission(input) {
     }
     return {
       graph() { ensureOpen(); return graph; },
+      searchPassages(query) { ensureOpen(); return findSourcePassages(read, query); },
       search(question, options) { ensureOpen(); return investigate(read, graph, vocabulary, question, options); },
       exportBytes() { ensureOpen(); return Uint8Array.from(bytes); },
       close() {

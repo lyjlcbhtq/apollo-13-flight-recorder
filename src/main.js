@@ -5,6 +5,8 @@ import { duration, html, icon, plural, webLink } from './ui.js';
 import { saveReceipt } from './receipt.js';
 import { replayReceipt } from './replay.js';
 import { renderModelFollowUp } from './model-followup.js';
+import { passageForm, bindPassageForm } from './source-passages.js';
+import './source-passages.css';
 
 const byId = id => document.getElementById(id);
 const dialog = byId('detail-dialog');
@@ -16,6 +18,7 @@ const state = {
 let tour = null;
 let noticeTimer;
 let resizeFrame;
+let passagePanel = null;
 
 document.querySelectorAll('[data-icon]').forEach(element => {
   element.innerHTML = icon(element.dataset.icon);
@@ -33,6 +36,7 @@ function showNotice(message, { error = false, retry = false } = {}) {
 
 function setEnabled() {
   const hasCase = Boolean(state.mission) && !state.loading;
+  passagePanel?.setAvailable(hasCase);
   for (const id of ['question', 'run', 'save-file', 'library']) byId(id).disabled = !hasCase;
   byId('demo').disabled = !hasCase || !state.isApollo;
   byId('trace').disabled = !hasCase || !state.result?.trace?.length;
@@ -189,6 +193,7 @@ function renderBrief() {
   const preview = source ? `<div class="source-preview"><div class="eyebrow">${labels[source.origin] || 'Source record'}</div><button data-action="record" data-id="${html(source.id)}">${html(source.title)}${icon('arrow-down',14)}</button><small>${html([source.sourceTitle,source.loc].filter(Boolean).join(' · '))}</small></div>` : '';
   const change = delta ? `<div class="change-detail"><strong>${delta.sameSeeds ? 'Same direct matches.' : 'Direct matches changed.'}</strong> ${delta.lost.length ? 'No longer returned: ' + html(delta.lost.map(item => item.title).join(', ')) + '.' : 'Every previous record remains reachable.'}</div>` : '';
   byId('brief').innerHTML = `<div class="answer">${answerHtml(result.answer, records)}</div>
+    ${result.status === 'no_evidence' ? '<div class="passage-shortcut"><button class="outline-button" data-action="open-passages">Search source passages</button><span>Look up words in the open file.</span></div>' : ''}
     <div class="retrieval-metrics"><button class="metric" data-action="metric" data-id="seed"><strong>${direct.length}</strong><span>Direct<br>matches</span>${icon('arrow-down',13)}</button><button class="metric graph" data-action="metric" data-id="graph"><strong>+${graphRecords.length}</strong><span>Added by<br>relationships</span>${icon('arrow-down',13)}</button></div>
     ${change}${preview}${next ? `<div class="follow-up"><span>Next lead</span><button data-action="lead" data-id="${html(next.id)}" title="${html(next.question)}">${html(next.shortLabel)} ${icon('arrow-right',13)}</button></div>` : ''}`;
   renderModelFollowUp({result, question:state.question, bytes:() => state.mission.exportBytes(), excludedEdgeIds:state.withheld ? [state.withheld] : []});
@@ -244,6 +249,7 @@ function revealRecord(id, scroll = true) {
 }
 
 function setDialog(kind, title, body, wide = false) {
+  passagePanel?.dispose(); passagePanel = null;
   state.modal = kind;
   byId('dialog-title').textContent = title;
   byId('dialog-body').innerHTML = body;
@@ -252,7 +258,7 @@ function setDialog(kind, title, body, wide = false) {
   dialog.scrollTop = 0;
 }
 
-function showSources() {
+function showSources(focusSearch = false) {
   const {graph} = state;
   const rows = graph.sources.map(source => {
     const rows = graph.nodes.filter(node => node.sourceId === source.id).length;
@@ -261,7 +267,10 @@ function showSources() {
   const otherCase = state.isApollo
     ? '<button class="outline-button" data-action="open-webb">Open Webb mirror deployment</button>'
     : '<button class="outline-button" data-action="reload">Return to Apollo 13</button>';
-  setDialog('sources','Source library',`<p class="dialog-intro">Published records cited by this case file. Event summaries and relationship labels are editorial annotations.</p>${rows}<div class="case-switch">${otherCase}</div>`);
+  setDialog('sources','Source library',`${passageForm()}<h3 class="subheading">Published sources</h3><p class="dialog-intro">Publications cited in this case file.</p>${rows}<div class="case-switch">${otherCase}</div>`);
+  passagePanel = bindPassageForm(byId('dialog-body'),() => state.loading ? null : state.mission);
+  passagePanel.setAvailable(Boolean(state.mission) && !state.loading);
+  if (focusSearch) passagePanel.focus();
 }
 
 function showTrace() {
@@ -499,7 +508,10 @@ byId('expand-map').addEventListener('click',() => {
 byId('demo').addEventListener('click',() => tour ? endTour() : startTour());
 byId('close-dialog').addEventListener('click',() => dialog.close());
 dialog.addEventListener('click',event => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener('close',() => { state.modal = ''; });
+dialog.addEventListener('close',() => {
+  if (dialog.open) return;
+  passagePanel?.dispose(); passagePanel = null; state.modal = '';
+});
 byId('ledger').addEventListener('toggle',event => {
   const item = event.target;
   if (!item.isConnected || !item.classList.contains('record')) return;
@@ -535,6 +547,7 @@ document.addEventListener('click',event => {
   }
   endTour();
   switch (action) {
+    case 'open-passages': showSources(true); break;
     case 'lead': {
       const item = investigations.find(lead => lead.id === id);
       if (item) runSearch(item.question);

@@ -1,5 +1,7 @@
 import { coordinatedDates, milestoneRequest } from './milestones.js';
 import { documentedRelationRequest } from './documented-relations.js';
+import { passageClauses } from './passage-index.js';
+import { coincidentRequest } from './coincident-events.js';
 
 // Split explicit independent questions only. A list of roles or requested
 // places is resolved together by its own evidence validator.
@@ -8,16 +10,19 @@ export function independentClauses(question, classify) {
   if (dated) return dated;
   if (milestoneRequest(question)?.joint) return [];
   if (documentedRelationRequest(question)?.joint) return [];
+  if (coincidentRequest(question)?.joint) return [];
+  const passages = passageClauses(question);
+  if (passages) return passages;
   const shared = question.match(
     /^\s*(when|where)\s+and\s+(when|where)\s+((?:did|does|do|is|are|was|were|has|have|had)\b.+)/i
   );
   if (shared && shared[1].toLowerCase() !== shared[2].toLowerCase())
     return [shared[1] + ' ' + shared[3], shared[2] + ' ' + shared[3]];
   const parts = question
-    .split(/\s+(?:and|as well as)\s+(?=(?:(?:from|by|at|in|on)\s+)?(?:who|what|which|where|when|how)\b)/i)
+    .split(/(?:,?\s+(?:and|as well as)\s+(?:(?:then|also|later)\s+)?|[?;]\s+)(?=(?:(?:from|by|at|in|on|for|to)\s+)?(?:who|what|which|where|when|how)\b)/i)
     .map((part) => part.replace(/[,;?\s]+$/, '').trim())
     .filter(Boolean);
-  if (parts.length < 2 || parts.length > 5) return [];
+  if (parts.length < 2) return [];
   // In "where did X land and on what date?", the second request borrows
   // its event from the first. An isolated calendar date has no subject.
   for (let i = 1; i < parts.length; i++) {
@@ -27,9 +32,15 @@ export function independentClauses(question, classify) {
     }
   }
   const types = parts.map(classify);
-  if (types.every((t) => !t) || types.every((t) => t === 'roster') || types.every((t) => t === 'location'))
+  if (types.every((t) => t === 'roster') || types.every((t) => t === 'location'))
     return [];
   return parts;
+}
+
+export function visiblyCovers(claims, result) {
+  const quoted=[...result.answer.matchAll(/([\s\S]*?)\[(\d+)\]/g)]
+    .map(m=>({text:m[1],id:result.evidence[Number(m[2])-1]?.id}));
+  return claims.every(claim=>claim.evidenceIds.every(id=>quoted.some(q=>q.id===id&&q.text.includes(claim.text))));
 }
 
 export function combineAnswers(question, results, elapsedMs) {
@@ -82,7 +93,7 @@ export function combineAnswers(question, results, elapsedMs) {
     evidence,
     claims: unique(
       results.flatMap((r) => r.claims),
-      (r) => r.evidenceIds.join('/')
+      (r) => JSON.stringify([r.evidenceIds,r.text])
     ),
     paths: unique(
       results.flatMap((r) => r.paths),
@@ -91,6 +102,7 @@ export function combineAnswers(question, results, elapsedMs) {
     trace,
     ablationEdgeId: null,
     retrieval: {
+      verifiedClauses: results.map(r=>({question:r.question, evidenceIds:r.evidence.map(e=>e.id)})),
       seeds: unique(
         results.flatMap((r) => r.retrieval.seeds),
         (r) => r.id

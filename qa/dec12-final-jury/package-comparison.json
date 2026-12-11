@@ -1,0 +1,26 @@
+{
+  "regression12": {
+    "old_to_new_status_changes": [
+      [
+        "A2",
+        "supported",
+        "no_evidence"
+      ]
+    ]
+  },
+  "regression8": {
+    "old_to_new_status_changes": [
+      [
+        "N02",
+        "no_evidence",
+        "supported"
+      ]
+    ]
+  },
+  "offline_zip": {
+    "members": 27,
+    "contains_nominated_js": true,
+    "zip_sha256": "759aa6fac882471cae6b0f4f80f836ac96657f1041043a2e080a20e0081b499c",
+    "js_sha256": "1bac19c37b3500f3dfe9a4cff40e736e71acf83e7f4abf6be8901083cd956f42"
+  }
+}

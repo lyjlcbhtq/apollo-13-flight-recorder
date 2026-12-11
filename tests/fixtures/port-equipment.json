@@ -1,0 +1,15 @@
+{
+  "sources":[{"id":"port","title":"Fictional pier operations log","url":"https://example.org/fictional-pier"}],
+  "events":[
+    {"id":"feed","label":"Pump feed readings","summary":"Coolant flow to the main pumps 4 and 7 dropped almost to zero. Steam flow to pump 9 remained normal.","aliases":"fluid supply coolant main pumps steam maintenance","sourceId":"port","loc":"Test sheet 1"},
+    {"id":"off","label":"Emergency shutdown","summary":"The shift crew switched off main pump 6. The operator did not shut down pump 9.","aliases":"pumps stop crew engine","sourceId":"port","loc":"Test sheet 2"},
+    {"id":"gate","label":"Gate mechanism","summary":"The east gate was latched on April 14, 2021. The west gate was scheduled to latch on April 20, 2021.","aliases":"gate lock east west","sourceId":"port","loc":"Test sheet 3"},
+    {"id":"vent","label":"Ventilation test","summary":"The engineer reactivated the exhaust fan. The intake fan remained idle.","aliases":"power start fan intake exhaust","sourceId":"port","loc":"Test sheet 4"},
+    {"id":"blower","label":"Blower maintenance","summary":"Water flow to blower 2 fell nearly to zero. The team shut down blower 2. Air flow to blower 8 dropped to five, well above zero.","aliases":"water air blower flow motor operation","sourceId":"port","loc":"Test sheet 5"},
+    {"id":"shift","label":"Arrival before inspection","summary":"The sample cart arrived about two and a half hours before the pier inspection began. The van was scheduled to arrive five hours before the pier inspection began.","aliases":"cart arrival inspection schedule advance interval","sourceId":"port","loc":"Shift sheet 6"},
+    {"id":"road","label":"Convoy positions","summary":"The pilot truck travelled three miles ahead of the convoy. The radio truck maintained contact.","aliases":"truck relative distance convoy position road","sourceId":"port","loc":"Shift sheet 7"},
+    {"id":"valves","label":"Metering-valve work","summary":"Brine flow to valves 4 and 8 fell nearly to zero. The crew turned off valve 9.","aliases":"valve brine supply shutdown","sourceId":"port","loc":"Shift sheet 8"},
+    {"id":"ship","label":"Vessel log","summary":"The ferry docked and the launch arrived ten minutes before the bell rang.","aliases":"ferry dock arrival launch bell ring","sourceId":"port","loc":"Shift sheet 9"},
+    {"id":"safety","label":"Dock inspection","summary":"The dock team kept the beacon active to protect the ferry. A compressed spring pushed the green and orange trays apart.","aliases":"dock safety beacon active ferry spring release tray separation","sourceId":"port","loc":"Shift sheet 10"}
+  ]
+}

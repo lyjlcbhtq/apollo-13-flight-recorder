@@ -1,0 +1,12 @@
+{
+  "sources":[{"id":"shop","title":"Invented equipment notes","url":"https://example.org/fictional-equipment"}],
+  "events":[
+    {"id":"tripod","label":"Yellow tripod bench record","summary":"The yellow tripod was machined from anodized aluminium. The bracket on the yellow tripod was made of stainless steel. The orange tripod was inspected. The technicians considered making the orange tripod from wood.","sourceId":"shop","aliases":"tripod inspection material aluminium yellow bracket orange","loc":"Bench sheet 1"},
+    {"id":"panel","label":"Survey panel inventory","summary":"The crew fabricated the survey panel from birch plywood. The material of the beacon housing was Vespel SP-1. The sample box was assembled from three spare parts.","sourceId":"shop","aliases":"material panel beacon housing survey box parts","loc":"Inventory sheet 2"},
+    {"id":"cold","label":"Cold-store compressor alarm","summary":"Compressor 4 lost suction as a temperature alarm sounded on service channel H. At the same moment the recorder briefly stopped sending pressure samples.","sourceId":"shop","aliases":"cold store compressor temperature warning service channel recorder sample feed","loc":"Incident log 3"},
+    {"id":"warm","label":"Packing room inspection","summary":"A temperature alarm sounded on service channel K. The recorder stopped sending humidity samples two hours later.","sourceId":"shop","aliases":"temperature alarm channel K recorder humidity packing","loc":"Incident log 4"},
+    {"id":"stem","label":"Ventilator stand","summary":"The amber stand was cleaned. The base of the amber stand was machined from nickel alloy. Carbon fibre was mentioned in the catalogue.","sourceId":"shop","aliases":"stand base nickel alloy carbon fibre material","loc":"Stand sheet 5"},
+    {"id":"case","label":"Meter casing assembly","summary":"The meter casing was assembled from spare parts using a steel wrench. The material of the blue awning was undisclosed.","sourceId":"shop","aliases":"meter casing material wrench awning","loc":"Assembly sheet 6"},
+    {"id":"wind","label":"Logger incident","summary":"Bus C stayed normal while the radiation warning sounded on Bus D. At the same instant the recorder briefly stopped sending wind readings.","sourceId":"shop","aliases":"radiation alarm electric bus wind readings pressure logger","loc":"Incident log 7"}
+  ]
+}

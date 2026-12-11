@@ -84,7 +84,7 @@ const photoQuestion =
   /\b(?:photograph(?:ed)?|picture(?:d)?|take\s+(?:(?:a|the)\s+)?(?:photos?|photographs?|pictures?|images?)\s+of)\b/i;
 const separation = /\b(?:separat\w*|apart|detach\w*|away|jettison\w*|undock\w*)\b/i;
 const mechanismQuestion =
-  /^(?:what (?:push(?:ed|es)?|forc(?:e|ed)|drove|propel(?:led|s)?|separat(?:ed|es)|caus(?:ed|es)|made)\b|(?:what|which) (?:force|mechanism|method|means)\b|what did\b[^?]{0,55}\buse to\s+(?:separate|detach|release)\b)/i;
+  /^(?:what (?:(?:actually|exactly|physically) )?(?:push(?:ed|es)?|forc(?:e|ed)|drove|propel(?:led|s)?|separat(?:ed|es)|caus(?:ed|es)|made)\b|(?:what|which) (?:force|mechanism|method|means)\b|what did\b[^?]{0,55}\buse to\s+(?:separate|detach|release)\b)/i;
 const mechanism =
   /\b(?:pushed|forced|propelled|drove|separated|detached|pulled|split|drew)\s+(?:the|both|these|those|them|it|an?)\b|\b(?:separated|detached|propelled|pushed)\s+by\b|\b(?:pressure|force|spring|thrust|gravity|buoyancy)\b[^.!?;]{0,40}\b(?:caused|provided)\b/i;
 const motionWords =
@@ -133,7 +133,9 @@ export function detailRequest(question) {
       type: 'attribute',
       name: 'mechanism that separated these objects',
       exactSubject: true,
-      subject: words(question.replace(motionWords, ' ').replace(questionFiller, ' ')),
+      vehiclePair: /\b(?:two|both) (?:craft|vehicles?|vessels?|aircraft|ships?)\b/i.test(question),
+      subject: words(question.replace(motionWords, ' ').replace(questionFiller, ' ')
+        .replace(/\b(?:actually|physically)\b|\b(?:two|both) (?=(?:craft|vehicles?|vessels?|aircraft|ships?)\b)/gi,' ')),
       matches: (text) => mechanism.test(text),
       // A directly stated cause can refer back to named objects in the previous sentence.
       priorContext: (text) =>

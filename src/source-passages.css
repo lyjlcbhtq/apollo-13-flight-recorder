@@ -1,0 +1,14 @@
+.passage-shortcut{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.85rem 0}
+.passage-shortcut span,.passage-panel p,.passage-panel small{line-height:1.5}
+.passage-shortcut span,.passage-results small,.passage-status{font-size:.84rem;color:#4d5961}
+.passage-panel{padding:1rem;border:1px solid #c6d2d1;border-radius:.45rem;background:#f6f9f8}
+.passage-panel label{display:block;font-size:1.15rem;font-weight:650}
+.passage-panel form p{margin:.35rem 0 .75rem;font-size:.9rem}
+.passage-controls{display:flex;gap:.5rem;align-items:stretch}
+.passage-controls input{min-width:0;flex:1;font:inherit;background:white;color:#17282d;border:1px solid #849693;border-radius:.3rem;padding:.45rem .6rem}
+.passage-controls :focus-visible,.passage-results a:focus-visible{outline:3px solid #287a78;outline-offset:2px}
+.passage-status{margin:.65rem 0 0}
+.passage-results{padding:0;margin:0;list-style:none}
+.passage-results li{border-top:1px solid #cfdbda;padding:.8rem 0 .25rem;margin-top:.65rem;overflow-wrap:anywhere}
+.passage-results h4{margin:0;font-size:.97rem}.passage-results p{margin:.35rem 0 .55rem;font-size:.94rem}
+.passage-results li>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .65rem}
