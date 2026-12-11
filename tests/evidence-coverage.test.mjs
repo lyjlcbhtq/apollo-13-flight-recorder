@@ -1,33 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { after, test } from 'node:test';
-import init, { RelateDb } from '@relate/relate-wasm';
-import { prepareCase } from '../engine/case-data.js';
-import { words } from '../engine/features.js';
-import { investigate } from '../engine/retrieval.js';
-import { batches, indexes } from '../engine/schema.js';
+import { openFixture } from './open-fixture.mjs';
 
-await init({
-  module_or_path: await readFile(new URL(import.meta.resolve('@relate/relate-wasm/relate_bg.wasm'))),
-});
-const survey = JSON.parse(await readFile(new URL('./fixtures/field-survey.json', import.meta.url)));
-const { data, edges } = prepareCase(survey);
-const engine = new RelateDb();
-after(() => engine.free());
-function execute(statement, params) {
-  const result = JSON.parse(engine.execute(statement, params ? JSON.stringify(params) : null));
-  if (result.error) throw Error(JSON.stringify(result.error));
-  return result;
-}
-for (const { cypher, rows } of batches(data, edges)) execute(cypher, { rows });
-for (const sql of indexes) execute(sql);
-const graph = {
-  nodes: data.filter((n) => n.kind !== 'source'),
-  sources: survey.sources,
-  edges: edges.map(({ from, type, to, props }) => ({ from, type, to, ...props })),
-};
-const vocabulary = new Set(survey.events.flatMap((e) => words([e.label, e.summary, e.aliases].join(' '))));
-const search = (question, options) => investigate(execute, graph, vocabulary, question, options);
+const { search, close } = await openFixture(new URL('./fixtures/field-survey.json', import.meta.url));
+after(close);
 
 function supported(question, facts, records) {
   const result = search(question);

@@ -1,3 +1,5 @@
+import { specificAttribute } from './attributes.js';
+
 // Interpret the kind of evidence requested. The answers, participants and places
 // are read from the open case, never from this vocabulary.
 const roleNouns =
@@ -134,8 +136,8 @@ const actions = [
   ],
   [
     'report',
-    /\b(?:report\w*|call(?:ed)?|radio\w*|alert\w*|announc\w*|said|spoke|transmit\w*|sent|sender|relay\w*)\b/i,
-    /\b(?:reported|called|radioed|alerted|announced|said|spoke|transmitted|sent|relayed)\b/i,
+    /\b(?:report\w*|call(?:ed)?|radio\w*|contact\w*|notif\w*|inform\w*|alert\w*|announc\w*|said|spoke|transmit\w*|sent|sender|relay\w*)\b/i,
+    /\b(?:reported|called|radioed|contacted|notified|informed|alerted|announced|said|spoke|transmitted|sent|relayed)\b/i,
     ['REPORTED_BY'],
   ],
   [
@@ -227,6 +229,8 @@ const measurements = [
 
 export function factRequest(question) {
   const q = question.trim();
+  const attribute = specificAttribute(q);
+  if (attribute) return attribute;
   // A serial/model/pad number is more specific than its containing facility or item.
   const identifier = q.match(
     /\b(serial|model|part|registration|catalog(?:ue)?|inventory) (?:numbers?|codes?|identifiers?)\b/i
@@ -238,7 +242,8 @@ export function factRequest(question) {
     const terms = numbered[1]
       .toLowerCase()
       .split(/\b(?:did|does|do|was|were|had|has|have|is|are|on|at|in|from|for|of|the)\b/)[0]
-      .trim().split(/\s+/);
+      .trim()
+      .split(/\s+/);
     return { type: 'identifier', key: terms.at(-1) };
   }
   if (numberOf && !/\b(?:how many|the number of (?:people|crew|astronauts|members))\b/i.test(q))

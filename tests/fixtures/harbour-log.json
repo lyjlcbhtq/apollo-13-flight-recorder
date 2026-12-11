@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {"id":"ledger","title":"Invented harbour works log","url":"https://example.org/harbour-ledger","publisher":"Synthetic test fixture"}
+  ],
+  "events": [
+    {"id":"rig","label":"Calibration rig handover","summary":"Iris Melo reported the first sampling rig assembly complete. The sampling loop pressure reached 42 kPa.","aliases":"completion report pressure","sourceId":"ledger","loc":"Entry A"},
+    {"id":"book","label":"Harbour reference catalogue","summary":"The field guide Coastal Channels was published in 2008. A dock inspection reused the field guide in 2011.","aliases":"published book manual","sourceId":"ledger","loc":"Entry B"},
+    {"id":"notes","label":"Winter Tides book at the dock","summary":"Workers brought the Winter Tides book to the dock in 2019.","aliases":"book reference","sourceId":"ledger","loc":"Entry C"},
+    {"id":"plates","label":"Plate inventory","summary":"The guard plate measured 15 inches wide. The spare plate was missing from its crate.","aliases":"guard plate spare plate width","sourceId":"ledger","loc":"Entry D"}
+  ],
+  "entities":[{"id":"iris","kind":"person","label":"Iris Melo","summary":"Harbour engineer.","sourceId":"ledger","loc":"Roster"}],
+  "entityLinks":[["rig","REPORTED_BY","iris"]],
+  "evidenceLinks":[]
+}

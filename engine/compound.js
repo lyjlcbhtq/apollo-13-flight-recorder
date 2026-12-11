@@ -39,13 +39,31 @@ export function combineAnswers(question, results, elapsedMs) {
     (r) => r.id
   );
   const index = new Map(evidence.map((r, i) => [r.id, i + 1]));
-  const answers = results.map((r) =>
-    r.answer.replace(/\[(\d+)\]/g, (_, n) => '[' + index.get(r.evidence[Number(n) - 1].id) + ']')
-  );
+  const chunks = [];
+  for (const result of results) {
+    let end = 0;
+    for (const match of result.answer.matchAll(/([\s\S]*?)\[(\d+)\]([.!?]?)/g)) {
+      const record = result.evidence[Number(match[2]) - 1];
+      const phrase = match[1].trim();
+      const earlier = chunks.filter((chunk) => chunk.id === record.id);
+      if (!earlier.some((chunk) => chunk.phrase.includes(phrase))) {
+        // A second clause can select a sentence already quoted from this record.
+        // Preserve other citation anchors, including the separately named person.
+        for (const chunk of earlier) if (phrase.includes(chunk.phrase)) chunk.redundant = true;
+        chunks.push({ id: record.id, phrase, text: phrase + ' [' + index.get(record.id) + ']' + match[3] });
+      }
+      end = match.index + match[0].length;
+    }
+    const tail = result.answer.slice(end).trim();
+    if (tail && !chunks.some((chunk) => chunk.text === tail)) chunks.push({ text: tail });
+  }
   return {
     question,
     status: 'supported',
-    answer: [...new Set(answers)].join(' '),
+    answer: chunks
+      .filter((chunk) => !chunk.redundant)
+      .map((chunk) => chunk.text)
+      .join(' '),
     evidence,
     claims: unique(
       results.flatMap((r) => r.claims),

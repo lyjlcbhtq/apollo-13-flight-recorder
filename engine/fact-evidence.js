@@ -16,9 +16,14 @@ const similar = [
   ['return', 'returned', 'home', 'splashdown', 'landing', 'landed', 'arrive', 'arrival', 'arrived'],
   ['damage', 'damaged', 'missing', 'cracked'],
   ['photo', 'photograph', 'picture', 'pictured', 'photographed', 'camera'],
-  ['call', 'called', 'radio', 'radioed', 'report', 'reported'],
+  ['call', 'called', 'radio', 'radioed', 'report', 'reported', 'contact', 'contacted', 'notify', 'notified'],
   ['see', 'saw', 'observed', 'spot', 'spotted', 'witnessed'],
   ['problem', 'accident', 'incident', 'issue', 'emergency'],
+  ['assemble', 'assembly', 'assembled', 'assembling', 'assemblies'],
+  ['build', 'built', 'construction', 'constructed', 'construct'],
+  ['complete', 'completed', 'completion', 'finished', 'finish'],
+  ['publish', 'published', 'publication', 'publishing'],
+  ['install', 'installed', 'installation', 'installing'],
 ];
 function root(word) {
   const family = similar.find((group) => group.includes(word));
@@ -186,6 +191,15 @@ function placeSubjectFits(question, sources) {
 export function findFacts(question, request, graph, ranking, attributionEdges) {
   const candidates = strongCandidates(question, graph, ranking, request);
   if (request.type === 'actor') return findActor(question, request, candidates, graph, attributionEdges);
+  if (request.type === 'attribute') {
+    for (const { node } of candidates) {
+      const exact = sentenceParts(node.summary).find(
+        (sentence) => request.matches(sentence) && subjectFits(request.subject, [{ summary: sentence }])
+      );
+      if (exact) return { ids: [node.id], paths: [], excerpts: { [node.id]: exact } };
+    }
+    return { reason: 'No cited passage establishes the requested ' + request.name + '.' };
+  }
   if (request.type === 'location') {
     const ids = [];
     for (const slot of request.slots) {

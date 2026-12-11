@@ -188,10 +188,10 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
     const actorSource = id => '[' + (result.ids.indexOf(id) + 1) + ']';
     const names = (result.actors ?? []).map(id => records.get(id).title + ' ' + actorSource(id));
     const answer = (names.length ? names.join(', ') + '. ' : '') + evidence.filter(r => !result.actors?.includes(r.id))
-      .map(r => r.text + ' ' + actorSource(r.id)).join(' ') +
+      .map(r => (result.excerpts?.[r.id] ?? r.text) + ' ' + actorSource(r.id)).join(' ') +
       (result.groupOnly ? ' The record credits the group and does not identify an individual.' : '');
     return { question, status: 'supported', answer, evidence, paths:result.paths, trace, ablationEdgeId:null,
-      claims:evidence.map(r => ({text:r.text,evidenceIds:[r.id]})),
+      claims:evidence.map(r => ({text:result.excerpts?.[r.id] ?? r.text,evidenceIds:[r.id]})),
       retrieval:{seeds:evidence.filter(r=>r.origin==='seed').map(row=>ranking.find(r=>r.id===row.id) ??
         {id:row.id,channels:row.channels}), expanded:result.paths.map(p=>p.nodes.at(-1))},
       elapsedMs:performance.now()-started };
