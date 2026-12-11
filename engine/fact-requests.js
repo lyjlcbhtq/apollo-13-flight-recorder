@@ -1,4 +1,6 @@
 import { specificAttribute } from './attributes.js';
+import { detailRequest } from './detail-requests.js';
+import { words } from './features.js';
 
 // Interpret the kind of evidence requested. The answers, participants and places
 // are read from the open case, never from this vocabulary.
@@ -200,6 +202,7 @@ const fieldClasses = [
   ['aircraft', /\b(?:aircraft|airplanes?|aeroplanes?|helicopters?)\b/i],
   ['manufacturer', /\b(?:manufacturers?|manufactured|makers?|built by)\b/i],
   ['company', /\b(?:compan(?:y|ies)|corporations?|contractors?|firms?)\b/i],
+  ['brand', /\b(?:brand|brand name)\b/i],
 ];
 const field = (text) => fieldClasses.find(([, pattern]) => pattern.test(text));
 const measurements = [
@@ -226,10 +229,14 @@ const measurements = [
     /(?:[$€£]\s*\d|\d[\d,.]*\s*(?:dollars?|euros?|yuan|pounds?))\b/i,
   ],
 ];
+const physicalUnit =
+  /\b(?:mm\s*Hg|psi|kPa|Pa|bar|pascals?|[mk]?volts?|kilograms?|pounds?|kelvins?|kilomet(?:er|re)s?|feet|miles?)\b/i;
+const subjectFiller =
+  /\b(?:names?|exact|precise|measured|recorded|reported|maximum|minimum|level|value|quantity|reading|many|much|heavy|far|high|hot|cold|reach(?:ed)?|indicat(?:e|ed)|inside|during|following)\b/gi;
 
 export function factRequest(question) {
   const q = question.trim();
-  const attribute = specificAttribute(q);
+  const attribute = specificAttribute(q) ?? detailRequest(q);
   if (attribute) return attribute;
   // A serial/model/pad number is more specific than its containing facility or item.
   const identifier = q.match(
@@ -237,7 +244,27 @@ export function factRequest(question) {
   );
   const numbered = q.match(/\bnumbered\s+((?:[a-z][a-z-]*\s+){0,2}[a-z][a-z-]*)/i);
   const numberOf = q.match(/\b(?:([a-z-]+) (?:number|identifier)|number of (?:the )?([a-z-]+))\b/i);
-  if (identifier) return { type: 'identifier', key: identifier[1].toLowerCase() };
+  const equipmentModel = q.match(
+    /^(?:what|which)\s+(?:(?:was|is)\s+(?:the\s+)?)?(?:([a-z-]+)\s+model|model\s+of)\b/i
+  );
+  if (identifier || equipmentModel) {
+    const key = identifier?.[1].toLowerCase() ?? 'model';
+    const subject = words(
+      q
+        .replace(identifier?.[0] ?? /\bmodel(?:\s+of)?\b/i, ' ')
+        .replace(
+          /\b(?:used?|using|stamped|marked|listed|assigned|label(?:led|ed)?|bore|bearing|exact|printed|identify)\b/gi,
+          ' '
+        )
+    );
+    return {
+      type: 'attribute',
+      name: 'identifier for that item',
+      subject,
+      exactSubject: true,
+      matches: (text) => hasIdentifier(key, text),
+    };
+  }
   if (numbered) {
     const terms = numbered[1]
       .toLowerCase()
@@ -255,7 +282,8 @@ export function factRequest(question) {
   ) {
     const main = q.split(/\b(?:when|while|after|before)\b/i)[0];
     const action =
-      actions.find((action) => action.question.test(main)) ?? actions.find((action) => action.question.test(q));
+      actions.find((action) => action.question.test(main)) ??
+      actions.find((action) => action.question.test(q));
     const individual =
       /\b(?:individual|person|astronaut|crew ?member|member of the crew|pilot|photographer|specifically|exactly who|who exactly|held the camera)\b/i.test(
         q
@@ -269,13 +297,38 @@ export function factRequest(question) {
     /\b(?:did|does|was|were|is|are|had|has|that|which|after|before|during|collected|recovered|took|picked|used|supplied|made)\b/i
   )[0];
   const specific = nounPhrase && field(nounPhrase);
-  if (specific) return { type: 'field', pattern: specific[1], name: specific[0] };
+  if (specific)
+    return {
+      type: 'field',
+      pattern: specific[1],
+      name: specific[0],
+      subject: words(
+        q
+          .replace(specific[1], ' ')
+          .replace(subjectFiller, ' ')
+          .replace(/\b(?:the team|each|named|called)\b/gi, ' ')
+      ),
+    };
   const quantified =
     /^(?:how (?:much|many|far|high|hot|cold|heavy)|(?:at )?(?:what|which) (?:was |were |is |are )?(?:the )?(?:exact |measured |reported |maximum |minimum )?(?:pressure|voltage|weight|mass|temperature|distance|height|altitude|price|cost|budget|premium)\b)/i.test(
       q
+    ) ||
+    /^(?:what|which) (?:is|are|was|were) [^,?]{1,70}\b(?:pressure|voltage|weight|mass|temperature|price|cost|budget)\s*\??$/i.test(
+      q
     );
   const measure = quantified && measurements.find(([, kind]) => kind.test(q));
-  if (measure) return { type: 'measurement', name: measure[0], pattern: measure[2] };
+  if (measure) {
+    const unit = physicalUnit.exec(q)?.[0];
+    const requestedValue = unit && new RegExp('\\d[\\d.,]*\\s*' + unit.replace(/\s+/g, '\\s*') + '\\b', 'i');
+    return {
+      type: 'attribute',
+      name: measure[0] + ' for that subject',
+      exactSubject: true,
+      measured: true,
+      subject: words(q.replace(measure[1], ' ').replace(physicalUnit, ' ').replace(subjectFiller, ' ')),
+      matches: (text) => measure[2].test(text) && (!requestedValue || requestedValue.test(text)),
+    };
+  }
   if (locationSignal.test(q)) {
     const slots = [];
     for (const clause of q.split(/[,;]|\band\b/i)) {

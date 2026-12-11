@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -135,7 +135,10 @@ def check(url, dest, channel, guided, headless=False):
         checks.append("390px and 768px layouts fit the document")
         if guided:
             page.set_viewport_size({"width": 1440, "height": 960})
-            page.goto(url.rstrip("/") + "/?demo=1", wait_until="networkidle")
+            address = urlparse(url)
+            parameters = dict(parse_qsl(address.query, keep_blank_values=True))
+            parameters["demo"] = "1"
+            page.goto(address._replace(query=urlencode(parameters)).geturl(), wait_until="networkidle")
             expect(page.locator("#tour")).to_be_visible()
             expect(page.locator("#notice")).to_contain_text("demo complete", timeout=65000)
             checks.append("Automatic guided demo finished without clicks")

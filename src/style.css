@@ -159,8 +159,10 @@ h1, h2, h3, p { margin: 0; }
 .experiment { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 15px; }
 .experiment-copy { font-size: 12px; color: var(--muted); min-width: 0; line-height: 1.45; }
 .experiment-copy strong { display: block; color: #28312d; font-size: 12px; font-weight: 650; }
+.experiment-copy select { max-width: 100%; min-height: 30px; padding: 2px 3px; font: inherit; color: #33473d; border: 1px solid #bdc7bb; border-radius: 4px; background: #fcfcf8; }
 .experiment-button { min-height: 30px; border: 1px solid #ccd0c5; background: transparent; padding: 6px 9px; flex-shrink: 0; font-size: 11px; }
 .experiment.is-withheld { background: #fbebdf; }
+.case-switch { margin-top: 16px; }
 .experiment.is-withheld .experiment-copy strong { color: #8b3616; }
 .brief { padding: 15px 18px 16px; }
 .answer { font-size: clamp(14px, 1.08vw, 17px); line-height: 1.58; letter-spacing: -.17px; font-weight: 470; overflow-wrap: anywhere; color: #28312d; }

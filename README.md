@@ -26,7 +26,11 @@ Open **http://127.0.0.1:5173/**. Select **Play guided demo**, or append `?demo=1
 3. Click **Withhold link**. The same question still finds the adapter assembly. Its connected outcome drops from the result. Click **Restore link** to recover the original evidence.
 4. Open **Query trace** to examine the Cypher that ran. Use **Save brief** to export a machine-checkable receipt and **Save .rl** to take the underlying database to another process. In that case, open the JSON with **Open file** to rerun the question and verify the same evidence and excluded edge.
 
+To test a different hypothesis on the same evidence, choose **Houston tests a filter adapter · implemented as → Square cartridges adapted** in the relationship selector, then click **Withhold link**. The ground-test record disappears and the measured cabin readings remain. The selector lists distinct graph edges used in the original result. The saved receipt records your chosen edge.
+
 A curator can use this workflow to audit a source-to-claim chain. An instructor can give students the same archive and compare their explanations. It matters that the corpus distinguishes a crew report of *doing something* from a later record of its *measured outcome*.
+
+**Try a second mission.** Choose **Sources → Open Webb mirror deployment**. Ask “Which primary mirror wing latched?” and open the January 8 NASA announcement. The case contains two dated events and one chronological link. Open **Sources → Return to Apollo 13** to switch back. The source JSON and 36 KiB native file are included for reproducibility. [Editable case](reviews/webb-case.json) · [Native Webb archive](public/data/webb-mirrors.rl) · [Case authoring guide](engine/CASE_FORMAT.md)
 
 ## How it uses Relate
 
@@ -34,7 +38,7 @@ A curator can use this workflow to audit a source-to-claim chain. An instructor 
 
 **Browser mode: in memory.** The pinned `@relate/relate-wasm@1.6.0` release lacks a host-file open API. Flight Recorder reads a supported v1 native JSON checkpoint, loads its records and relationships into a real `RelateDb`, and creates the full-text and cosine vector indexes there. The browser's **Open file** accepts compatible Flight Recorder case files. **Save .rl** downloads the original database bytes. Withholding an edge is a query-time experiment and travels in the separate evidence receipt.
 
-**Retrieval and agent behavior.** The local investigator runs Cypher `SEARCH` against both indexes, combines ranks, follows up to three stored evidence edges and checks each selected record's `DOCUMENTED_BY` link. Its 96-dimensional encoder uses a mission glossary plus hashed terms. The default investigator is deterministic. Its brief uses source-linked record summaries, with a trace of the executed statements. Free text is limited by the curated archive. When its evidence checks fail, the investigator returns an empty evidence set. In the final blind review it correctly declined two of three undocumented details. A question about radio frequency still returned a quotation from the call. An optional model can choose a next step among actual neighboring records.
+**Retrieval and agent behavior.** The local investigator runs Cypher `SEARCH` against both indexes, combines ranks, follows up to three stored evidence edges and checks each selected record's `DOCUMENTED_BY` link. Its 96-dimensional encoder uses a mission glossary plus hashed terms. The default investigator is deterministic. Its brief uses source-linked record summaries, with a trace of the executed statements. Free text is limited by the curated archive. When its evidence checks fail, the investigator returns an empty evidence set. The December 11 release now declines a question about an undocumented radio frequency. In a later eight-question blind set, it correctly declined all four missing details and fully answered three of four factual questions. Asked how many people used a cartridge and for how long, it retrieved the crew roster and omitted the duration. An optional model can choose a next step among actual neighboring records.
 
 ![How native Relate, browser WASM and the evidence receipt fit together](deliverables/architecture.svg)
 
@@ -95,5 +99,5 @@ See the [test report](qa/TEST_REPORT.md) for browser, native, model and receipt 
 
 Flight Recorder application code is distributed under the [MIT license](LICENSE).
 
-The December 11 evidence-coverage report compares the original and revised retrieval engine on the same Apollo file. The published six-question set improved from 1/6 to 6/6. A final independent set scored 5/6 and exposes a remaining error on an undocumented radio frequency. [Questions, results and offline release checks](reviews/evidence-coverage.md)
+The original six-question test improved from 1/6 to 6/6 after feedback. Fresh tests were run before their wording was given to the developer. On successive independent sets of 12, 8, 6 and 8, first attempts scored 9, 5, 5 and 7 respectively. The final eight-question result matches its immediate predecessor. The independent audit retains earlier answers, including the radio-frequency false positive that prompted a change. [Question history](https://github.com/lyjlcbhtq/apollo-13-evidence-audit/blob/main/DEC11_REVIEW.md) · [Evidence checks and their limits](qa/public-dec11/DETAIL-GROUNDING.md) · [Two-archive browser tests](qa/public-dec11/final-release/edge-selection.json)
 

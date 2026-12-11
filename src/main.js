@@ -10,7 +10,7 @@ const byId = id => document.getElementById(id);
 const dialog = byId('detail-dialog');
 const state = {
   mission: null, graph: null, index: null, result: null, baseline: null,
-  question: '', filename: '', withheld: null, filter: 'all', openRecords: new Set(),
+  question: '', filename: '', withheld: null, selectedEdge: null, filter: 'all', openRecords: new Set(),
   pathIndex: 0, zoom: 1, modal: '', loading: false, fileVersion: 0, isApollo: true,
 };
 let tour = null;
@@ -59,7 +59,7 @@ function renderCase() {
   hero.querySelector('p').textContent = state.isApollo ? 'Trace the evidence behind the crew’s return to Earth.' : 'Explore source records and their relationships.';
   byId('demo').hidden = !state.isApollo;
   document.querySelector('.lead-row').hidden = !state.isApollo;
-  byId('file-summary').textContent = `${state.filename} · ${plural(state.graph.nodes.length,'node')} · ${plural(state.graph.edges.length,'relationship')} · ${plural(state.graph.sources.length,'source')}`;
+  byId('file-summary').textContent = `${state.filename} · ${plural(state.graph.nodes.length,'case record')} · ${plural(state.graph.edges.length,'case relationship')} · ${plural(state.graph.sources.length,'source')}`;
 }
 
 function resetResult(result, question) {
@@ -84,7 +84,10 @@ function runSearch(input, { automatic = false, exclude = null, resetBaseline = t
     const result = state.mission.search(value, exclude ? { excludeEdgeIds: [exclude] } : {});
     resetResult(result, value);
     state.withheld = exclude;
-    if (resetBaseline) state.baseline = result;
+    if (resetBaseline) {
+      state.baseline = result;
+      state.selectedEdge = null;
+    }
     byId('notice').hidden = true;
     renderResult();
     return true;
@@ -131,18 +134,31 @@ function deltas() {
 
 function renderExperiment() {
   const section = byId('experiment');
-  const edge = state.index.edges.get(state.withheld || state.baseline?.ablationEdgeId);
+  const edgeIds = new Set(state.baseline?.paths.flatMap(path => path.edges) || []);
+  const chosen = state.withheld || state.selectedEdge || state.baseline?.ablationEdgeId || edgeIds.values().next().value;
+  const edge = state.index.edges.get(chosen);
   section.classList.toggle('is-withheld', Boolean(state.withheld));
   if (!edge) {
     section.innerHTML = `<div class="experiment-copy"><strong>Case graph</strong>${plural(state.graph.nodes.length,'node')} · ${plural(state.graph.edges.length,'relationship')} · ${plural(state.graph.sources.length,'source')}</div>`;
     return;
   }
+  state.selectedEdge = edge.id;
   const from = state.index.nodes.get(edge.from)?.label || edge.from;
   const to = state.index.nodes.get(edge.to)?.label || edge.to;
   const transition = state.withheld ? deltas() : null;
   const title = transition ? `Link withheld · ${transition.before} → ${transition.after} graph-linked records` : 'Test a relationship';
   const button = transition ? 'Restore link' : 'Withhold link';
-  section.innerHTML = `<div class="experiment-copy"><strong>${html(title)}</strong><span>${html(from)} → ${html(to)}</span></div>
+  let relation = `<span>${html(from)} → ${html(to)}</span>`;
+  if (!transition && edgeIds.size > 1) {
+    const options = [...edgeIds].map(id => {
+      const stored = state.index.edges.get(id);
+      const source = state.index.nodes.get(stored.from)?.label || stored.from;
+      const target = state.index.nodes.get(stored.to)?.label || stored.to;
+      return `<option value="${html(id)}"${id === chosen ? ' selected' : ''}>${html(source)} · ${html(stored.label || stored.type)} → ${html(target)}</option>`;
+    });
+    relation = `<select id="experiment-edge" aria-label="Relationship to withhold">${options.join('')}</select>`;
+  }
+  section.innerHTML = `<div class="experiment-copy"><strong>${html(title)}</strong>${relation}</div>
     <button class="experiment-button" data-action="ablate" title="${html(button + ' and rerun the same query')}">${icon(transition ? 'link' : 'unlink',14)}${button}</button>`;
 }
 
@@ -242,7 +258,10 @@ function showSources() {
     const rows = graph.nodes.filter(node => node.sourceId === source.id).length;
     return `<div class="source-item"><div><strong>${html(source.title)}</strong><small>${html([source.publisher, plural(rows,'linked node')].filter(Boolean).join(' · '))}</small></div>${webLink(source.url,'Open source','source-link')}</div>`;
   }).join('');
-  setDialog('sources','Source library',`<p class="dialog-intro">Published records cited by this case file. Event summaries and relationship labels are editorial annotations.</p>${rows}`);
+  const otherCase = state.isApollo
+    ? '<button class="outline-button" data-action="open-webb">Open Webb mirror deployment</button>'
+    : '<button class="outline-button" data-action="reload">Return to Apollo 13</button>';
+  setDialog('sources','Source library',`<p class="dialog-intro">Published records cited by this case file. Event summaries and relationship labels are editorial annotations.</p>${rows}<div class="case-switch">${otherCase}</div>`);
 }
 
 function showTrace() {
@@ -269,13 +288,18 @@ function showNode(id) {
     ${neighbors ? `<h3 class="subheading">Stored relationships</h3><ul class="node-relations">${neighbors}</ul>` : ''}`);
 }
 
-async function loadCase(file = null) {
+async function loadCase(file = null, bundledExample = false) {
   const version = ++state.fileVersion;
   state.loading = 'Opening Relate';
   endTour();
   setEnabled();
   let candidate;
   try {
+    if (bundledExample) {
+      const response = await fetch(new URL('data/webb-mirrors.rl', document.baseURI));
+      if (!response.ok) throw new Error('Could not load the Webb archive (' + response.status + ').');
+      file = new File([await response.arrayBuffer()], 'Webb mirror deployment.rl');
+    }
     candidate = await openMission(file || undefined);
     const graph = candidate.graph();
     const index = indexGraph(graph);
@@ -292,6 +316,7 @@ async function loadCase(file = null) {
     state.isApollo = isApollo;
     state.loading = false;
     state.withheld = null;
+    state.selectedEdge = null;
     state.baseline = result;
     resetResult(result,query);
     if (dialog.open) dialog.close();
@@ -332,6 +357,7 @@ async function loadReceipt(file) {
     state.loading = false;
     state.baseline = verified.baseline;
     state.withheld = verified.excludedEdgeIds[0] || null;
+    state.selectedEdge = state.withheld;
     resetResult(verified.result,verified.question);
     if (dialog.open) dialog.close();
     renderResult();
@@ -368,9 +394,11 @@ async function saveBrief() {
 }
 
 function toggleLink(automatic = false) {
-  const edge = state.withheld ? null : state.baseline?.ablationEdgeId;
+  const edge = state.withheld ? null : state.selectedEdge;
   if (!state.withheld && !edge) return false;
-  return runSearch(state.question,{automatic, exclude:edge, resetBaseline:!edge});
+  const changed = runSearch(state.question,{automatic, exclude:edge, resetBaseline:false});
+  if (changed && !automatic) byId('experiment').querySelector('[data-action="ablate"]')?.focus({preventScroll:true});
+  return changed;
 }
 
 const tourSteps = ['Search the archive','Follow a relationship','Withhold the link','Verify the source','Inspect the execution'];
@@ -447,6 +475,11 @@ function startTour() {
 }
 
 byId('query-form').addEventListener('submit',event => { event.preventDefault(); runSearch(byId('question').value); });
+byId('experiment').addEventListener('change',event => {
+  if (event.target.id !== 'experiment-edge' || state.loading || state.withheld) return;
+  endTour();
+  state.selectedEdge = event.target.value;
+});
 byId('open-file').addEventListener('click',() => byId('file-picker').click());
 byId('file-picker').addEventListener('change',event => {
   const file = event.target.files?.[0];
@@ -489,6 +522,7 @@ document.addEventListener('click',event => {
   const id = control.dataset.id;
   if (action === 'dismiss') { byId('notice').hidden = true; return; }
   if (action === 'reload') { loadCase(); return; }
+  if (action === 'open-webb') { if (!state.loading) loadCase(null, true); return; }
   if (!state.result || state.loading) return;
   if (action.startsWith('tour-')) {
     if (!tour) return;

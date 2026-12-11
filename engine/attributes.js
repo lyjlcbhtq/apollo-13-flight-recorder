@@ -82,10 +82,10 @@ const electrical = [
 ];
 const transferTerms =
   /\b(?:many|much|electric(?:al)?|capacity|capacit(?:ies|y)|current|energy|charge|charged|charging|transferred|transfer|receive[ds]?|deliver(?:ed)?|draw|drew|supplied|begin|began|start(?:ed)?)\b/gi;
-function channelTags(question) {
+export function equipmentTags(question) {
   return [
     ...question.matchAll(
-      /\b(battery|tank|channel|pump|panel|unit|bank|loop|sensor|engine|bus|circuit|port|line|motor)\s+([A-Z]|\d+[A-Za-z]?)\b/gi
+      /\b(battery|tank|channel|pump|panel|unit|bank|loop|sensor|engine|bus|circuit|port|line|motor|relay|radio|receiver|transmitter|antenna|beacon)\s+([A-Z]|\d+[A-Za-z]?)\b/gi
     ),
   ].map((match) => new RegExp('\\b' + match[1] + '\\s+' + match[2] + '\\b', 'i'));
 }
@@ -131,7 +131,7 @@ export function specificAttribute(question) {
   if (!/^(?:how|what|which|in (?:what|which)|at (?:what|which))\b/i.test(question)) return null;
   const measure = electrical.find((kind) => kind.ask.test(question));
   if (measure && /^(?:how (?:many|much)|what|which)\b/i.test(question)) {
-    const tags = channelTags(question);
+    const tags = equipmentTags(question);
     const exactUnit = chargeUnits.find(([asked]) => asked.test(question))?.[1];
     return {
       type: 'attribute',
@@ -143,6 +143,10 @@ export function specificAttribute(question) {
         measure.value.test(text) && (!exactUnit || exactUnit.test(text)) && tags.every((tag) => tag.test(text)),
     };
   }
+  // "High-gain antenna" describes an object. "How high" requests a value.
+  // An adjective or mention of separation elsewhere is not a dimension request.
+  const dimensionHead = /^(?:how\s+(?:wide|tall|high|thick|deep|long|far)|(?:in\s+)?(?:what|which)\s+(?:(?:was|were|is|are)\s+)?(?:(?:the|exact|physical|maximum|minimum|measured|reported|focal|overall)\s+)*(?:width|breadth|height|altitude|thickness|depth|diameter|radius|circumference|perimeter|length|distance|dimensions?)\b)/i;
+  if (!dimensionHead.test(question)) return null;
   const axis = axes.find((pattern) => pattern.test(question));
   const unit = units.find((pattern) => pattern.test(question));
   const asksDimensions = /\bdimensions?\b/i.test(question);

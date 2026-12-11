@@ -1,0 +1,65 @@
+{
+  "url": "https://lyjlcbhtq.github.io/apollo-13-flight-recorder/?release=758cda6",
+  "sessions": [
+    {
+      "width": 390,
+      "comparisons": [
+        {
+          "edge": "adapter-assembly.verified_by.co2-recovery",
+          "only_missing": "co2-recovery",
+          "records": 3,
+          "restored": true,
+          "replayed": true
+        },
+        {
+          "edge": "co2-rise.addressed_by.adapter-assembly",
+          "only_missing": "co2-rise",
+          "records": 3,
+          "restored": true,
+          "replayed": true
+        },
+        {
+          "edge": "ground-design.implemented_as.adapter-assembly",
+          "only_missing": "ground-design",
+          "records": 3,
+          "restored": true,
+          "replayed": true
+        }
+      ],
+      "default_restored_on_new_query": true,
+      "webb_answer": "starboard",
+      "returned_to_apollo": true
+    },
+    {
+      "width": 1440,
+      "comparisons": [
+        {
+          "edge": "adapter-assembly.verified_by.co2-recovery",
+          "only_missing": "co2-recovery",
+          "records": 3,
+          "restored": true,
+          "replayed": true
+        },
+        {
+          "edge": "co2-rise.addressed_by.adapter-assembly",
+          "only_missing": "co2-rise",
+          "records": 3,
+          "restored": true,
+          "replayed": true
+        },
+        {
+          "edge": "ground-design.implemented_as.adapter-assembly",
+          "only_missing": "ground-design",
+          "records": 3,
+          "restored": true,
+          "replayed": true
+        }
+      ],
+      "default_restored_on_new_query": true,
+      "webb_answer": "starboard",
+      "returned_to_apollo": true
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.108"
+}

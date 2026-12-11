@@ -1,5 +1,6 @@
 import { mentions, words } from './features.js';
 import { hasIdentifier, hasLocation, nameMentions } from './fact-requests.js';
+import { equipmentTags } from './attributes.js';
 
 const noise = new Set(
   (
@@ -24,6 +25,8 @@ const similar = [
   ['complete', 'completed', 'completion', 'finished', 'finish'],
   ['publish', 'published', 'publication', 'publishing'],
   ['install', 'installed', 'installation', 'installing'],
+  ['beside', 'alongside', 'near', 'next'],
+  ['operate', 'operated', 'operating'],
 ];
 function root(word) {
   const family = similar.find((group) => group.includes(word));
@@ -33,17 +36,41 @@ function root(word) {
 function content(text) {
   return new Set(words(text).map(root));
 }
-function subjectFits(subject, sources) {
+function subjectFits(subject, sources, exact = false) {
   const recorded = new Set(
     sources.flatMap((node) => words([node.summary, node.label, node.aliases].join(' ')))
   );
   const stems = new Set([...recorded].map(root));
-  return subject.every((word) => stems.has(root(word)) || mentions(word, recorded));
+  return subject.every((word) => stems.has(root(word)) || (!exact && mentions(word, recorded)));
 }
 function sentenceParts(text) {
   // A decimal or a mission timestamp does not split a sentence.
   return text.split(/(?<=[.!?])\s+(?=[A-Z“])|;\s*/u).filter(Boolean);
 }
+function detailClauses(text, strict) {
+  const clauses = sentenceParts(text).flatMap((sentence) =>
+    sentence.split(
+      /,?\s+(?:whereas|while|but)\s+|,?\s+and\s+(?=(?:the\s+)?(?:battery|channel|sensor|unit|tank|pump)\s+(?:[a-z]|\d+)\b)/i
+    )
+  );
+  if (!strict) return clauses;
+  // Keep coordinated subjects intact ("the lamp and the curtain fell").
+  // Split two assertions ("the lamp measured 5 V and the fan was idle").
+  return clauses.flatMap((clause) => {
+    const pieces = clause.split(
+      /,?\s+and\s+(?=(?:the|a|an|another)\s+(?:[a-z-]+\s+){1,4}(?:was|were|is|are|had|has|[a-z]+ed)\b)/i
+    );
+    return pieces.reduce((result, piece) => {
+      const last = result.at(-1);
+      if (last && !/\b(?:was|were|is|are|had|has|took|saw|sent|read|[a-z]+ed)\b/i.test(last))
+        result[result.length - 1] += ' and ' + piece;
+      else result.push(piece);
+      return result;
+    }, []);
+  });
+}
+const unobserved =
+  /\b(?:planned|intended|expected|proposed|scheduled|hoped|aimed)\s+to\b|\b(?:could|might|would)\s+(?:have\s+)?(?:take|reach|record|collect|measure|operate|transmit)\b/i;
 function topicalScore(question, node, action) {
   const query = [
     ...new Set(
@@ -65,7 +92,9 @@ function strongCandidates(question, graph, ranking, request) {
   const candidates = ranking.map((r, i) => ({ node: events.get(r.id), rank: i })).filter((r) => r.node);
   if (request.type !== 'actor') {
     const query = question.toLowerCase();
-    for (const node of graph.nodes.filter((n) => n.kind !== 'event' && query.includes(n.label.toLowerCase()))) {
+    for (const node of graph.nodes.filter(
+      (n) => n.kind !== 'event' && query.includes(n.label.toLowerCase())
+    )) {
       candidates.push({ node, rank: -1 });
     }
   }
@@ -192,31 +221,39 @@ export function findFacts(question, request, graph, ranking, attributionEdges) {
   const candidates = strongCandidates(question, graph, ranking, request);
   if (request.type === 'actor') return findActor(question, request, candidates, graph, attributionEdges);
   if (request.type === 'attribute') {
+    const tags = request.exactSubject ? equipmentTags(question) : [];
     for (const { node } of candidates) {
-      const sentences = sentenceParts(node.summary).flatMap((sentence) =>
-        sentence.split(
-          /,?\s+(?:whereas|while|but)\s+|,?\s+and\s+(?=(?:the\s+)?(?:battery|channel|sensor|unit|tank|pump)\s+(?:[a-z]|\d+)\b)/i
-        )
-      );
+      const sentences = detailClauses(node.summary, request.exactSubject);
       for (let i = 0; i < sentences.length; i++) {
         const sentence = sentences[i];
-        if (!request.matches(sentence)) continue;
+        if (!request.matches(sentence) || (request.measured && unobserved.test(sentence))) continue;
         let excerpt = sentence;
-        if (!subjectFits(request.subject, [{ summary: sentence }])) {
+        if (!subjectFits(request.subject, [{ summary: sentence }], request.exactSubject)) {
           const referring = sentence.match(/^(?:It|Its|The ([a-z-]+))\s+(?:was|is|measured|reached|had)\b/i);
-          if (
-            !i ||
-            !referring ||
-            (referring[1] && !words(sentences[i - 1]).includes(referring[1].toLowerCase()))
-          )
-            continue;
+          const refersToPrevious =
+            request.priorContext?.(sentence) ||
+            (referring &&
+              (!referring[1] || words(sentences[i - 1] ?? '').includes(referring[1].toLowerCase())));
+          if (!i || !refersToPrevious) continue;
           excerpt = sentences[i - 1] + ' ' + sentence;
-          if (!subjectFits(request.subject, [{ summary: excerpt }])) continue;
+          if (!subjectFits(request.subject, [{ summary: excerpt }], request.exactSubject)) continue;
         }
+        if (!tags.every((tag) => tag.test(excerpt))) continue;
         return { ids: [node.id], paths: [], excerpts: { [node.id]: excerpt } };
       }
     }
     return { reason: 'No cited passage establishes the requested ' + request.name + '.' };
+  }
+  if (request.type === 'field') {
+    for (const { node } of candidates) {
+      const passages = detailClauses(node.summary, true);
+      const relevant = passages.find(
+        (passage) =>
+          namedClass(request, passage) && subjectFits(request.subject, [{ summary: passage }], true)
+      );
+      if (relevant) return { ids: [node.id], paths: [], excerpts: { [node.id]: relevant } };
+    }
+    return { reason: 'The case does not name the requested entity in the passage about this event.' };
   }
   if (request.type === 'location') {
     const ids = [];
@@ -237,20 +274,13 @@ export function findFacts(question, request, graph, ranking, attributionEdges) {
       return { reason: 'The location records do not connect the requested subject to that place.' };
     return { ids: [...new Set(ids)], paths: [] };
   }
-  let check;
-  if (request.type === 'identifier') check = (n) => hasIdentifier(request.key, n.summary);
-  else if (request.type === 'measurement') check = (n) => request.pattern.test(n.summary);
-  else check = (n) => namedClass(request, n.summary);
-  const strongest = candidates[0]?.fit ?? 0;
-  const found = candidates.find((c) => check(c.node) && c.fit >= Math.max(0.18, strongest * 0.68));
-  return found
-    ? { ids: [found.node.id], paths: [] }
-    : {
-        reason:
-          request.type === 'identifier'
-            ? 'The case does not document the requested identifier for that item.'
-            : request.type === 'measurement'
-              ? 'The case does not document a measurement of that quantity for this subject.'
-              : 'The case does not name the requested entity in a source linked to this event.',
-      };
+  // A numbered facility must serve the activity in the same source passage.
+  const subject = words(question).filter((word) => !noise.has(word) && word !== request.key);
+  for (const { node } of candidates) {
+    const passage = detailClauses(node.summary, true).find(
+      (text) => hasIdentifier(request.key, text) && subjectFits(subject, [{ summary: text }], true)
+    );
+    if (passage) return { ids: [node.id], paths: [], excerpts: { [node.id]: passage } };
+  }
+  return { reason: 'The case does not document the requested identifier for that item.' };
 }

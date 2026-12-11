@@ -1,0 +1,14 @@
+{
+  "sources": [{"id":"log","title":"Fictional workshop test log","url":"https://example.org/workshop-log"}],
+  "events": [
+    {"id":"porch","label":"Porch camera inspection","summary":"The crew took four pictures of the green housing beside the porch mast. They photographed a cracked cover on the blue housing.","aliases":"camera images photographs inspection blue green housing","sourceId":"log","loc":"Inspection sheet 1"},
+    {"id":"bench","label":"Bench relay check","summary":"The east relay operated at 72 MHz, while the west relay sent a status message. The bench held 18 spare clips.","aliases":"radio transmission frequency east west relay signal","sourceId":"log","loc":"Bench log 2"},
+    {"id":"seam","label":"Tray release","summary":"The green and orange trays rested in the cradle. A compressed spring pushed the trays apart.","aliases":"separate separation propulsion release green orange trays","sourceId":"log","loc":"Release sheet 3"},
+    {"id":"serials","label":"Tool inspection","summary":"The latch bore serial number J-184, while the winch passed inspection. The keel was photographed next to the high-pressure pipe.","aliases":"latch winch serial number identity high pressure pipe photograph","sourceId":"log","loc":"Inspection sheet 4"},
+    {"id":"samples","label":"Collection tray","summary":"The crew collected 11 bronze washers at the pier. Six steel washers were collected at the shop.","aliases":"washer count collection quantity metal parts","sourceId":"log","loc":"Collection sheet 5"},
+    {"id":"intake","label":"Pump readings","summary":"The blue intake pressure was 7 kPa, while the orange intake was warmed. Relay A transmitted at 135 MHz, whereas relay B went idle.","aliases":"pump pressure radio relay frequency sensor reading","sourceId":"log","loc":"Readings 6"},
+    {"id":"recovery","label":"Float collection","summary":"The research vessel Osprey retrieved the copper float, while the red float drifted ashore.","aliases":"recovery boat ship name float collected","sourceId":"log","loc":"Collection sheet 7"},
+    {"id":"loose","label":"Loose frames","summary":"The black frames separated from the rail. The team planned to take nine pictures of the black frame.","aliases":"black frame inspection photograph separation","sourceId":"log","loc":"Inspection sheet 8"},
+    {"id":"ports","label":"Inlet test","summary":"The brass inlet registered 14 kPa and the silver inlet was closed.","aliases":"silver brass inlet pressure","sourceId":"log","loc":"Readings 9"}
+  ]
+}

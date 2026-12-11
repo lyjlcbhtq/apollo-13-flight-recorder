@@ -1,5 +1,7 @@
 # Can the source answer the whole question?
 
+**Later December 11 release.** The radio-frequency error documented below now has a regression check. The new build also added checks for unsupported counts and several action verbs. An independently withheld group of eight earned 7/8 on both that build and its predecessor. The missed factual question combined a crew count with time spent using a cartridge. [Known regressions](../qa/public-dec11/DETAIL-GROUNDING.md) · [Fourth frozen set and raw answers](https://github.com/lyjlcbhtq/apollo-13-evidence-audit/blob/main/DEC11_REVIEW.md)
+
 The December 11 retrieval revision answered all 19 previously documented Apollo questions. In its final, independently withheld set, it answered the three documented questions and abstained on two of the three undocumented questions. It marked a question about radio frequency as supported even though its cited passage described a call and supplied no frequency. The retrieval code was frozen before that set ran.
 
 ## Outcomes by evaluation set
