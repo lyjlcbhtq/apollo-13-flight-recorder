@@ -8,54 +8,30 @@ Flight Recorder — Apollo 13
 
 Follow the links that brought Apollo 13 home. Remove one connection and see exactly which evidence your investigator loses.
 
-## Inspiration
+## Try the cabin-air investigation
 
-The lunar module was built to land two people on the Moon. On Apollo 13, it helped three people get home. Searching a mission history for “lifeboat” can find that fact. It takes a chain of relationships to explain how a failing spacecraft, two incompatible systems and a series of decisions became one survival problem.
+The crew fitted a square carbon dioxide cartridge to a round hose. Did it work? In **Cabin air**, one record describes the assembly and another gives the cabin readings of **0.1–1.8 mm Hg** during use of the supplemental cartridges. Select **Withhold link**. Four cited records become three. The assembly report stays visible, but the measured outcome loses its path. Select **Restore link** to bring it back. A teacher can run that experiment in class with a browser and no account or API key. [Open the workbench](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/) · [Watch the 90-second demonstration](https://youtu.be/pUG1QbM8AL4)
 
-## What it does
+## How the investigator uses Relate
 
-Flight Recorder is a local evidence workbench for an incident investigator, educator or student. Open the Apollo 13 case, choose a lead and follow a highlighted path from a question to the mission records that support it. Select a record to inspect its context and NASA source. Withhold a relationship and repeat the investigation. The surviving evidence shows exactly how much the answer depended on that connection.
+The Apollo 13 case contains 39 nodes and 74 relationships drawn from seven publications. Relate runs in the browser through WebAssembly. Full-text search and a 96-dimensional vector representation of mission terms locate a starting record. The investigator follows typed relationships, highlights the paths it used and links each finding to a passage in the source. The query trace exposes the actual Cypher. A reader can export the single-file Relate database, called `apollo13.rl`, and a JSON receipt recording the question, citations, paths and archive fingerprint. A Python verifier replays the evidence against the same file. The repository also includes the native CLI and MCP workflows. [Source and one-command setup](https://github.com/lyjlcbhtq/apollo-13-flight-recorder) · [Offline judging package](https://github.com/lyjlcbhtq/apollo-13-flight-recorder/raw/refs/heads/main/deliverables/flight-recorder-offline.zip)
 
-## How we built it
+## Where the language model makes a decision
 
-The release embeds Relate in the browser with WebAssembly. The investigator runs a keyword and vector search, follows typed graph edges and assembles a brief from the records it can reach. A query trace lets judges inspect the actual Cypher behind a result. The cabin-air lead starts with one direct record and reaches three additional records. Withholding VERIFIED_BY removes the measured outcome while preserving the direct match. Every step in the main experience runs locally.
+In the optional Python workflow, Qwen2.5-1.5B-Instruct selects which neighboring record to inspect next. The application checks that an edge exists before returning its citation. On four held-out follow-ups, the model selected a real neighbor four times and the intended record three times. Asked which spacecraft supplied charging power, it chose a restart event instead of Aquarius. The video shows one actual local inference. A judge can reproduce it with a local model or configure an OpenAI-compatible endpoint. [Model setup and observed results](https://github.com/lyjlcbhtq/apollo-13-flight-recorder/blob/main/reviews/local-inference.md)
 
-The repository ships a native Relate single-file database. The same archive can travel from a browser download to a Python process, the Relate CLI or an MCP client. An optional model-assisted CLI selects the next record to inspect. The application checks its choice against a real graph edge before returning the record and its source. A saved JSON receipt carries the question, archive fingerprint, precisely cited records and graph paths. A colleague can reopen it to rerun the investigation or verify it independently in Python.
+## When a relevant source still fails to answer
 
-## Challenges
+On December 10 the original retriever passed one of six targeted questions. On December 11 the revised release passed those six known questions and five of six fresh questions whose wording had been withheld from the developer. It answered three supported questions and correctly declined two of three unavailable details. Asked for the radio frequency of Swigert’s call to Houston, it quoted the transmission without a frequency. The audit lets readers score the evidence before revealing the reference. The regression suite separately passed 25/25 tests with the native Relate CLI enabled. [Compare both releases](https://lyjlcbhtq.github.io/apollo-13-evidence-audit/site/) · [Frozen questions and raw answers](https://github.com/lyjlcbhtq/apollo-13-evidence-audit/blob/main/DEC11_REVIEW.md) · [Test report](https://github.com/lyjlcbhtq/apollo-13-flight-recorder/blob/main/qa/TEST_REPORT.md)
 
-The published WASM API and the development branch had different file-opening capabilities. We pinned the release, tested it and made the supported import format explicit. A second challenge was keeping two questions separate in the interface. Is a record relevant to the words in the question? Is there still a supported path to it when a relationship is withheld?
+## Project history, assistance and credits
 
-## Accomplishments
-
-A judge can test an explanation by changing one assumption, then repeat the investigation independently against the distributed database. The default workflow needs no account, hosted database or model key.
-
-## What we learned
-
-A graph explanation becomes easier to challenge when the interface shows which records came from search, which arrived by traversal and what disappeared in the controlled rerun. Even a small historical archive can make that distinction visible.
-
-## What's next
-
-Extend the case format to other public incident reports. Add time-aware views to distinguish the evidence a team held during an incident from findings added later.
+The student entrant set the product goal and delivery requirements. OpenAI Codex and GPT agents performed the research, implementation, testing, simulated judging, narration scripting and submission drafting. The workbench and demonstration were built for Relate by Neo4j on December 10, 2026. The six-question audit and its interactive review were added for AI OpenBuild. GenHacks received the shared workbench and audit in its AI, Agentic Systems, Cybersecurity, and Dev Tools track. All three entries share this public project page. The workbench and evaluation were revised on December 11. NASA publications and imagery are credited in the repository, along with the software, typefaces and optional model. [Commit history](https://github.com/lyjlcbhtq/apollo-13-flight-recorder/commits/main/) · [Sources and licenses](https://github.com/lyjlcbhtq/apollo-13-flight-recorder/blob/main/THIRD_PARTY.md)
 
 ## Built with
 
 Relate 1.6.0, Cypher, WebAssembly, JavaScript, Vite, Python, Model Context Protocol, NASA Apollo 13 historical sources.
 
-## Significant AI assistance and reused material
-
-OpenAI Codex and GPT-6.2 Astra agents were used extensively for research, implementation, troubleshooting, automated and browser-based testing, simulated judging, narration scripting and submission drafting. The local model-assisted follow-up is optional at runtime. The project was created for this contest on December 10, 2026. Third-party dependencies, historical sources, typefaces and the archival photograph are credited in the repository. Historical summaries and graph relationships are the project's editorial work.
-
-## Optional model setup for judges
-
-The entire main investigation works without a key. For the extra follow-up panel, we ran Qwen2.5-1.5B-Instruct-Q4_K_M through a local llama.cpp chat-completions endpoint. The README includes the precise provider command, model identifier, and instructions for a hosted OpenAI-compatible endpoint. Judges who use a hosted provider enter their own key in the local terminal environment as FLIGHT_API_KEY. The video includes a real local inference call.
-
 ## Submission record
 
-Devpost confirmed submission to the Relate by Neo4j Hackathon. [View the submitted project](https://devpost.com/software/flight-recorder-apollo-13).
-
-- [Public GitHub repository](https://github.com/lyjlcbhtq/apollo-13-flight-recorder)
-- [Live interactive demo](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/)
-- [90-second demo on YouTube](https://youtu.be/pUG1QbM8AL4) · [Direct video player](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/video/)
-
-The persistent Relate store is the single file `public/data/apollo13.rl`. The browser opens an in-memory working graph. The public repository carries the `relate` and `relate-neo4j-hackathon` topics. Keep it public and tagged through the winner announcement. [Official rules](https://relate.devpost.com/rules)
+Devpost confirmed entries 1344174 (Relate), 1344293 (AI OpenBuild) and 1344336 (GenHacks). The public repository carries the `relate` and `relate-neo4j-hackathon` topics. The persistent Relate store is one file; the browser opens an in-memory working graph. Keep the repository public and tagged through the winner announcement. [Submitted project](https://devpost.com/software/flight-recorder-apollo-13) · [Official Relate rules](https://relate.devpost.com/rules)

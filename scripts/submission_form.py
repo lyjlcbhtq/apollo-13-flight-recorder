@@ -7,9 +7,8 @@ OUT = Path(__file__).resolve().parents[1] / "deliverables"
 source = (OUT / "DEVPOST_SUBMISSION.md").read_text(encoding="utf-8")
 parts = re.split(r"^## (.+)$", source, flags=re.M)
 sections = {parts[i]: parts[i+1].strip() for i in range(1, len(parts), 2)}
-story_keys = ["Inspiration", "What it does", "How we built it", "Challenges", "Accomplishments",
-              "What we learned", "What's next", "Significant AI assistance and reused material",
-              "Optional model setup for judges"]
+field_names = {"Project title", "Tagline", "Built with", "Submission record"}
+story_keys = [name for name in sections if name not in field_names]
 story = "\n\n".join("## " + key + "\n\n" + sections[key] for key in story_keys)
 fields = [("Project title", sections["Project title"]), ("Tagline", sections["Tagline"]),
           ("Project story", story), ("Built with", sections["Built with"])]
