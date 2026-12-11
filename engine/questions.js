@@ -1,6 +1,6 @@
 import { knownConcept, mentions, words } from './features.js';
 
-export const timeQuestion = /^(?:when\b|at what (?:mission )?time\b|what (?:mission )?time\b|(?:on )?what date\b)/i;
+export const timeQuestion = /^(?:when\s+(?:(?:exactly|precisely|and where)\s+)?(?:did|do|does|was|were|is|are|had|has|will)\b|at what (?:mission )?time\b|what (?:mission )?time\b|(?:on )?what date\b)/i;
 
 // Prefer an inflection that actually occurs in this archive. The stored
 // embeddings keep their original, reproducible vocabulary.

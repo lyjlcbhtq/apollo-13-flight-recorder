@@ -11,12 +11,12 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check(url, dest, channel, guided):
+def check(url, dest, channel, guided, headless=False):
     dest.mkdir(parents=True, exist_ok=True)
     errors, failed, remote, checks = [], [], set(), []
     evidence = {"checks": checks, "console_errors": errors, "request_failures": failed}
     with sync_playwright() as runner, TemporaryDirectory() as downloads:
-        browser = runner.chromium.launch(channel=channel, headless=False)
+        browser = runner.chromium.launch(channel=channel, headless=headless)
         evidence["browser"] = browser.version
         ctx = browser.new_context(viewport={"width": 1440, "height": 960},
                                   reduced_motion="reduce", accept_downloads=True)
@@ -152,6 +152,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=ROOT / "qa/latest")
     parser.add_argument("--channel", default="chrome")
     parser.add_argument("--guided", action="store_true")
+    parser.add_argument("--headless", action="store_true", help="Run the same browser checks without opening a desktop window.")
     args = parser.parse_args()
-    print(json.dumps(check(args.url, args.out, args.channel, args.guided), indent=2))
+    print(json.dumps(check(args.url, args.out, args.channel, args.guided, args.headless), indent=2))
 

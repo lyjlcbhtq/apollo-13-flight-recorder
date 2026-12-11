@@ -1,5 +1,8 @@
 import { encode, knownConcept } from './features.js';
 import { crewRole, durationRecord, missingAttribute, outsideNamedMission, queryWords, timeQuestion } from './questions.js';
+import { factRequest, requestedPeople, rosterRequest } from './fact-requests.js';
+import { findFacts } from './fact-evidence.js';
+import { combineAnswers, independentClauses } from './compound.js';
 
 export const investigations = [
   { id: 'lifeboat', shortLabel: 'The lifeboat', question: 'Why did Aquarius become the crew’s lifeboat?' },
@@ -31,8 +34,10 @@ RETURN e.id AS id, e.label AS title, e.summary AS text, e.time AS time,
 ORDER BY id`;
 const manifest = `MATCH (e:Event)-[r:CARRIED]->(p:Person)
 WHERE e.id IN $candidates AND NOT r.id IN $excluded
-  AND ($role = 'all' OR toLower(p.summary) CONTAINS $role)
 RETURN e.id AS seed, p.id AS person, r.id AS edge ORDER BY seed, person`;
+const attribution = `MATCH (e:Event)-[r]->(p:Person)
+WHERE e.id IN $candidates AND type(r) IN $types AND NOT r.id IN $excluded
+RETURN r.id AS edge ORDER BY edge`;
 
 function fuse(textHits, vectorHits) {
   const byId = new Map();
@@ -80,7 +85,8 @@ function compileAnswer(evidence, question, edgeIndex, duration) {
   }
   const claims = selected.map(item => ({ text: item.text, evidenceIds: [item.id] }));
   const answer = selected.map(item => {
-    const time = timeQuestion.test(question) && item.time ? 'Mission elapsed time was ' + item.time + '. ' : '';
+    const explicitClock = /\b\d{1,3}:\d\d\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}\b/i.test(item.text);
+    const time = timeQuestion.test(question) && item.time && !explicitClock ? 'Mission elapsed time was ' + item.time + '. ' : '';
     return time + item.text + ' [' + (evidence.indexOf(item) + 1) + ']';
   }).join(' ');
   return { answer, claims };
@@ -104,8 +110,17 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
     return { question, status: 'no_evidence', answer: message, claims: [], evidence: [], paths: [], trace,
       retrieval: { seeds: [], expanded: [] }, ablationEdgeId: null, elapsedMs: performance.now() - started };
   }
-  const role = crewRole(question);
-  const searchText = role ? 'crew manifest launch astronaut pilot commander' : question;
+  const people = graph.nodes.filter(node => node.kind === 'person');
+  if (!options.singleClause) {
+    const parts = independentClauses(question, clause => rosterRequest(clause,people,crewRole(clause)) ? 'roster' : factRequest(clause)?.type);
+    if (parts.length) {
+      const results = parts.map(part => investigate(read,graph,vocabulary,part,{...options,singleClause:true}));
+      return combineAnswers(question,results,performance.now()-started);
+    }
+  }
+  const roster = rosterRequest(question, people, crewRole(question));
+  const request = roster ? null : factRequest(question);
+  const searchText = roster ? question + ' crew manifest roster launch departure pilot commander' : question;
   const tokens = [...new Set(queryWords(searchText, vocabulary))];
   if (!tokens.length) return abstain('Enter a mission event, person or system to look for a cited record.');
   const terms = tokens.map(token => '"' + token + '"').join(' OR ');
@@ -118,16 +133,19 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
   const recognized = tokens.filter(term => vocabulary.has(term) || knownConcept(term)).length;
   const enoughContext = recognized / tokens.length >= 0.55;
   const unrelated = !textHits.length && (vectorHits[0]?.score ?? 0) < 0.68;
-  if (unrelated || (!role && (!enoughContext || missingAttribute(question, vocabulary)))) {
+  if ((unrelated && !roster) || (!roster && !request && (!enoughContext || missingAttribute(question, vocabulary)))) {
     return abstain('The archive does not provide enough evidence to answer this question.');
   }
   const ranking = fuse(textHits, vectorHits);
   if (!ranking.length) return abstain('No cited record matched this investigation.');
-  if (role) {
-    const walks = step('Crew manifest traversal', manifest, { candidates: ranking.map(item => item.id), role, excluded });
+  if (roster) {
+    const walks = step('Crew manifest traversal', manifest, { candidates: ranking.map(item => item.id), excluded });
     const anchor = ranking.find(hit => walks.some(walk => walk.seed === hit.id));
     if (!anchor) return abstain('The archived crew manifest does not establish this assignment.');
-    const crew = walks.filter(walk => walk.seed === anchor.id);
+    const peopleAtAnchor = people.filter(p => walks.some(w => w.seed === anchor.id && w.person === p.id));
+    const selected = new Set(requestedPeople(roster, peopleAtAnchor).map(p => p.id));
+    if (!selected.size) return abstain('The cited roster does not cover every requested person or role.');
+    const crew = walks.filter(walk => walk.seed === anchor.id && selected.has(walk.person));
     const ids = [anchor.id, ...new Set(crew.map(walk => walk.person))];
     const verified = step('Source verification', citations, { ids, excluded });
     const rows = new Map(verified.map(record => [record.id, record]));
@@ -140,13 +158,43 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
         reason: i ? 'Named participant connected by CARRIED.' : 'Matching flight record with a crew manifest.',
         path: i ? paths.find(path => path.nodes[1] === id) : { nodes: [id], edges: [] } };
     });
-    const people = evidence.slice(1);
-    const answer = role === 'all'
-      ? 'This flight record links ' + people.length + ' crew members. ' + people.map((p, i) => p.title + ' [' + (i + 2) + ']').join(', ') + '.'
-      : people.map((p, i) => p.title + ' is listed as ' + p.text + ' [' + (i + 2) + ']').join(' ');
+    const assignments = evidence.slice(1);
+    const answer = roster.all
+      ? 'This flight record links ' + assignments.length + ' crew members. ' + assignments.map((p, i) => p.title + ' [' + (i + 2) + ']').join(', ') + '.'
+      : assignments.map((p, i) => p.title + ' — ' + p.text + ' [' + (i + 2) + ']').join(' ');
     return { question, status: 'supported', answer, evidence, paths, trace, ablationEdgeId: null,
-      claims: people.map(p => ({ text: p.text, evidenceIds: [p.id] })),
-      retrieval: { seeds: [anchor], expanded: people.map(p => p.id) }, elapsedMs: performance.now() - started };
+      claims: assignments.map(p => ({ text: p.text, evidenceIds: [p.id] })),
+      retrieval: { seeds: [anchor], expanded: assignments.map(p => p.id) }, elapsedMs: performance.now() - started };
+  }
+  if (request) {
+    const attributionEdges = request.type === 'actor' && request.action
+      ? new Set(step('Action attribution traversal', attribution, {
+          candidates: ranking.map(hit => hit.id), types: request.action.edges, excluded
+        }).map(row => row.edge))
+      : new Set();
+    const result = findFacts(question, request, graph, ranking, attributionEdges);
+    if (result.reason) return abstain(result.reason);
+    const verified = step('Source verification', citations, { ids: result.ids, excluded });
+    const records = new Map(verified.map(record => [record.id, record]));
+    if (result.ids.some(id => !records.has(id))) return abstain('A record required for this answer has no available source link.');
+    const evidence = result.ids.map(id => {
+      const record = records.get(id), hit = ranking.find(item => item.id === id);
+      const path = result.paths.find(path => path.nodes.at(-1) === id);
+      return { ...record, loc: record.loc || '', sourceUrl: record.sourceUrl + (record.sourceFragment || ''),
+        origin: path ? 'graph' : 'seed', channels: path ? ['graph'] : hit?.channels ?? ['record label'],
+        reason: path ? 'Participant linked to the documented action.' : 'The cited record supplies a requested fact.',
+        path: path ?? {nodes:[id],edges:[]} };
+    });
+    const actorSource = id => '[' + (result.ids.indexOf(id) + 1) + ']';
+    const names = (result.actors ?? []).map(id => records.get(id).title + ' ' + actorSource(id));
+    const answer = (names.length ? names.join(', ') + '. ' : '') + evidence.filter(r => !result.actors?.includes(r.id))
+      .map(r => r.text + ' ' + actorSource(r.id)).join(' ') +
+      (result.groupOnly ? ' The record credits the group and does not identify an individual.' : '');
+    return { question, status: 'supported', answer, evidence, paths:result.paths, trace, ablationEdgeId:null,
+      claims:evidence.map(r => ({text:r.text,evidenceIds:[r.id]})),
+      retrieval:{seeds:evidence.filter(r=>r.origin==='seed').map(row=>ranking.find(r=>r.id===row.id) ??
+        {id:row.id,channels:row.channels}), expanded:result.paths.map(p=>p.nodes.at(-1))},
+      elapsedMs:performance.now()-started };
   }
   const seed = ranking[0];
   const seedIds = [seed.id];
@@ -182,6 +230,15 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
     .find(edge => accepted.some(path => paths.filter(p => p.id === path.id).every(p => p.edges.includes(edge)))) ?? null;
   const duration = durationRecord(question, evidence, graph);
   if (duration === null) return abstain('The retrieved records do not give a duration for the event named in this question.');
+  if (timeQuestion.test(question) && !duration) {
+    const anchor=evidence[0];
+    const hasExplicitTime=/\b\d{1,3}:\d\d\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}\b/i.test(anchor.text);
+    // A timestamp can anchor the preceding event while its source describes a later observation.
+    if ((!anchor.time && !hasExplicitTime) || (!hasExplicitTime && /^After\s+[^,]+,/i.test(anchor.text) &&
+        /\b(?:photograph\w*|camera|observ\w*|saw|see)\b/i.test(question))) {
+      return abstain('The case does not give a time for the specific action named in the question.');
+    }
+  }
   return {
     question, status: 'supported', ...compileAnswer(evidence, question, edgeIndex, duration), evidence,
     paths: accepted.map(({ nodes, edges }) => ({ nodes, edges })), trace, ablationEdgeId,

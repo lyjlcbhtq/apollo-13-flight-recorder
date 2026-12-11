@@ -1,0 +1,224 @@
+import { mentions, words } from './features.js';
+import { hasIdentifier, hasLocation, nameMentions } from './fact-requests.js';
+
+const noise = new Set(
+  (
+    'individual person member held camera originally actual actually planned intended origin destination ' +
+    'location site place center centre what name numbered number serial registration identifier part model named ' +
+    'lift off launch depart team original heading team first last tell find document according flight ' +
+    'vessel ship boat aircraft airplane aeroplane helicopter information give company corporation manufacturer ' +
+    'exact measured maximum minimum precise measurement much many number what team individual based located established'
+  ).split(' ')
+);
+const similar = [
+  ['left', 'leave', 'depart', 'departure', 'departed', 'launch', 'launched', 'liftoff'],
+  ['collect', 'collected', 'recover', 'recovered', 'recovery', 'retrieve', 'retrieved', 'pickup'],
+  ['return', 'returned', 'home', 'splashdown', 'landing', 'landed', 'arrive', 'arrival', 'arrived'],
+  ['damage', 'damaged', 'missing', 'cracked'],
+  ['photo', 'photograph', 'picture', 'pictured', 'photographed', 'camera'],
+  ['call', 'called', 'radio', 'radioed', 'report', 'reported'],
+  ['see', 'saw', 'observed', 'spot', 'spotted', 'witnessed'],
+  ['problem', 'accident', 'incident', 'issue', 'emergency'],
+];
+function root(word) {
+  const family = similar.find((group) => group.includes(word));
+  if (family) return family[0];
+  return word.replace(/(?:ing|ed)$/, '').replace(/e$/, '');
+}
+function content(text) {
+  return new Set(words(text).map(root));
+}
+function subjectFits(subject, sources) {
+  const recorded = new Set(
+    sources.flatMap((node) => words([node.summary, node.label, node.aliases].join(' ')))
+  );
+  const stems = new Set([...recorded].map(root));
+  return subject.every((word) => stems.has(root(word)) || mentions(word, recorded));
+}
+function sentenceParts(text) {
+  // A decimal or a mission timestamp does not split a sentence.
+  return text.split(/(?<=[.!?])\s+(?=[A-Z“])|;\s*/u).filter(Boolean);
+}
+function topicalScore(question, node, action) {
+  const query = [
+    ...new Set(
+      words(question)
+        .filter((w) => !noise.has(w) && !action?.question.test(w))
+        .map(root)
+    ),
+  ];
+  if (!query.length) return 0.5;
+  const literal = content(node.summary + ' ' + node.label);
+  const searchable = content(node.aliases ?? '');
+  return (
+    query.reduce((sum, word) => sum + (literal.has(word) ? 1 : searchable.has(word) ? 0.4 : 0), 0) /
+    query.length
+  );
+}
+function strongCandidates(question, graph, ranking, request) {
+  const events = new Map(graph.nodes.filter((n) => n.kind === 'event').map((n) => [n.id, n]));
+  const candidates = ranking.map((r, i) => ({ node: events.get(r.id), rank: i })).filter((r) => r.node);
+  if (request.type !== 'actor') {
+    const query = question.toLowerCase();
+    for (const node of graph.nodes.filter((n) => n.kind !== 'event' && query.includes(n.label.toLowerCase()))) {
+      candidates.push({ node, rank: -1 });
+    }
+  }
+  return candidates
+    .map((r) => ({ ...r, fit: topicalScore(question, r.node, request.action) }))
+    .sort((a, b) => b.fit - a.fit || a.rank - b.rank);
+}
+function namedClass(request, text) {
+  // An unidentified vessel or manufacturer establishes a class, not an identity.
+  return sentenceParts(text).some((sentence) => {
+    const match = request.pattern.exec(sentence);
+    if (!match) return false;
+    const after = sentence.slice(match.index + match[0].length);
+    const before = sentence.slice(0, match.index);
+    return (
+      /^\s*(?:(?:was|is|named|called)\s+)?(?:the\s+)?[A-Z][\p{L}\d-]+/u.test(after) ||
+      /[A-Z][\p{L}-]+(?:\s+[A-Z][\p{L}-]+)*,?\s+(?:the|a|an)\s+(?:recovery\s+)?$/u.test(before) ||
+      /\b(?:USS|HMS|USNS)\s+[A-Z]/.test(sentence)
+    );
+  });
+}
+function findActor(question, request, candidates, graph, attributionEdges) {
+  const action = request.action;
+  if (!action) return { reason: 'The case does not establish the requested participant and action.' };
+  const people = graph.nodes.filter((n) => n.kind === 'person');
+  const eligible = candidates
+    .map((candidate) => {
+      const { node } = candidate;
+      const sentences = sentenceParts(node.summary).filter((s) => action.source.test(s));
+      const links = graph.edges
+        .filter((e) => e.from === node.id && attributionEdges.has(e.id))
+        .map((edge) => ({ edge, person: people.find((p) => p.id === edge.to) }))
+        .filter((link) => link.person);
+      const bestSentence = Math.max(
+        0,
+        ...sentences.map((s) => topicalScore(question, { summary: s, label: '', aliases: '' }, action))
+      );
+      return { ...candidate, sentences, links, fit: 0.65 * candidate.fit + 0.35 * bestSentence };
+    })
+    .filter((c) => c.sentences.length || c.links.length)
+    .sort((a, b) => b.fit - a.fit || a.rank - b.rank);
+  const best = eligible[0];
+  if (!best || best.fit < 0.28)
+    return { reason: 'The case does not connect a named participant to this action and subject.' };
+  const subject = words(question).filter((word) => !noise.has(word) && !action.question.test(word));
+  if (!subjectFits(subject, [best.node]))
+    return { reason: 'The action is recorded, but its subject does not match the requested detail.' };
+  const askedVerb = action.question.exec(question);
+  const mentionedObject = askedVerb
+    ? nameMentions(question.slice(askedVerb.index + askedVerb[0].length), people)
+    : [];
+  if (
+    mentionedObject.some(
+      (person) =>
+        !best.sentences.some((sentence) => {
+          const verb = action.source.exec(sentence);
+          return nameMentions(sentence.slice(verb.index + verb[0].length), people).some(
+            (p) => p.id === person.id
+          );
+        })
+    )
+  )
+    return { reason: 'The record does not attribute that action toward the person named in the question.' };
+  if (eligible[1] && Math.abs(best.fit - eligible[1].fit) < 0.025 && !/\b(?:first|last)\b/i.test(question))
+    return {
+      reason: 'Several records match the action. The question does not distinguish a single attribution.',
+    };
+  const direct = [];
+  for (const sentence of best.sentences) {
+    const match = action.source.exec(sentence);
+    const before = sentence
+      .slice(0, match.index)
+      .split(/[,;]|\b(?:that|while|when|then)\b/i)
+      .at(-1);
+    const passive = sentence.slice(match.index + match[0].length).match(/^\s+by\s+([^,.!?;]+)/i);
+    const named = nameMentions(passive ? passive[1] : before, people);
+    // An explicit subject takes precedence over a participant on another clause.
+    for (const person of named)
+      direct.push({ person, edge: best.links.find((link) => link.person.id === person.id)?.edge });
+    if (direct.length && /\bfirst\b/i.test(question)) break;
+  }
+  const attributable = direct.length ? direct : best.links;
+  if (!attributable.length) {
+    const creditsGroup = best.sentences.some((sentence) => {
+      const verb = action.source.exec(sentence);
+      const subject = sentence
+        .slice(0, verb.index)
+        .split(/[,;]|\bthen\b/i)
+        .at(-1);
+      return /\b(?:crew|team|group|controllers|mission control)\b/i.test(subject);
+    });
+    if (creditsGroup && !request.individual) return { ids: [best.node.id], paths: [], groupOnly: true };
+    return {
+      reason: creditsGroup
+        ? 'The matching record credits the group. It does not identify the individual responsible for this action.'
+        : 'The matching record does not identify a participant responsible for this action.',
+    };
+  }
+  const identities = [...new Map(attributable.map((p) => [p.person.id, p])).values()];
+  return {
+    ids: [best.node.id, ...identities.map((s) => s.person.id)],
+    actors: identities.map((s) => s.person.id),
+    paths: identities
+      .filter((s) => s.edge)
+      .map((s) => ({ nodes: [best.node.id, s.person.id], edges: [s.edge.id] })),
+  };
+}
+
+const placeLanguage = new Set(
+  words(
+    'leave left takeoff take took off depart departed departure launch launched liftoff ' +
+      'set out start started begin began end ended up arrive arrived arrival land landed landing ' +
+      'reach reached targeted scheduled destination home head headed down return voyage journey ' +
+      'trip party team landing region port facility base goal go going travel bound'
+  ).map(root)
+);
+
+function placeSubjectFits(question, sources) {
+  const subject = words(question).filter((word) => !noise.has(word) && !placeLanguage.has(root(word)));
+  return subjectFits(subject, sources);
+}
+
+export function findFacts(question, request, graph, ranking, attributionEdges) {
+  const candidates = strongCandidates(question, graph, ranking, request);
+  if (request.type === 'actor') return findActor(question, request, candidates, graph, attributionEdges);
+  if (request.type === 'location') {
+    const ids = [];
+    for (const slot of request.slots) {
+      const found = candidates.find((c) => hasLocation(slot, c.node.summary, question));
+      if (!found) return { reason: 'The cited case records do not establish every requested location.' };
+      // A named place must belong to an event with the requested subject, or to a
+      // recognized departure/destination/arrival question with no additional subject.
+      const topicMismatch =
+        slot === 'located'
+          ? found.fit < Math.max(0.38, (candidates[0]?.fit ?? 0) * 0.72)
+          : found.fit < 0.16 && candidates[0]?.fit > 0.65;
+      if (topicMismatch) return { reason: 'The available place is attached to a different event.' };
+      ids.push(found.node.id);
+    }
+    const sources = candidates.filter((c) => ids.includes(c.node.id)).map((c) => c.node);
+    if (!placeSubjectFits(question, sources))
+      return { reason: 'The location records do not connect the requested subject to that place.' };
+    return { ids: [...new Set(ids)], paths: [] };
+  }
+  let check;
+  if (request.type === 'identifier') check = (n) => hasIdentifier(request.key, n.summary);
+  else if (request.type === 'measurement') check = (n) => request.pattern.test(n.summary);
+  else check = (n) => namedClass(request, n.summary);
+  const strongest = candidates[0]?.fit ?? 0;
+  const found = candidates.find((c) => check(c.node) && c.fit >= Math.max(0.18, strongest * 0.68));
+  return found
+    ? { ids: [found.node.id], paths: [] }
+    : {
+        reason:
+          request.type === 'identifier'
+            ? 'The case does not document the requested identifier for that item.'
+            : request.type === 'measurement'
+              ? 'The case does not document a measurement of that quantity for this subject.'
+              : 'The case does not name the requested entity in a source linked to this event.',
+      };
+}
