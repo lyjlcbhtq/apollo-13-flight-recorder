@@ -5,6 +5,8 @@ import { findFacts } from './fact-evidence.js';
 import { combineAnswers, independentClauses, visiblyCovers } from './compound.js';
 import { passageRequest, fromPassageIndex } from './passage-index.js';
 import { purposeRequest } from './purpose.js';
+import { functionRequest, findFunction } from './system-function.js';
+import { equipmentActionRequest, findEquipmentAction } from './equipment-action.js';
 
 export const investigations = [
   { id: 'lifeboat', shortLabel: 'The lifeboat', question: 'Why did Aquarius become the crew’s lifeboat?' },
@@ -146,9 +148,11 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
   // In "which fan did the engineer restart", the profession is the actor
   // named by the question. The unknown is the object, not a roster member.
   const roster = objectRequest?.actor.length ? null : rosterRequest(question, people, crewRole(question));
-  const primary = roster ? null : (factRequest(question) ?? (options.requireGrounding ? purposeRequest(question) : null));
+  const primary = roster ? null : (functionRequest(question,graph) ?? factRequest(question) ?? (options.requireGrounding ? purposeRequest(question) : null));
   const passage = !roster && (!primary || primary.type === 'milestone') ? objectRequest : null;
-  const request = primary?.type==='milestone' && passage?.date ? passage : (primary ?? passage);
+  const request = primary?.type==='milestone' && passage?.date ? passage
+    : (primary ?? passage ?? (!roster ? equipmentActionRequest(question,graph) : null));
+  const equipmentRequest = request?.type === 'systemFunction' || request?.type === 'equipmentAction';
   const searchText = roster ? question + ' crew manifest roster launch departure pilot commander' : question;
   const tokens = [...new Set(queryWords(searchText, vocabulary))];
   if (!tokens.length) return abstain('Enter a mission event, person or system to look for a cited record.');
@@ -162,11 +166,11 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
   const recognized = tokens.filter(term => vocabulary.has(term) || knownConcept(term)).length;
   const enoughContext = recognized / tokens.length >= 0.55;
   const unrelated = !textHits.length && (vectorHits[0]?.score ?? 0) < 0.68;
-  if ((unrelated && !roster && !passage) || (!roster && !request && (!enoughContext || missingAttribute(question, vocabulary)))) {
+  if ((unrelated && !roster && !passage && !equipmentRequest) || (!roster && !request && (!enoughContext || missingAttribute(question, vocabulary)))) {
     return abstain('The archive does not provide enough evidence to answer this question.');
   }
   const ranking = fuse(textHits, vectorHits);
-  if (!ranking.length) return abstain('No cited record matched this investigation.');
+  if (!ranking.length && !equipmentRequest) return abstain('No cited record matched this investigation.');
   if (options.requireGrounding && !roster && !request)
     return abstain('A related event was found, but no cited passage establishes this part of the compound question.');
   if (roster) {
@@ -203,19 +207,24 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
           candidates: ranking.map(hit => hit.id), types: request.action.edges, excluded
         }).map(row => row.edge))
       : new Set();
-    let result = request.type === 'passage' ? fromPassageIndex(request,graph) : findFacts(question, request, graph, ranking, attributionEdges, excluded);
+    let result = request.type === 'systemFunction' ? findFunction(request,step,excluded)
+      : request.type === 'equipmentAction' ? findEquipmentAction(request,step,excluded)
+      : request.type === 'passage' ? fromPassageIndex(request,graph) : findFacts(question, request, graph, ranking, attributionEdges, excluded);
     if (result.reason && passage && request !== passage) result=fromPassageIndex(passage,graph);
     if (result.reason) return abstain(result.reason);
     const verified = step('Source verification', citations, { ids: result.ids, excluded });
     const records = new Map(verified.map(record => [record.id, record]));
     if (result.ids.some(id => !records.has(id))) return abstain('A record required for this answer has no available source link.');
+    if (equipmentRequest && result.subclaims.some(claim =>
+      !claim.evidenceIds.every(id => records.get(id)?.text.includes(claim.text))))
+      return abstain('The verified source record does not contain the stated equipment claim.');
     const evidence = result.ids.map(id => {
       const record = records.get(id), hit = ranking.find(item => item.id === id);
       const path = result.paths.find(path => path.nodes.at(-1) === id);
       return { ...record, loc: record.loc || '', sourceUrl: record.sourceUrl + (record.sourceFragment || ''),
           origin: path ? 'graph' : 'seed', channels: path ? ['graph'] : result.indexed ?
             [...(hit?.channels ?? []),'passage index'] : hit?.channels ?? ['record label'],
-          reason: result.contextIds?.includes(id) ? 'Connected source naming the project for this event.' :
+          reason: result.contextIds?.includes(id) ? (result.contextReason ?? 'Connected source naming the project for this event.') :
             path ? 'Participant linked to the documented action.' : 'The cited record supplies a requested fact.',
         path: path ?? {nodes:[id],edges:[]} };
     });
@@ -224,7 +233,7 @@ export function investigate(read, graph, vocabulary, input, options = {}) {
       const answer = (names.length ? names.join(', ') + '. ' : '') + evidence.filter(r => !result.actors?.includes(r.id) && !result.contextIds?.includes(r.id))
       .map(r => (result.excerpts?.[r.id] ?? r.text) + ' ' + actorSource(r.id)).join(' ') +
       (result.groupOnly ? ' The record credits the group and does not identify an individual.' : '');
-    return { question, status: 'supported', answer, evidence, paths:result.paths, trace, ablationEdgeId:null,
+    return { question, status: 'supported', answer, evidence, paths:result.paths, trace, ablationEdgeId:result.ablationEdgeId ?? null,
       claims:result.subclaims ?? evidence.map(r => ({text:result.excerpts?.[r.id] ?? r.text,evidenceIds:[r.id]})),
       retrieval:{...(result.verifiedClauses?{verifiedClauses:result.verifiedClauses}:{}),...(result.indexed?{passage:result.indexed}:{}),seeds:evidence.filter(r=>r.origin==='seed').map(row=>ranking.find(r=>r.id===row.id) ??
         {id:row.id,channels:row.channels}), expanded:result.paths.map(p=>p.nodes.at(-1))},

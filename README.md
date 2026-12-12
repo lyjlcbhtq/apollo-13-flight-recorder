@@ -107,3 +107,9 @@ The original six-question test improved from 1/6 to 6/6 after feedback. Fresh te
 
 A separate assessor who did not develop the program then froze a different eight-question set and tested the final public website. It passed 5/8. Two documented facts were missed and one unsupported oxygen loss rate was marked as supported. The assessor reproduced the public JavaScript, WASM and archive bytes from the source checkout, verified 14 genuine receipts natively and rejected two altered ones. One cold start exceeded 60 seconds before a fresh visit succeeded. [Independent browser observations](qa/public-dec11/final-release/browser-observations.json) · [Full assessment and scoring](qa/public-dec11/final-release/独立评审.md)
 
+
+## Asking about an instrument
+
+Try **What did the fuel cells use oxygen to do?** The brief quotes the oxygen-flow record and links it to the fuel cells. Choose **Withhold link** to remove that connection. The brief then returns no supporting record. **Which lunar landing radar did the entry batteries power?** returns a refusal because the charging record does not establish any radar load. The examples use the bundled Apollo file and run locally. [Native release checks](qa/dec12-release-gate.md) · [Browser before removal](qa/dec12-ui/system-function-before.jpg) · [Browser after removal](qa/dec12-ui/system-function-withheld.jpg)
+
+Question phrasing still matters. A longer question about what radar measured using fuel-cell electricity incorrectly returned a shutdown narrative when tested. Read the cited record before relying on a brief. The related-reading panel also gives access to primary sources when a question receives a refusal.
